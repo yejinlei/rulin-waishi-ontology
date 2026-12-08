@@ -1,0 +1,592 @@
+{
+ "chars_per_chapter": {
+  "1": 7008,
+  "2": 6076,
+  "3": 7865,
+  "4": 5848,
+  "5": 6577,
+  "6": 6390,
+  "7": 6066,
+  "8": 6060,
+  "9": 6190,
+  "10": 5883,
+  "11": 5913,
+  "12": 6065,
+  "13": 6173,
+  "14": 5694,
+  "15": 5838,
+  "16": 5875,
+  "17": 5929,
+  "18": 5449,
+  "19": 6038,
+  "20": 5390,
+  "21": 5720,
+  "22": 6193,
+  "23": 6143,
+  "24": 5924,
+  "25": 5874,
+  "26": 5751,
+  "27": 5383,
+  "28": 5966,
+  "29": 5803,
+  "30": 5832,
+  "31": 6943,
+  "32": 5681,
+  "33": 5731,
+  "34": 6403,
+  "35": 5070,
+  "36": 5784,
+  "37": 6488,
+  "38": 5951,
+  "39": 5120,
+  "40": 5928,
+  "41": 6119,
+  "42": 5685,
+  "43": 5535,
+  "44": 4999,
+  "45": 5883,
+  "46": 5777,
+  "47": 5886,
+  "48": 5567,
+  "49": 5211,
+  "50": 4668,
+  "51": 4299,
+  "52": 5870,
+  "53": 5178,
+  "54": 7016,
+  "55": 5245,
+  "56": 3342
+ },
+ "person_freq": {
+  "wangmian": {
+   "name": "王冕",
+   "type": "zhenru",
+   "count": 70,
+   "terms": [
+    "王冕"
+   ]
+  },
+  "yuyude": {
+   "name": "虞育德",
+   "type": "zhenru",
+   "count": 140,
+   "terms": [
+    "字果行",
+    "虞博士",
+    "虞育德"
+   ]
+  },
+  "zhuang": {
+   "name": "庄绍光",
+   "type": "zhenru",
+   "count": 165,
+   "terms": [
+    "庄尚志",
+    "庄征君",
+    "庄绍光"
+   ]
+  },
+  "dushaoqing": {
+   "name": "杜少卿",
+   "type": "zhenru",
+   "count": 362,
+   "terms": [
+    "杜仪",
+    "杜少卿"
+   ]
+  },
+  "chihengshan": {
+   "name": "迟衡山",
+   "type": "zhenru",
+   "count": 150,
+   "terms": [
+    "迟均",
+    "迟衡山"
+   ]
+  },
+  "zhoujin": {
+   "name": "周进",
+   "type": "furu",
+   "count": 82,
+   "terms": [
+    "周司业",
+    "周学道",
+    "周进"
+   ]
+  },
+  "fanjin": {
+   "name": "范进",
+   "type": "furu",
+   "count": 66,
+   "terms": [
+    "范学道",
+    "范进"
+   ]
+  },
+  "maerxiansheng": {
+   "name": "马纯上",
+   "type": "furu",
+   "count": 206,
+   "terms": [
+    "马二先生",
+    "马纯上",
+    "马静"
+   ]
+  },
+  "luxiaojie": {
+   "name": "鲁小姐",
+   "type": "furu",
+   "count": 9,
+   "terms": [
+    "鲁小姐"
+   ]
+  },
+  "lousan": {
+   "name": "娄三公子",
+   "type": "ming",
+   "count": 5,
+   "terms": [
+    "娄三公子",
+    "娄琫",
+    "字玉亭"
+   ]
+  },
+  "lousi": {
+   "name": "娄四公子",
+   "type": "ming",
+   "count": 4,
+   "terms": [
+    "娄四公子",
+    "娄瓒",
+    "字瑟亭"
+   ]
+  },
+  "yangzhizhong": {
+   "name": "杨执中",
+   "type": "ming",
+   "count": 76,
+   "terms": [
+    "杨执中"
+   ]
+  },
+  "quanwuyong": {
+   "name": "权勿用",
+   "type": "ming",
+   "count": 30,
+   "terms": [
+    "字潜斋",
+    "权勿用"
+   ]
+  },
+  "zhangtiebi": {
+   "name": "张铁臂",
+   "type": "ming",
+   "count": 23,
+   "terms": [
+    "张铁臂"
+   ]
+  },
+  "jiweixiao": {
+   "name": "季苇萧",
+   "type": "ming",
+   "count": 126,
+   "terms": [
+    "季苇萧",
+    "季萑"
+   ]
+  },
+  "dushenqing": {
+   "name": "杜慎卿",
+   "type": "ming",
+   "count": 114,
+   "terms": [
+    "杜倩",
+    "杜十七爷",
+    "杜慎卿"
+   ]
+  },
+  "jinglanjiang": {
+   "name": "景兰江",
+   "type": "ming",
+   "count": 78,
+   "terms": [
+    "景兰江",
+    "景本蕙"
+   ]
+  },
+  "zhaoxuezhai": {
+   "name": "赵雪斋",
+   "type": "ming",
+   "count": 15,
+   "terms": [
+    "赵洁",
+    "赵雪斋"
+   ]
+  },
+  "zhijianfeng": {
+   "name": "支剑锋",
+   "type": "ming",
+   "count": 0,
+   "terms": [
+    "支剑锋",
+    "支麻子"
+   ]
+  },
+  "pusumo": {
+   "name": "浦墨卿",
+   "type": "ming",
+   "count": 18,
+   "terms": [
+    "浦墨卿",
+    "浦玉方"
+   ]
+  },
+  "yanguosheng": {
+   "name": "严贡生",
+   "type": "shen",
+   "count": 67,
+   "terms": [
+    "严大位",
+    "严贡生",
+    "字致中"
+   ]
+  },
+  "yanjiansheng": {
+   "name": "严监生",
+   "type": "shen",
+   "count": 21,
+   "terms": [
+    "严大育",
+    "严监生",
+    "字致和"
+   ]
+  },
+  "tangfeng": {
+   "name": "汤奉",
+   "type": "shen",
+   "count": 11,
+   "terms": [
+    "汤奉",
+    "汤知县"
+   ]
+  },
+  "wanghui": {
+   "name": "王惠",
+   "type": "shen",
+   "count": 31,
+   "terms": [
+    "王惠",
+    "王观察"
+   ]
+  },
+  "zhangjingzhai": {
+   "name": "张静斋",
+   "type": "shen",
+   "count": 20,
+   "terms": [
+    "张乡绅",
+    "张静斋"
+   ]
+  },
+  "gaohanlin": {
+   "name": "高翰林",
+   "type": "shen",
+   "count": 34,
+   "terms": [
+    "高翰林"
+   ]
+  },
+  "kuangchaoren": {
+   "name": "匡超人",
+   "type": "duo",
+   "count": 224,
+   "terms": [
+    "匡超人",
+    "匡迥",
+    "字超人"
+   ]
+  },
+  "niupulang": {
+   "name": "牛浦郎",
+   "type": "duo",
+   "count": 3,
+   "terms": [
+    "冒名牛布衣",
+    "牛浦郎"
+   ]
+  },
+  "qugongsun": {
+   "name": "蘧公孙",
+   "type": "duo",
+   "count": 87,
+   "terms": [
+    "蘧公孙",
+    "蘧来旬",
+    "蘧駪夫"
+   ]
+  },
+  "jixiannian": {
+   "name": "季遐年",
+   "type": "qi",
+   "count": 15,
+   "terms": [
+    "季遐年"
+   ]
+  },
+  "wangtai": {
+   "name": "王太",
+   "type": "qi",
+   "count": 69,
+   "terms": [
+    "王太"
+   ]
+  },
+  "gaikuan": {
+   "name": "盖宽",
+   "type": "qi",
+   "count": 10,
+   "terms": [
+    "盖宽"
+   ]
+  },
+  "jingyuan": {
+   "name": "荆元",
+   "type": "qi",
+   "count": 12,
+   "terms": [
+    "荆元"
+   ]
+  },
+  "shenqiongzhi": {
+   "name": "沈琼枝",
+   "type": "xia",
+   "count": 44,
+   "terms": [
+    "沈琼枝"
+   ]
+  },
+  "xiaoyunxian": {
+   "name": "萧云仙",
+   "type": "xia",
+   "count": 120,
+   "terms": [
+    "萧云仙",
+    "萧采"
+   ]
+  },
+  "fengsilaodie": {
+   "name": "凤鸣岐",
+   "type": "xia",
+   "count": 175,
+   "terms": [
+    "凤四老爹",
+    "凤鸣岐"
+   ]
+  },
+  "guoxiaozi": {
+   "name": "郭孝子",
+   "type": "xia",
+   "count": 97,
+   "terms": [
+    "郭力",
+    "郭孝子",
+    "郭铁山"
+   ]
+  },
+  "baowenqing": {
+   "name": "鲍文卿",
+   "type": "liang",
+   "count": 121,
+   "terms": [
+    "鲍文卿"
+   ]
+  },
+  "baotingxi": {
+   "name": "鲍廷玺",
+   "type": "liang",
+   "count": 188,
+   "terms": [
+    "倪廷玺",
+    "鲍廷玺"
+   ]
+  },
+  "niubuyi": {
+   "name": "牛布衣",
+   "type": "liang",
+   "count": 51,
+   "terms": [
+    "牛布衣"
+   ]
+  },
+  "niuyupu": {
+   "name": "牛玉圃",
+   "type": "ming",
+   "count": 60,
+   "terms": [
+    "字玉圃",
+    "牛玉圃",
+    "牛瑶"
+   ]
+  },
+  "wanxuezhai": {
+   "name": "万雪斋",
+   "type": "shen",
+   "count": 20,
+   "terms": [
+    "万雪斋"
+   ]
+  },
+  "wanzhongshu": {
+   "name": "万中书",
+   "type": "shen",
+   "count": 80,
+   "terms": [
+    "万中书"
+   ]
+  },
+  "youte": {
+   "name": "余有达",
+   "type": "zhenru",
+   "count": 10,
+   "terms": [
+    "余有达",
+    "余特"
+   ]
+  },
+  "youshi": {
+   "name": "余有重",
+   "type": "liang",
+   "count": 19,
+   "terms": [
+    "余持",
+    "余有重"
+   ]
+  },
+  "wangyuhui": {
+   "name": "王玉辉",
+   "type": "furu",
+   "count": 61,
+   "terms": [
+    "王玉辉"
+   ]
+  },
+  "yuhuaxuan": {
+   "name": "虞华轩",
+   "type": "zhenru",
+   "count": 76,
+   "terms": [
+    "虞华轩"
+   ]
+  },
+  "wushu": {
+   "name": "武书",
+   "type": "zhenru",
+   "count": 88,
+   "terms": [
+    "字正字",
+    "武书"
+   ]
+  },
+  "xiangding": {
+   "name": "向鼎",
+   "type": "shen",
+   "count": 35,
+   "terms": [
+    "向知县",
+    "向观察",
+    "向鼎"
+   ]
+  },
+  "xunmei": {
+   "name": "荀玫",
+   "type": "furu",
+   "count": 26,
+   "terms": [
+    "荀玫",
+    "荀进士"
+   ]
+  },
+  "meijiu": {
+   "name": "梅玖",
+   "type": "furu",
+   "count": 18,
+   "terms": [
+    "梅玖"
+   ]
+  },
+  "chenhefu": {
+   "name": "陈和甫",
+   "type": "ming",
+   "count": 52,
+   "terms": [
+    "字和甫",
+    "陈和甫",
+    "陈礼"
+   ]
+  },
+  "honghanxian": {
+   "name": "洪憨仙",
+   "type": "ming",
+   "count": 7,
+   "terms": [
+    "洪憨仙"
+   ]
+  },
+  "lubianxiu": {
+   "name": "鲁编修",
+   "type": "furu",
+   "count": 39,
+   "terms": [
+    "鲁编修"
+   ]
+  },
+  "qutaiShou": {
+   "name": "蘧太守",
+   "type": "zhenru",
+   "count": 36,
+   "terms": [
+    "蘧太守",
+    "蘧祐"
+   ]
+  },
+  "tangzhentai": {
+   "name": "汤奏",
+   "type": "shen",
+   "count": 53,
+   "terms": [
+    "汤奏",
+    "汤镇台"
+   ]
+  },
+  "wangde": {
+   "name": "王德",
+   "type": "furu",
+   "count": 20,
+   "terms": [
+    "王德"
+   ]
+  },
+  "wangren": {
+   "name": "王仁",
+   "type": "furu",
+   "count": 23,
+   "terms": [
+    "王仁"
+   ]
+  }
+ },
+ "place_freq": {
+  "山东": 30,
+  "浙江": 136,
+  "南京": 153,
+  "扬州": 49,
+  "安徽": 90,
+  "江西": 41,
+  "广东": 32,
+  "四川": 33,
+  "陕西": 6,
+  "贵州": 11,
+  "苏州": 35,
+  "芜湖": 25
+ }
+}

@@ -1,0 +1,788 @@
+/* 《儒林外史》本体论站 · 渲染内核
+ * 页面只保留骨架（导航 + <main id="main-content">），
+ * 全部内容由本文件按需 fetch data/*.json 后渲染——数据不写进 HTML。
+ * 参考 yejinlei 数字园林 / 三国演义深度本体论 的体例：多页面 + data 层 + app.js。
+ */
+(function () {
+  'use strict';
+
+  /* ---------------- 工具 ---------------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const _cache = {};
+  async function J(name) {
+    if (_cache[name]) return _cache[name];
+    const res = await fetch('data/' + name, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(name + ' HTTP ' + res.status);
+    const d = await res.json();
+    _cache[name] = d;
+    return d;
+  }
+
+  const mount = (html) => { const m = $('#main-content'); m.innerHTML = html; return m; };
+  const chartBox = (id, h) => `<div class="chart"><div id="${id}" style="height:${h}px"></div></div>`;
+  const sec = (t, en) => `<section><h2 class="section-title">${esc(t)}<span class="en">${esc(en || '')}</span></h2>`;
+
+  function mkChart(id, opt) {
+    const node = document.getElementById(id);
+    if (!node || !window.echarts) return null;
+    const c = echarts.init(node, null, { renderer: 'canvas' });
+    c.setOption(opt);
+    if (window.ResizeObserver) new ResizeObserver(() => c.resize()).observe(node.parentElement || node);
+    else window.addEventListener('resize', () => c.resize());
+    return c;
+  }
+
+  const CN = { '零': 0, '〇': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10, '百': 100 };
+  function cn2num(s) {
+    let n = 0, sec = 0;
+    for (const ch of s) {
+      const v = CN[ch]; if (v == null) continue;
+      if (v === 10 || v === 100) { if (sec === 0) sec = 1; n += sec * v; sec = 0; }
+      else sec = v;
+    }
+    return n + sec;
+  }
+
+  /* ---------------- 导航 ---------------- */
+  async function buildNav() {
+    const site = await J('site.json');
+    const cur = document.body.dataset.page || 'home';
+    const box = $('#topnav-links');
+    if (box) box.innerHTML = site.nav.map((n) =>
+      `<a href="${n.href}"${n.key === cur ? ' class="active"' : ''}>${esc(n.label)}</a>`).join('');
+    const curLabel = (site.nav.find((n) => n.key === cur) || {}).label;
+    if (curLabel) document.title = site.meta.title + ' · ' + curLabel;
+    return site;
+  }
+
+  /* ---------------- 首页 · 导论总览 ---------------- */
+  async function home() {
+    const [site, ent, ch, ed] = await Promise.all([J('site.json'), J('entities.json'), J('chapters.json'), J('editions.json')]);
+    const m = site.meta, st = site.stats;
+
+    const kpis = [
+      ['56', '回', '全书回目'], ['58', '位', '登场人物'], ['51', '条', '关系边'],
+      ['13', '个', '版本节点'], ['8', '轴', '主题维度'], ['6', '类', '顶层实体']
+    ].map(([v, u, k]) => `<div class="kpi"><div class="v">${v}<small>${u}</small></div><div class="k">${k}</div></div>`).join('');
+
+    const axisCards = site.axes.map((a) => `
+      <div class="card axis-card" style="--ax:${a.color}">
+        <div class="no">${esc(a.n)}</div>
+        <h3>${esc(a.name)}<span class="tag">${esc(a.tag)}</span></h3>
+        <p>${esc(a.desc)}</p>
+        <div class="chips">${a.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+      </div>`).join('');
+
+    const unitBand = ch.hui.map((h) => {
+      const no = h[0];
+      const u = ch.units.find((x) => no >= x.from && no <= x.to) || {};
+      return `<div title="第${no}回 ${esc(h[1])} ${esc(h[2])}" style="flex:1;height:44px;background:${u.color || '#ddd2bf'};opacity:${0.55 + (no % 3) * 0.15}"></div>`;
+    }).join('');
+
+    const unitCards = ch.units.map((u) => `
+      <div class="card" style="border-top:4px solid ${u.color}">
+        <h3>${esc(u.name)}</h3>
+        <p>${esc(u.desc)}</p>
+        <div class="chips"><span class="chip">第 ${u.from}–${u.to} 回</span></div>
+      </div>`).join('');
+
+    const exCards = ch.excerpts.map((e) => `
+      <div class="card">
+        <h3>${esc(e.title)}</h3>
+        <p style="color:var(--ink-3);font-size:13px">${esc(e.src)}</p>
+        <p style="margin-top:8px">${esc(e.text)}</p>
+        <p style="margin-top:8px;color:var(--dian);font-size:14px">${esc(e.view)}</p>
+      </div>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">数字园林 · 一册一山河</span>
+        <h1>${esc(m.title)}<span class="seal">儒</span></h1>
+        <p class="sub">RULIN WAISHI · DEEP ONTOLOGY</p>
+        <p class="intro">${esc(m.author)}（${esc(m.era)}）· ${esc(m.gist)}
+          本站以“文献—本体—主题”三线贯通，用 <strong>六轴 · 七层 · N 实例</strong> 的正交本体重构儒林世界，
+          数据全部外置为 JSON，页面按需读取渲染。</p>
+      </header>
+
+      ${sec('关键数据', 'At a Glance')}
+        <div class="kpis">${kpis}</div>
+      </section>
+
+      ${sec('六轴本体 · 总览', 'Six Axes')}
+        <p class="section-note">六个正交维度回答六类互不重叠的问题：怎么写、写了谁、谁连谁、在哪里、凭什么、为什么。</p>
+        <div class="grid g3 reveal">${axisCards}</div>
+      </section>
+
+      ${sec('八类儒林群像', 'Figure Types')}
+        <div class="grid g2">
+          ${chartBox('cTypes', 340)}
+          ${chartBox('cPlace', 340)}
+        </div>
+      </section>
+
+      ${sec('叙事单元 · 五十六回色带', 'Narrative Units')}
+        <p class="section-note">全书按“连环短篇”结成十二个叙事单元，以“递入”衔接、以“互见”补足。色带每格为一回，悬停可见回目。</p>
+        <div style="display:flex;gap:2px;border-radius:4px;overflow:hidden;margin-bottom:20px">${unitBand}</div>
+        <div id="unitAcc"></div>
+      </section>
+
+      ${sec('名段速览', 'Signature Passages')}
+        <div class="grid g2 reveal">${exCards}</div>
+      </section>
+
+      ${sec('版本谱系', 'Editions')}
+        <div class="timeline" id="tlMini"></div>
+      </section>
+    `);
+
+    // 图表
+    mkChart('cTypes', {
+      tooltip: {},
+      grid: { left: 90, right: 24, top: 16, bottom: 24 },
+      xAxis: { type: 'value' },
+      yAxis: { type: 'category', data: ent.types.map((t) => t.name), axisLabel: { fontSize: 13 } },
+      series: [{
+        type: 'bar', barWidth: '58%',
+        data: ent.types.map((t) => ({ value: t.n, itemStyle: { color: t.color, borderRadius: [0, 4, 4, 0] } })),
+        label: { show: true, position: 'right', fontSize: 12 }
+      }]
+    });
+    mkChart('cPlace', {
+      tooltip: { valueFormatter: (v) => v + ' 次' },
+      radar: {
+        indicator: ent.places.map((p) => ({ name: p.name, max: 160 })),
+        radius: '66%', axisName: { fontSize: 12, color: '#5b5348' }
+      },
+      series: [{
+        type: 'radar',
+        areaStyle: { opacity: 0.25 }, lineStyle: { color: '#a8322d', width: 2 },
+        itemStyle: { color: '#a8322d' },
+        data: [{ value: ent.places.map((p) => p.n), name: '出现次数' }]
+      }]
+    });
+
+    // 叙事单元折叠
+    const acc = ch.units.map((u) => `
+      <details>
+        <summary><span class="badge2" style="background:${u.color}">${u.from}–${u.to}</span>${esc(u.name)}</summary>
+        <div class="dbody">${esc(u.desc)}
+          <div style="margin-top:10px">${ch.hui.filter((h) => h[0] >= u.from && h[0] <= u.to)
+        .map((h) => `<div style="font-size:14px;padding:2px 0">第${h[0]}回 <b>${esc(h[1])}</b> ${esc(h[2])}</div>`).join('')}</div>
+        </div>
+      </details>`).join('');
+    $('#unitAcc').innerHTML = acc;
+
+    // 版本 mini 时间轴
+    $('#tlMini').innerHTML = ed.editions.map((e) => `
+      <div class="tl-item">
+        <div class="era">${esc(e.era)}</div>
+        <div class="nm">${esc(e.name)}　<span style="font-size:12px;color:var(--ink-3)">${esc(e.hui)} 回</span></div>
+        <div class="nt">${esc(e.note)}</div>
+      </div>`).join('');
+  }
+
+  /* ---------------- 本体架构 ---------------- */
+  async function ontology() {
+    const [on, ent, rel, tp] = await Promise.all([J('ontology.json'), J('entities.json'), J('relations.json'), J('topics.json')]);
+    const om = on.meta;
+
+    const layers = on.layers.map((l) => `
+      <div class="layer">
+        <div class="lid">${esc(l.id)}</div>
+        <div class="lbody">
+          <div class="lname">${esc(l.name)}<span class="len">${esc(l.en)}</span></div>
+          <p>${esc(l.desc)}</p>
+          <div class="covers">${l.covers.map((c) => `<span>${esc(c)}</span>`).join('')}</div>
+        </div>
+      </div>`).join('');
+
+    // 轴 × 层 矩阵
+    const lid = on.layers.map((l) => l.id);
+    const matrix = on.axes.map((a) => `
+      <tr>
+        <th style="color:${a.color}">${esc(a.n)} ${esc(a.name)}</th>
+        ${lid.map((x) => `<td style="text-align:center">${a.layerSpan.includes(x) ? '<span style="color:' + a.color + ';font-weight:800">●</span>' : '<span style="color:#ddd2bf">·</span>'}</td>`).join('')}
+      </tr>`).join('');
+
+    const axisCards = on.axes.map((a) => `
+      <div class="card axis-card" style="--ax:${a.color}">
+        <div class="no">${esc(a.no)}</div>
+        <h3>${esc(a.name)}<span class="tag">${esc(a.en)}</span></h3>
+        <p>${esc(a.desc)}</p>
+        <div class="chips">${a.keyClasses.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+      </div>`).join('');
+
+    const classes = on.classes.map((c) => `
+      <details>
+        <summary><span class="badge2">${esc(c.id)}</span>${esc(c.name)}${c.sup ? ` <span style="font-size:12px;color:var(--ink-3)">⊂ ${esc(c.sup)}</span>` : ''}</summary>
+        <div class="dbody">
+          <div style="margin-bottom:6px"><span class="chip">轴 ${esc(c.axis)}</span> <span class="chip">层 ${esc(c.layer)}</span>${c.count != null ? ` <span class="chip">实例 ${c.count}</span>` : ''}</div>
+          <p>${esc(c.desc || '')}</p>
+          ${c.sub ? `<div style="margin-top:8px"><b style="font-size:13.5px">子类：</b>${c.sub.map((s) => `<span class="chip" style="margin:3px 4px 0 0">${esc(s)}</span>`).join('')}</div>` : ''}
+          ${c.dataProps ? `<div style="margin-top:8px"><b style="font-size:13.5px">数据属性：</b>${c.dataProps.map((s) => `<span class="chip" style="margin:3px 4px 0 0">${esc(s)}</span>`).join('')}</div>` : ''}
+        </div>
+      </details>`).join('');
+
+    const opRows = on.objectProperties.map((p) => `
+      <tr><td><b>${esc(p.name)}</b><br><span style="font-size:12px;color:var(--ink-3)">${esc(p.en)}</span></td>
+      <td>${esc(p.dom)} → ${esc(p.range)}</td>
+      <td><span class="chip">${esc(p.layer)}</span></td>
+      <td>${p.items.map((i) => `<span class="chip" style="margin:2px 3px 0 0">${esc(i)}</span>`).join('')}</td></tr>`).join('');
+
+    const dpRows = on.datatypeProperties.map((p) => `
+      <tr><td><b>${esc(p.name)}</b></td><td>${esc(p.id)}</td><td>${esc(p.dom)}</td><td>${esc(p.range)}</td></tr>`).join('');
+
+    const figChips = ent.types.map((t) => `<span class="chip" style="border-color:${t.color};color:${t.color}">${esc(t.name)} · ${t.n}</span>`).join('');
+    const thChips = tp.theme_total ? Object.keys(tp.theme_total).map((k) => `<span class="chip">${esc(k)}</span>`).join('') : '';
+    const claimCards = on.vocabularies.claimLevel.terms.map((t) => `
+      <div class="card"><h3>${esc(t.label)}</h3><p>${esc(t.desc)}</p></div>`).join('');
+    const relChips = on.vocabularies.relationKind.terms.map((t) => `<span class="chip">${esc(t.label)}</span>`).join('');
+
+    const tripleRows = on.triples.map((t) => `
+      <tr><td>${esc(t.s)}</td><td>${esc(t.p)}</td><td>${esc(t.o)}</td><td><span class="chip">${esc(t.axis)}</span></td><td style="color:var(--ink-3)">${esc(t.note || '')}</td></tr>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">本体规范 · TBox</span>
+        <h1>本体架构<span class="seal">本</span></h1>
+        <p class="sub">${esc(om.architecture)}</p>
+        <p class="intro">${esc(om.scope)}</p>
+      </header>
+
+      ${sec('架构总纲', 'Architecture')}
+        <div class="grid g4 reveal">
+          <div class="kpi"><div class="v">6<small>轴</small></div><div class="k">横向分类维度</div></div>
+          <div class="kpi"><div class="v">7<small>层</small></div><div class="k">纵向抽象阶梯</div></div>
+          <div class="kpi"><div class="v">${on.classes.length}<small>类</small></div><div class="k">顶层与子类</div></div>
+          <div class="kpi"><div class="v">${on.objectProperties.reduce((s, p) => s + p.items.length, 0)}<small>项</small></div><div class="k">对象属性取值</div></div>
+        </div>
+        <p class="section-note" style="margin-top:14px">${esc(om.formalism)}　叙述时间跨度：${esc(om.storySpan)}。</p>
+      </section>
+
+      ${sec('七层抽象阶梯', 'Seven Layers')}
+        ${layers}
+      </section>
+
+      ${sec('六轴 × 七层 矩阵', 'Axis × Layer')}
+        <p class="section-note">轴回答“横向属于哪一类”，层回答“纵向处于哪一抽象级”，二者独立取值、正交分离。</p>
+        <table><thead><tr><th>轴 \\ 层</th>${lid.map((x) => `<th style="text-align:center">${esc(x)}</th>`).join('')}</tr></thead>
+        <tbody>${matrix}</tbody></table>
+      </section>
+
+      ${sec('六轴释义', 'Axis Definitions')}
+        <div class="grid g3 reveal">${axisCards}</div>
+      </section>
+
+      ${sec('类与子类', 'Classes')}
+        ${classes}
+      </section>
+
+      ${sec('对象属性', 'Object Properties')}
+        <table><thead><tr><th>属性</th><th>定义域 → 值域</th><th>层</th><th>取值</th></tr></thead><tbody>${opRows}</tbody></table>
+      </section>
+
+      ${sec('数据属性', 'Datatype Properties')}
+        <table><thead><tr><th>名称</th><th>标识</th><th>宿主类</th><th>类型</th></tr></thead><tbody>${dpRows}</tbody></table>
+      </section>
+
+      ${sec('受控词表', 'Vocabularies')}
+        <p class="section-note">形象类型（八类儒林群像）</p>
+        <div class="chips" style="margin-bottom:18px">${figChips}</div>
+        <p class="section-note">主题轴（八大主题）</p>
+        <div class="chips" style="margin-bottom:18px">${thChips}</div>
+        <p class="section-note">关系类型（人物—人物）</p>
+        <div class="chips" style="margin-bottom:18px">${relChips}</div>
+        <p class="section-note">结论三级</p>
+        <div class="grid g3 reveal">${claimCards}</div>
+      </section>
+
+      ${sec('三元组样例', 'Triples')}
+        <table><thead><tr><th>主体</th><th>谓语</th><th>客体</th><th>轴</th><th>注</th></tr></thead><tbody>${tripleRows}</tbody></table>
+      </section>
+    `);
+  }
+
+  /* ---------------- 儒林图谱 ---------------- */
+  async function graph() {
+    const [ent, rel] = await Promise.all([J('entities.json'), J('relations.json')]);
+    const tmap = {}; ent.types.forEach((t) => { tmap[t.id] = t; });
+    const pmap = {}; ent.people.forEach((p) => { pmap[p.id] = p; });
+
+    const cats = ent.types.map((t) => ({ name: t.name, itemStyle: { color: t.color } }));
+    const nodes = ent.people.map((p) => ({
+      id: p.id, name: p.name, value: p.size || 10,
+      symbolSize: Math.max(14, Math.min(46, (p.size || 10) * 0.75)),
+      category: ent.types.findIndex((t) => t.id === p.type),
+      label: { show: (p.size || 0) >= 34 }
+    }));
+    const links = rel.edges.filter((e) => pmap[e[0]] && pmap[e[1]]).map((e) => ({
+      source: e[0], target: e[1], kind: e[2],
+      lineStyle: { width: 1.2, curveness: 0.08, color: '#c9bfa8' }
+    }));
+
+    const list = ent.people.slice().sort((a, b) => (b.size || 0) - (a.size || 0))
+      .map((p) => `<button data-id="${p.id}">${esc(p.name)}</button>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">人物谱系轴 · 社会关系轴</span>
+        <h1>儒林图谱<span class="seal">谱</span></h1>
+        <p class="sub">FIGURE RELATION NETWORK</p>
+        <p class="intro">${ent.people.length} 位人物、${rel.edges.length} 条关系边，按八类形象着色。点击节点或右侧人物索引，查看小传与关系。</p>
+      </header>
+
+      ${sec('关系网络', 'Network')}
+        <div class="split">
+          ${chartBox('cGraph', 620)}
+          <div>
+            <div class="sidebar">
+              <h4>人物索引（按出场权重）</h4>
+              <div class="plist" id="plist">${list}</div>
+            </div>
+            <div id="detail"><div class="empty">点选一位人物，查看其小传与关联。</div></div>
+          </div>
+        </div>
+      </section>
+
+      ${sec('关系维度', 'Relation Dimensions')}
+        <div class="grid g2 reveal">
+          ${rel.dimensions.map((d) => `<div class="card"><h3>${esc(d.t)}</h3><div class="chips">${d.items.map((i) => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('')}
+        </div>
+      </section>
+    `);
+
+    const chart = mkChart('cGraph', {
+      tooltip: {
+        formatter: (x) => x.dataType === 'edge' ? `${esc(x.data.kind)}` : `${esc(x.data.name)}`
+      },
+      legend: [{ data: cats.map((c) => c.name), bottom: 0, textStyle: { fontSize: 12 } }],
+      series: [{
+        type: 'graph', layout: 'force', roam: true, draggable: true,
+        categories: cats, data: nodes, links: links,
+        force: { repulsion: 220, edgeLength: [60, 140], gravity: 0.08 },
+        emphasis: { focus: 'adjacency', label: { show: true } },
+        lineStyle: { opacity: 0.7 }
+      }]
+    });
+
+    function showDetail(p) {
+      const t = tmap[p.type] || {};
+      const rels = rel.edges.filter((e) => e[0] === p.id || e[1] === p.id)
+        .map((e) => {
+          const other = e[0] === p.id ? pmap[e[1]] : pmap[e[0]];
+          return other ? `<span class="chip">${esc(e[2])} · ${esc(other.name)}</span>` : '';
+        }).join('');
+      $('#detail').innerHTML = `
+        <div class="pname serif" style="font-size:19px;font-weight:800">${esc(p.name)}</div>
+        <div style="margin:6px 0"><span class="chip" style="border-color:${t.color || '#999'};color:${t.color || '#999'}">${esc(t.name || '')}</span>
+          <span class="chip">第 ${esc(p.ch)} 回登场</span>${p.native ? `<span class="chip">${esc(p.native)}</span>` : ''}</div>
+        <div style="color:var(--dian);font-weight:700;font-size:14px">${esc(p.role || '')}</div>
+        <p style="font-size:14.5px;margin:8px 0 0">${esc(p.bio || '')}</p>
+        ${rels ? `<div style="margin-top:10px"><b style="font-size:13.5px">关联：</b><div class="chips" style="margin-top:6px">${rels}</div></div>` : ''}`;
+    }
+    if (chart) chart.on('click', (p) => { if (p.dataType === 'node' && pmap[p.data.id]) showDetail(pmap[p.data.id]); });
+    $('#plist').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const p = pmap[b.dataset.id]; if (!p) return;
+      showDetail(p);
+      if (chart) { chart.dispatchAction({ type: 'highlight', name: p.name }); }
+    });
+  }
+
+  /* ---------------- 人物志 ---------------- */
+  async function people() {
+    const ent = await J('entities.json');
+    const tmap = {}; ent.types.forEach((t) => { tmap[t.id] = t; });
+
+    const tags = `<button class="ftag" data-t="all" aria-pressed="true">全部 ${ent.people.length}</button>` +
+      ent.types.map((t) => `<button class="ftag" data-t="${t.id}" aria-pressed="false"
+        style="--c:${t.color}">${esc(t.name)} ${ent.people.filter((p) => p.type === t.id).length}</button>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">人物谱系轴</span>
+        <h1>人物志<span class="seal">人</span></h1>
+        <p class="sub">DRAMATIS PERSONAE</p>
+        <p class="intro">全书 58 位人物，按对待功名富贵的姿态分为八类。可按形象筛选、按姓名检索。</p>
+      </header>
+      ${sec('人物索引', 'Index')}
+        <div class="filters">
+          <input type="search" id="q" placeholder="输入姓名或身份检索…">
+          ${tags}
+        </div>
+        <div class="grid g3 reveal" id="plist"></div>
+      </section>
+    `);
+
+    let flt = 'all', kw = '';
+    function render() {
+      const list = ent.people.filter((p) =>
+        (flt === 'all' || p.type === flt) &&
+        (!kw || (p.name + p.role + (p.native || '') + (p.alias || '')).includes(kw)));
+      $('#plist').innerHTML = list.length ? list.map((p) => {
+        const t = tmap[p.type] || {};
+        return `<div class="card person-card">
+          <div class="pname">${esc(p.name)}${p.alias ? `<span style="font-size:12px;color:var(--ink-3)">　${esc(p.alias)}</span>` : ''}</div>
+          <div class="pmeta"><span class="chip" style="border-color:${t.color};color:${t.color}">${esc(t.name || '')}</span> 第 ${esc(p.ch)} 回</div>
+          <div class="prole">${esc(p.role || '')}${p.native ? '　·　' + esc(p.native) : ''}</div>
+          <div class="pbio">${esc(p.bio || '')}</div>
+        </div>`;
+      }).join('') : '<div class="notice">没有匹配的人物。</div>';
+    }
+    $('#q').addEventListener('input', (e) => { kw = e.target.value.trim(); render(); });
+    $$('.ftag').forEach((b) => b.addEventListener('click', () => {
+      flt = b.dataset.t;
+      $$('.ftag').forEach((x) => { x.setAttribute('aria-pressed', String(x === b)); x.style.color = x === b ? '#fff' : (x.dataset.t === 'all' ? '' : (tmap[x.dataset.t] || {}).color); x.style.background = x === b ? (x.dataset.t === 'all' ? 'var(--dian)' : (tmap[x.dataset.t] || {}).color) : ''; });
+      render();
+    }));
+    render();
+  }
+
+  /* ---------------- 回目结构 ---------------- */
+  async function chapters() {
+    const ch = await J('chapters.json');
+    const band = ch.hui.map((h) => {
+      const u = ch.units.find((x) => h[0] >= x.from && h[0] <= x.to) || {};
+      return `<div title="第${h[0]}回 ${esc(h[1])} ${esc(h[2])}" style="flex:1;height:52px;background:${u.color};opacity:.72"></div>`;
+    }).join('');
+
+    const acc = ch.units.map((u) => `
+      <details>
+        <summary><span class="badge2" style="background:${u.color}">第 ${u.from}–${u.to} 回</span>${esc(u.name)}</summary>
+        <div class="dbody">
+          <p>${esc(u.desc)}</p>
+          <table style="margin-top:10px"><thead><tr><th style="width:70px">回次</th><th>上句</th><th>下句</th></tr></thead><tbody>
+          ${ch.hui.filter((h) => h[0] >= u.from && h[0] <= u.to).map((h) => `<tr><td>${h[0]}</td><td>${esc(h[1])}</td><td>${esc(h[2])}</td></tr>`).join('')}
+          </tbody></table>
+        </div>
+      </details>`).join('');
+
+    const ex = ch.excerpts.map((e) => `
+      <div class="card">
+        <h3>${esc(e.title)}</h3>
+        <p style="color:var(--ink-3);font-size:13px">${esc(e.src)}</p>
+        <p style="margin-top:8px">${esc(e.text)}</p>
+        <p style="margin-top:8px;color:var(--dian);font-size:14px">${esc(e.view)}</p>
+      </div>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">回目叙事轴</span>
+        <h1>回目结构<span class="seal">回</span></h1>
+        <p class="sub">56 CHAPTERS · 12 UNITS</p>
+        <p class="intro">五十六回结成十二个叙事单元。结构“虽云长篇，颇同短制”，以“递入”衔接、以“互见”补足。</p>
+      </header>
+      ${sec('五十六回色带', 'Chapter Band')}
+        <div style="display:flex;gap:2px;border-radius:4px;overflow:hidden;margin-bottom:18px">${band}</div>
+        <div class="chips">${ch.units.map((u) => `<span class="chip dot" style="color:${u.color}">■ ${esc(u.name)}</span>`).join('')}</div>
+      </section>
+      ${sec('十二个叙事单元', 'Twelve Units')}
+        ${acc}
+      </section>
+      ${sec('名篇名段', 'Excerpts')}
+        <div class="grid g2 reveal">${ex}</div>
+      </section>
+    `);
+  }
+
+  /* ---------------- 版本谱系 ---------------- */
+  async function editions() {
+    const [ed, co] = await Promise.all([J('editions.json'), J('corpus.json')]);
+
+    const tl = ed.editions.map((e) => `
+      <div class="tl-item">
+        <div class="era">${esc(e.era)}</div>
+        <div class="nm">${esc(e.no)}　${esc(e.name)}　<span style="font-size:12px;color:var(--ink-3)">${esc(e.hui)} 回 · ${esc(e.reform)}</span></div>
+        <div class="nt">${esc(e.note)}</div>
+      </div>`).join('');
+
+    const dl = co.files.concat([co.full]).map((t) => `
+      <div class="card">
+        <h3>${esc(t.name)}</h3>
+        <p>${esc(t.note || '')}</p>
+        <div class="chips">
+          <span class="chip">${esc(t.hui)} 回</span>
+          ${t.chars ? `<span class="chip">${(t.chars / 10000).toFixed(1)} 万字</span>` : ''}
+          ${t.src ? `<span class="chip">${esc(t.src)}</span>` : ''}
+        </div>
+        <p style="margin-top:12px"><a class="btn" href="data/text/${encodeURIComponent(t.file)}" download>下载全文</a></p>
+      </div>`).join('');
+
+    // 异文举例
+    const samples = [];
+    Object.keys(ed.compare).forEach((k) => {
+      const c = ed.compare[k];
+      (c.sample || []).forEach((s) => samples.push({ ch: k, a: s.a, b: s.b }));
+    });
+    const sampleRows = samples.slice(0, 24).map((s) => `<tr><td>第 ${s.ch} 回</td><td>${esc(s.a)}</td><td>${esc(s.b)}</td></tr>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">文献版本轴</span>
+        <h1>版本谱系<span class="seal">版</span></h1>
+        <p class="sub">EDITIONS · TEXTUAL CRITICISM</p>
+        <p class="intro">自乾隆抄本至现代校注本，13 个版本节点。多属影印与馆藏，可获得完整数字全文者为 56 回本系统的三种。</p>
+      </header>
+
+      ${sec('版本源流时间轴', 'Timeline')}
+        <div class="timeline">${tl}</div>
+      </section>
+
+      ${sec('可获得全文的数字版本', 'Downloadable Texts')}
+        <div class="grid g3 reveal">${dl}</div>
+      </section>
+
+      ${sec('逐回篇幅对照', 'Chapter Lengths')}
+        <p class="section-note">以 5000言本与维基文库底本逐回字数对照，可见两本规模相埒。</p>
+        ${chartBox('cCmp', 420)}
+      </section>
+
+      ${sec('异文举例', 'Variant Readings')}
+        <p class="section-note">两本对同一回的文字差异抽样（左为 5000言本，右为维基文库底本）。</p>
+        <table><thead><tr><th style="width:90px">回次</th><th>5000言本</th><th>维基文库底本</th></tr></thead><tbody>${sampleRows}</tbody></table>
+      </section>
+    `);
+
+    const chs = Object.keys(ed.compare).sort((a, b) => +a - +b);
+    mkChart('cCmp', {
+      tooltip: { trigger: 'axis' },
+      legend: { data: ['5000言本', '维基文库底本'], top: 0 },
+      grid: { left: 60, right: 24, top: 40, bottom: 60 },
+      xAxis: { type: 'category', data: chs.map((c) => c), axisLabel: { fontSize: 11 } },
+      yAxis: { type: 'value', name: '字数', nameTextStyle: { fontSize: 11 } },
+      dataZoom: [{ type: 'inside' }, { type: 'slider', height: 16, bottom: 8 }],
+      series: [
+        { name: '5000言本', type: 'bar', data: chs.map((c) => ed.compare[c].len5000), itemStyle: { color: '#2c4a6e' } },
+        { name: '维基文库底本', type: 'bar', data: chs.map((c) => ed.compare[c].lenjg), itemStyle: { color: '#c1913c' } }
+      ]
+    });
+  }
+
+  /* ---------------- 主题分析 ---------------- */
+  async function topics() {
+    const [tp, st, ent] = await Promise.all([J('topics.json'), J('stats.json'), J('entities.json')]);
+    const themes = Object.keys(tp.theme_total);
+    const tmap = {}; ent.types.forEach((t) => { tmap[t.id] = t; });
+
+    const bars = ['#a8322d', '#2c4a6e', '#4a6741', '#7c5a8c', '#c1913c', '#b03a2e', '#6d5b8c', '#2e7d78'];
+
+    // 热力图数据
+    const hm = [];
+    themes.forEach((th, i) => {
+      const arr = tp.theme_by_chapter[th] || {};
+      for (let c = 1; c <= 56; c++) hm.push([c - 1, i, arr[String(c)] || 0]);
+    });
+
+    const bg20 = tp.bigrams.slice(0, 20);
+    const pf = Object.keys(st.person_freq).map((k) => st.person_freq[k])
+      .sort((a, b) => b.count - a.count).slice(0, 20);
+    const pl = Object.keys(st.place_freq).map((k) => ({ name: k, n: st.place_freq[k] }))
+      .sort((a, b) => b.n - a.n);
+
+    const themeCards = themes.map((th, i) => `
+      <div class="card" style="border-top:4px solid ${bars[i % bars.length]}">
+        <h3>${esc(th)}</h3>
+        <p style="font-family:var(--serif);font-size:28px;font-weight:800;color:${bars[i % bars.length]}">${tp.theme_total[th]}</p>
+        <p>全书出现次数</p>
+      </div>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">主题义理轴</span>
+        <h1>主题分析<span class="seal">题</span></h1>
+        <p class="sub">THEMATIC ANALYSIS</p>
+        <p class="intro">“功名富贵”四字为一篇之骨，由此生发八大主题。以下以通文本统计，量化各主题的分布与强度。</p>
+      </header>
+
+      ${sec('八大主题轴', 'Themes')}
+        <div class="grid g4 reveal">${themeCards}</div>
+      </section>
+
+      ${sec('主题强度', 'Theme Intensity')}
+        ${chartBox('cTheme', 360)}
+      </section>
+
+      ${sec('主题 × 回目 热力图', 'Theme × Chapter')}
+        <p class="section-note">纵向为八大主题，横向为五十六回；颜色越深，该主题在该回越浓。可见礼教孝节于第四十八回前后骤浓，诗酒风流聚于名士会集诸回。</p>
+        <div class="chart-scroll"><div class="chart" style="min-width:820px"><div id="cHeat" style="height:340px"></div></div></div>
+      </section>
+
+      ${sec('高频语汇', 'Top Bigrams')}
+        ${chartBox('cBi', 520)}
+      </section>
+
+      ${sec('人物出场频次', 'Character Frequency')}
+        ${chartBox('cPf', 520)}
+      </section>
+
+      ${sec('地理出现频次', 'Place Frequency')}
+        ${chartBox('cPl', 320)}
+      </section>
+    `);
+
+    mkChart('cTheme', {
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      grid: { left: 100, right: 30, top: 16, bottom: 24 },
+      xAxis: { type: 'value' },
+      yAxis: { type: 'category', data: themes, axisLabel: { fontSize: 13 } },
+      series: [{
+        type: 'bar', barWidth: '60%',
+        data: themes.map((th, i) => ({ value: tp.theme_total[th], itemStyle: { color: bars[i % bars.length], borderRadius: [0, 4, 4, 0] } })),
+        label: { show: true, position: 'right', fontSize: 12 }
+      }]
+    });
+
+    mkChart('cHeat', {
+      tooltip: { formatter: (p) => `第 ${p.value[0] + 1} 回<br>${themes[p.value[1]]}：${p.value[2]}` },
+      grid: { left: 96, right: 20, top: 16, bottom: 40 },
+      xAxis: { type: 'category', data: Array.from({ length: 56 }, (_, i) => i + 1), name: '回', nameLocation: 'end', axisLabel: { fontSize: 9, interval: 4 } },
+      yAxis: { type: 'category', data: themes, axisLabel: { fontSize: 12 } },
+      visualMap: { min: 0, max: Math.max(1, ...hm.map((h) => h[2])), calculable: true, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: ['#f6f1e7', '#c1913c', '#a8322d'] } },
+      series: [{ type: 'heatmap', data: hm, progressive: 2000, itemStyle: { borderColor: '#f6f1e7', borderWidth: 0.5 } }]
+    });
+
+    mkChart('cBi', {
+      tooltip: {},
+      grid: { left: 80, right: 40, top: 16, bottom: 24 },
+      xAxis: { type: 'value' },
+      yAxis: { type: 'category', inverse: true, data: bg20.map((b) => b[0]), axisLabel: { fontSize: 12 } },
+      series: [{
+        type: 'bar', barWidth: '62%',
+        data: bg20.map((b) => b[1]),
+        itemStyle: { color: '#2c4a6e', borderRadius: [0, 4, 4, 0] },
+        label: { show: true, position: 'right', fontSize: 11 }
+      }]
+    });
+
+    mkChart('cPf', {
+      tooltip: {},
+      grid: { left: 80, right: 40, top: 16, bottom: 24 },
+      xAxis: { type: 'value' },
+      yAxis: { type: 'category', inverse: true, data: pf.map((p) => p.name), axisLabel: { fontSize: 12 } },
+      series: [{
+        type: 'bar', barWidth: '62%',
+        data: pf.map((p) => ({ value: p.count, itemStyle: { color: (tmap[p.type] || {}).color || '#888', borderRadius: [0, 4, 4, 0] } })),
+        label: { show: true, position: 'right', fontSize: 11 }
+      }]
+    });
+
+    mkChart('cPl', {
+      tooltip: {},
+      grid: { left: 60, right: 30, top: 24, bottom: 24 },
+      xAxis: { type: 'category', data: pl.map((p) => p.name), axisLabel: { fontSize: 12 } },
+      yAxis: { type: 'value' },
+      series: [{
+        type: 'bar', barWidth: '50%',
+        data: pl.map((p) => p.n), itemStyle: { color: '#4a6741', borderRadius: [4, 4, 0, 0] },
+        label: { show: true, position: 'top', fontSize: 12 }
+      }]
+    });
+  }
+
+  /* ---------------- 全文阅读 ---------------- */
+  async function read() {
+    const [co, ch] = await Promise.all([J('corpus.json'), J('chapters.json')]);
+    const files = [{ name: '维基文库底本（推荐）', file: co.reader_base }]
+      .concat(co.files.filter((f) => f.file !== co.reader_base));
+    let curFile = co.reader_base, chaptersSplit = null, curNo = 1;
+    const textCache = {};
+
+    function splitChapters(text) {
+      const re = /(?:^|\n)[ \t　]*第([一二三四五六七八九十百零〇两]+)回[ \t　]*([^\n]*)/g;
+      const marks = [];
+      let m;
+      while ((m = re.exec(text)) !== null) marks.push({ no: cn2num(m[1]), title: m[2].trim(), idx: m.index, end: re.lastIndex });
+      const out = [];
+      for (let i = 0; i < marks.length; i++) {
+        const body = text.slice(marks[i].end, i + 1 < marks.length ? marks[i + 1].idx : text.length).trim();
+        out.push({ no: marks[i].no, title: marks[i].title, body });
+      }
+      return out;
+    }
+
+    async function getText(f) {
+      if (textCache[f]) return textCache[f];
+      const res = await fetch('data/text/' + f, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(f + ' HTTP ' + res.status);
+      const t = await res.text(); textCache[f] = t; return t;
+    }
+
+    const navBtns = ch.hui.map((h) => `<button data-no="${h[0]}">第${h[0]}回　${esc(h[1])}</button>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">文献版本轴 · 全文</span>
+        <h1>全文阅读<span class="seal">阅</span></h1>
+        <p class="sub">FULL TEXT READER</p>
+        <p class="intro">按回通读《儒林外史》全文。文本文件由页面按需读取，不写入网页；可切换版本、一键下载。</p>
+      </header>
+      ${sec('阅读器', 'Reader')}
+        <div class="reader-tools">
+          <label>版本：<select id="vsel">${files.map((f) => `<option value="${esc(f.file)}">${esc(f.name)}</option>`).join('')}</select></label>
+          <span id="stat" style="font-size:13px;color:var(--ink-3)"></span>
+        </div>
+        <div class="reader">
+          <div class="reader-nav" id="rnav">${navBtns}</div>
+          <div class="reader-main">
+            <h3 id="rtitle">加载中…</h3>
+            <div class="src" id="rsrc"></div>
+            <div class="txt" id="rtext">正在读取文本…</div>
+          </div>
+        </div>
+      </section>
+    `);
+
+    async function load() {
+      const st = $('#stat');
+      try {
+        const txt = await getText(curFile);
+        chaptersSplit = splitChapters(txt);
+        st.textContent = `共 ${chaptersSplit.length} 回 · 约 ${(txt.length / 10000).toFixed(1)} 万字`;
+        const html = chaptersSplit.map((c) => `<div style="padding:2px 0">第${c.no}回　${esc(c.title)}</div>`).join('');
+        $('#rsrc').innerHTML = '本版回目：' + (chaptersSplit.length) + ' 回';
+        render();
+      } catch (e) {
+        $('#rtitle').textContent = '无法读取文本';
+        $('#rtext').innerHTML = '<div class="notice">未能读取文本文件。<b>注意：</b>本页数据以 fetch 方式读取 JSON/TXT，直接从 file:// 双击打开会被浏览器拦截。请通过本地服务器或部署后的网址访问（例如在目录内执行 <code>python3 -m http.server</code> 后访问 http://localhost:8000/）。</div>';
+        st.textContent = '';
+      }
+    }
+
+    function render() {
+      if (!chaptersSplit) return;
+      const c = chaptersSplit.find((x) => x.no === curNo) || chaptersSplit[0];
+      if (!c) return;
+      $('#rtitle').textContent = `第${c.no}回　${c.title}`;
+      $('#rsrc').textContent = `底本文件：${curFile}`;
+      $('#rtext').textContent = c.body;
+      $('#rtext').scrollTop = 0;
+      $$('#rnav button').forEach((b) => b.classList.toggle('active', +b.dataset.no === c.no));
+    }
+
+    $('#vsel').addEventListener('change', (e) => { curFile = e.target.value; chaptersSplit = null; load(); });
+    $('#rnav').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { curNo = +b.dataset.no; render(); } });
+    load();
+  }
+
+  /* ---------------- 路由 ---------------- */
+  const PAGES = { home, ontology, graph, people, chapters, editions, topics, read };
+
+  async function boot() {
+    try { await buildNav(); } catch (e) { /* 导航失败不阻断正文 */ }
+    const page = document.body.dataset.page || 'home';
+    try {
+      await (PAGES[page] || home)();
+    } catch (e) {
+      mount(`<div class="notice" style="margin-top:40px"><b>数据未能加载：</b>${esc(e.message)}。
+        本页内容由 <code>data/*.json</code> 按需读取生成。若你是<b>直接双击打开 HTML</b>（file:// 协议），
+        浏览器会阻止读取本地数据文件；请改用本地服务器或部署后的网址访问，例如在本目录执行
+        <code>python3 -m http.server 8000</code>，再打开 http://localhost:8000/。</div>`);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
