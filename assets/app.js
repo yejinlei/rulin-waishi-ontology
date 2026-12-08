@@ -771,89 +771,114 @@
     });
   }
 
-  /* ---------------- 全文阅读 ---------------- */
+  /* ---------------- 全文阅读 · 正文与批语 ---------------- */
+  const RV_JCOLOR = {
+    '卧评': '#a8322d', '黄评': '#2c4a6e', '齐评': '#3a6b4a', '天二评': '#b07d2a',
+    '天一评': '#8a6a1f', '石史评': '#7a5a8a', '萍叟评': '#4a6b7a', '平步青': '#8a6a4a',
+    '约评': '#6b6b6b', '评': '#8a8072'
+  };
+  const RV_EDS = [
+    { k: '会校本', label: '会校本·含批语' },
+    { k: '5000言本', label: '5000言 简体' },
+    { k: '汉典繁体本', label: '汉典 繁体' },
+    { k: '白话今译', label: '白话今译' }
+  ];
+  const RV_JUDGES = ['卧评', '黄评', '齐评', '天二评', '天一评', '石史评', '萍叟评', '平步青', '约评', '评'];
+
   async function read() {
-    const [co, ch] = await Promise.all([J('corpus.json'), J('chapters.json')]);
-    const files = [{ name: '维基文库底本（推荐）', file: co.reader_base }]
-      .concat(co.files.filter((f) => f.file !== co.reader_base));
-    let curFile = co.reader_base, chaptersSplit = null, curNo = 1;
-    const textCache = {};
+    const idx = await J('reader/index.json');
+    const chapters = idx.chapters || [];
+    const state = { no: 1, ed: '会校本', judges: new Set(['卧评', '黄评', '齐评', '天二评']), onlyAnno: false, baihua: true };
+    const cache = {};
+    const get = async (n) => { const k = String(n).padStart(2, '0'); if (!cache[k]) cache[k] = await J('reader/' + k + '.json'); return cache[k]; };
 
-    function splitChapters(text) {
-      const re = /(?:^|\n)[ \t　]*第([一二三四五六七八九十百零〇两]+)回[ \t　]*([^\n]*)/g;
-      const marks = [];
-      let m;
-      while ((m = re.exec(text)) !== null) marks.push({ no: cn2num(m[1]), title: m[2].trim(), idx: m.index, end: re.lastIndex });
-      const out = [];
-      for (let i = 0; i < marks.length; i++) {
-        const body = text.slice(marks[i].end, i + 1 < marks.length ? marks[i + 1].idx : text.length).trim();
-        out.push({ no: marks[i].no, title: marks[i].title, body });
-      }
-      return out;
-    }
-
-    async function getText(f) {
-      if (textCache[f]) return textCache[f];
-      const res = await fetch('data/text/' + f, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(f + ' HTTP ' + res.status);
-      const t = await res.text(); textCache[f] = t; return t;
-    }
-
-    const navBtns = ch.hui.map((h) => `<button data-no="${h[0]}">第${h[0]}回　${esc(h[1])}</button>`).join('');
+    const chapOpts = chapters.map((c) => `<option value="${c.no}">${esc(c.title)}</option>`).join('');
+    const edBtns = RV_EDS.map((e) => `<button data-ed="${esc(e.k)}">${esc(e.label)}</button>`).join('');
+    const jdBtns = RV_JUDGES.map((j) => `<button data-j="${esc(j)}">${esc(j)}</button>`).join('');
 
     mount(`
       <header class="hero">
-        <span class="badge">文献版本轴 · 全文</span>
+        <span class="badge">正文 · 九家批语</span>
         <h1>全文阅读<span class="seal">阅</span></h1>
-        <p class="sub">FULL TEXT READER</p>
-        <p class="intro">按回通读《儒林外史》全文。文本文件由页面按需读取，不写入网页；可切换版本、一键下载。</p>
+        <p class="sub">FULL TEXT · COMMENTARY</p>
+        <p class="intro">正文按原文位置夹注九家批语，可逐家开关；并可在会校本、5000言、汉典繁体、白话今译四种底本间逐回对读。正文与批语外置于 <code>data/reader/</code>，不写入网页。</p>
       </header>
       ${sec('阅读器', 'Reader')}
-        <div class="reader-tools">
-          <label>版本：<select id="vsel">${files.map((f) => `<option value="${esc(f.file)}">${esc(f.name)}</option>`).join('')}</select></label>
-          <span id="stat" style="font-size:13px;color:var(--ink-3)"></span>
-        </div>
-        <div class="reader">
-          <div class="reader-nav" id="rnav">${navBtns}</div>
-          <div class="reader-main">
-            <h3 id="rtitle">加载中…</h3>
-            <div class="src" id="rsrc"></div>
-            <div class="txt" id="rtext">正在读取文本…</div>
+        <div class="card rv-bar">
+          <div class="rv-row">
+            <label class="rv-lab">回目<select id="rv-chap">${chapOpts}</select></label>
+            <button class="btn" id="rv-prev">‹ 上一回</button>
+            <button class="btn" id="rv-next">下一回 ›</button>
+            <span class="rv-lab" id="rv-count"></span>
+          </div>
+          <div class="rv-row"><span class="rv-lab">底本</span><div class="rv-btns" id="rv-eds">${edBtns}</div></div>
+          <div class="rv-row"><span class="rv-lab">评家</span><div class="rv-btns" id="rv-judges">${jdBtns}</div></div>
+          <div class="rv-row">
+            <label class="rv-chk"><input type="checkbox" id="rv-only"> 只看批语</label>
+            <label class="rv-chk"><input type="checkbox" id="rv-bai" checked> 附白话</label>
+            <span class="rv-note">夹批按原文位置置于句间，颜色随评家；会校本另附回末总评，白话今译为逐句今译。</span>
           </div>
         </div>
+        <div class="card rv-body" id="rv-body"><div class="loading">正在读取正文…</div></div>
       </section>
     `);
 
-    async function load() {
-      const st = $('#stat');
-      try {
-        const txt = await getText(curFile);
-        chaptersSplit = splitChapters(txt);
-        st.textContent = `共 ${chaptersSplit.length} 回 · 约 ${(txt.length / 10000).toFixed(1)} 万字`;
-        const html = chaptersSplit.map((c) => `<div style="padding:2px 0">第${c.no}回　${esc(c.title)}</div>`).join('');
-        $('#rsrc').innerHTML = '本版回目：' + (chaptersSplit.length) + ' 回';
-        render();
-      } catch (e) {
-        $('#rtitle').textContent = '无法读取文本';
-        $('#rtext').innerHTML = '<div class="notice">未能读取文本文件。<b>注意：</b>本页数据以 fetch 方式读取 JSON/TXT，直接从 file:// 双击打开会被浏览器拦截。请通过本地服务器或部署后的网址访问（例如在目录内执行 <code>python3 -m http.server</code> 后访问 http://localhost:8000/）。</div>';
-        st.textContent = '';
+    function anno(b) {
+      const col = RV_JCOLOR[b.s] || '#8a8072';
+      return `<div class="rv-anno" style="color:${col}"><span class="src">${esc(b.s || '评')}</span>${esc(b.t)}</div>`;
+    }
+
+    async function render() {
+      const d = await get(state.no);
+      const isHui = state.ed === '会校本';
+      const na = (d['会校本'] || []).filter((b) => b.k === 'anno').length;
+      let html = `<div class="rv-hd">${esc(d.title)}</div>`;
+      html += `<div class="rv-src">底本 ${esc(state.ed)}${isHui ? '　·　夹批 ' + na + ' 条　·　回末总评 ' + (d['回末总评'] || []).length + ' 条' : ''}</div>`;
+
+      if (isHui) {
+        for (const b of (d['会校本'] || [])) {
+          if (b.k === 'main') { if (!state.onlyAnno) html += `<p class="rv-p">${esc(b.t)}</p>`; }
+          else if (state.judges.has(b.s)) html += anno(b);
+        }
+        const ends = (d['回末总评'] || []).filter((b) => state.judges.has(b.s));
+        if (ends.length) html += `<div class="rv-end"><h4>回末总评</h4>${ends.map((b) => anno(b)).join('')}</div>`;
+      } else {
+        html += (d[state.ed] || []).map((t) => `<p class="rv-p">${esc(t)}</p>`).join('');
       }
+
+      if (state.baihua && state.ed !== '白话今译' && (d['白话今译'] || []).length) {
+        html += `<div class="rv-bai"><h4>白话今译 · 本回</h4>${d['白话今译'].map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
+      }
+
+      $('#rv-body').innerHTML = html;
+      $('#rv-body').scrollTop = 0;
+      $('#rv-chap').value = String(state.no);
+      $('#rv-count').textContent = `第 ${state.no} / ${chapters.length} 回`;
+      $$('#rv-eds button').forEach((b) => b.classList.toggle('on', b.dataset.ed === state.ed));
+      $$('#rv-judges button').forEach((b) => b.classList.toggle('on', state.judges.has(b.dataset.j)));
     }
 
-    function render() {
-      if (!chaptersSplit) return;
-      const c = chaptersSplit.find((x) => x.no === curNo) || chaptersSplit[0];
-      if (!c) return;
-      $('#rtitle').textContent = `第${c.no}回　${c.title}`;
-      $('#rsrc').textContent = `底本文件：${curFile}`;
-      $('#rtext').textContent = c.body;
-      $('#rtext').scrollTop = 0;
-      $$('#rnav button').forEach((b) => b.classList.toggle('active', +b.dataset.no === c.no));
+    function go(n) {
+      n = Math.min(chapters.length, Math.max(1, n));
+      state.no = n; location.hash = '#' + n; render();
     }
 
-    $('#vsel').addEventListener('change', (e) => { curFile = e.target.value; chaptersSplit = null; load(); });
-    $('#rnav').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { curNo = +b.dataset.no; render(); } });
-    load();
+    $('#rv-chap').addEventListener('change', (e) => go(+e.target.value));
+    $('#rv-prev').addEventListener('click', () => go(state.no - 1));
+    $('#rv-next').addEventListener('click', () => go(state.no + 1));
+    $('#rv-eds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.ed = b.dataset.ed; render(); } });
+    $('#rv-judges').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const j = b.dataset.j;
+      if (state.judges.has(j)) state.judges.delete(j); else state.judges.add(j);
+      render();
+    });
+    $('#rv-only').addEventListener('change', (e) => { state.onlyAnno = e.target.checked; render(); });
+    $('#rv-bai').addEventListener('change', (e) => { state.baihua = e.target.checked; render(); });
+
+    const h = parseInt((location.hash || '').replace('#', ''), 10);
+    state.no = (h >= 1 && h <= chapters.length) ? h : 1;
+    render();
   }
 
   /* ---------------- 评点研究 ---------------- */

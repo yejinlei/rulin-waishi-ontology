@@ -25,7 +25,11 @@
   "vernacular": 56,
   "version_ontology_entities": 63,
   "version_ontology_versions": 15,
-  "variant_forms": 36
+  "variant_forms": 36,
+  "reader_chapters": 56,
+  "reader_annotations": 4410,
+  "reader_end_reviews": 371,
+  "reader_editions": 4
  },
  "axes": [
   {

@@ -203,3 +203,27 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:22px 0 40px;
 .reveal>*:nth-child(7){animation-delay:.26s;}
 .reveal>*:nth-child(8){animation-delay:.30s;}
 @media(prefers-reduced-motion:reduce){.reveal>*{animation:none;}}
+
+/* ---------- 阅读器 v2（正文·批语） ---------- */
+.rv-bar{display:block;padding:14px 18px;}
+.rv-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:7px 0;}
+.rv-lab{font-size:13.5px;color:var(--ink-3);letter-spacing:.08em;}
+.rv-row select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--paper-3);color:var(--ink);max-width:62vw;}
+.rv-btns{display:flex;flex-wrap:wrap;gap:6px;}
+.rv-btns button{font:inherit;font-size:13px;cursor:pointer;padding:4px 11px;border:1px solid var(--line);background:var(--paper-3);color:var(--ink-2);border-radius:4px;transition:.2s;}
+.rv-btns button:hover{background:var(--paper-2);}
+.rv-btns button.on{background:var(--zhu);border-color:var(--zhu);color:#fff;}
+.rv-chk{font-size:13.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;cursor:pointer;}
+.rv-note{font-size:12.5px;color:var(--ink-3);line-height:1.6;flex:1 1 100%;}
+.rv-body{margin-top:16px;padding:26px 30px 34px;max-height:78vh;overflow:auto;}
+.rv-hd{font-family:var(--serif);font-size:22px;font-weight:800;text-align:center;letter-spacing:.06em;margin:6px 0 4px;color:var(--ink);}
+.rv-src{font-size:12.5px;color:var(--ink-3);text-align:center;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.rv-p{font-family:var(--serif);font-size:17px;line-height:2.0;margin:0;text-indent:2em;color:var(--ink);}
+.rv-anno{font-size:14px;line-height:1.75;margin:3px 0 9px 2em;padding-left:10px;border-left:2px solid currentColor;}
+.rv-anno .src{font-family:var(--sans);font-size:11px;letter-spacing:.1em;border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-right:6px;opacity:.85;}
+.rv-end{margin-top:26px;padding-top:16px;border-top:2px solid var(--line);}
+.rv-end h4,.rv-bai h4{font-family:var(--serif);font-size:16px;margin:0 0 12px;color:var(--zhu);letter-spacing:.06em;}
+.rv-bai{margin-top:26px;padding:16px 18px;background:var(--paper-2);border:1px dashed var(--line);border-radius:6px;}
+.rv-bai h4{color:var(--dian);}
+.rv-bai p{font-family:var(--serif);font-size:15.5px;line-height:1.95;margin:0 0 6px;color:var(--ink-2);text-indent:2em;}
+@media(max-width:560px){.rv-body{padding:18px 16px 24px;}.rv-anno{margin-left:1em;}}
