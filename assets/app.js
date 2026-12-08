@@ -1260,7 +1260,181 @@
     });
   }
 
-  const PAGES = { home, ontology, graph, people, chapters, editions, vontology, facsimile, commentary, topics, read };
+  /* ---------------- 专题深研 · 六个创意主题 ---------------- */
+  async function deepdive() {
+    const dd = await J('deepdive.json');
+    const fmtL = (v) => (v >= 10000 ? (v / 10000).toFixed(1) + '万' : v >= 10 ? Math.round(v).toString() : v.toFixed(2));
+    const TABS = [['money', '儒林账簿', '银两'], ['rank', '功名阶梯', '科第'], ['names', '字里玄机', '命名'],
+      ['gather', '雅集巡礼', '集会'], ['decay', '变质切片', '人物'], ['style', '文脉指纹', '文体']];
+    const tabbar = TABS.map((t, i) => `<button class="tab${i === 0 ? ' on' : ''}" data-t="${t[0]}">${t[1]}<small>${t[2]}</small></button>`).join('');
+    const mo = dd.money, rk = dd.rank, nm = dd.names, ga = dd.places.gatherings, pl = dd.places.places, dc = dd.decay, st = dd.style;
+
+    const topEntry = mo.entries.slice().sort((a, b) => b.liang - a.liang)[0];
+    const tierRows = Object.entries(mo.tiers).map(([k, v]) => `<tr><td>${esc(k)}</td><td style="text-align:right">${v}</td></tr>`).join('');
+    const catList = Object.entries(mo.categories).sort((a, b) => b[1] - a[1]);
+    const catBtn = catList.map((c, i) => `<button class="chipbtn${i === 0 ? ' on' : ''}" data-cat="${esc(c[0])}">${esc(c[0])} <b>${c[1]}</b></button>`).join('');
+    const moneyRows = (cat) => (cat === '全部' ? mo.entries : mo.entries.filter((e) => e.cat === cat))
+      .slice().sort((a, b) => b.liang - a.liang).slice(0, 48)
+      .map((e) => `<div class="mrow"><span class="amt">${esc(fmtL(e.liang))}<i>两</i></span><span class="ct">${esc(e.cat)}</span><span class="ch">第${e.ch}回</span><span class="tx">${esc(e.text)}</span></div>`).join('');
+
+    const mxStair = Math.max(...rk.stair.map((x) => x.n));
+    const stairRows = rk.stair.map((s) => `<div class="barrow"><span>${esc(s.name)}</span><i style="width:${Math.round(s.n / mxStair * 100)}%"></i><b>${s.n}</b></div>`).join('');
+    const mxOff = Math.max(...rk.official.map((x) => x.n));
+    const offRows = rk.official.map((s) => `<div class="barrow alt"><span>${esc(s.name)}</span><i style="width:${Math.round(s.n / mxOff * 100)}%"></i><b>${s.n}</b></div>`).join('');
+    const stairCards = rk.people_stairs.map((t) => `<div class="card"><h3>${esc(t.tier)}<span class="tag">${t.n} 人</span></h3>
+      <p class="ppl">${t.people.map((p) => `<span class="chip">${esc(p.name)}</span>`).join('')}</p></div>`).join('');
+
+    const nameCards = nm.items.map((it) => `<div class="card">
+      <h3>${esc(it.name)}<span class="tag">第 ${esc(it.ch)} 回</span></h3>
+      <p class="mean">${esc(it.mean)}</p><p>${esc(it.note)}</p>
+      ${it.evidence.map((e) => `<p class="quote">「${esc(e)}」</p>`).join('')}</div>`).join('');
+    const ybRows = nm.youbang.first_class.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('');
+
+    const gaCards = ga.items.map((g, i) => `<div class="card ga" style="border-top:4px solid ${['#c1913c', '#7c5a8c', '#a8322d', '#2e7d78'][i]}">
+      <h3>${esc(g.name)}</h3>
+      <p class="meta">第 ${esc(g.ch)} 回 · ${esc(g.where)}</p>
+      <p><b>与者</b>：${esc(g.who)}</p><p>${esc(g.note)}</p></div>`).join('');
+
+    const dcCards = dc.persons.map((p) => `<div class="card">
+      <h3>${esc(p.name)}<span class="tag">${esc(p.type)}</span></h3><p class="arc">${esc(p.arc)}</p>
+      <div class="flow">${p.nodes.map((n) => `<div class="node"><span class="dot"></span>
+        <b>第${n.ch}回 · ${esc(n.tag)}</b>
+        ${n.text && n.text[0] ? `<p class="quote">「${esc(n.text[0])}」</p>` : ''}</div>`).join('')}</div></div>`).join('');
+
+    const profs = Object.entries(st.profiles);
+    const styleRows = profs.map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td style="text-align:right">${v.cjk.toLocaleString()}</td>
+      <td style="text-align:right">${v.avg_sent}</td><td style="text-align:right">${v.punct_rate}%</td>
+      <td style="text-align:right">${v.func_rate}%</td><td style="text-align:right">${v.bigram_ttr}%</td>
+      <td style="text-align:right">${v.sim_to_base}%</td></tr>`).join('');
+
+    mount(`
+      <header class="hero small">
+        <span class="badge">专题深研 · 六个切口</span>
+        <h1>${esc(dd.meta.title)}<span class="seal">研</span></h1>
+        <p class="intro">${esc(dd.meta.intro)}</p>
+      </header>
+      <div class="tabs" id="ddTabs">${tabbar}</div>
+      <div id="ddPanels">
+        <div data-p="money">
+          ${sec('儒林账簿 · 银子与功名', 'Ledger')}
+          <p class="section-note">把全书每一处写到钱的地方抽出来，以“两”为纲。共 <b>${mo.total_entries}</b> 条，折银约 <b>${fmtL(mo.total_liang)} 两</b>；最大一笔为第 ${topEntry.ch} 回的 <b>${fmtL(topEntry.liang)} 两</b>。</p>
+          <div class="grid g2">${chartBox('ddMoney', 320)}${chartBox('ddCat', 320)}</div>
+          <div class="grid g2">
+            <div class="card"><h3>数目阶梯</h3><table><tbody>${tierRows}</tbody></table></div>
+            <div class="card"><h3>分类占比</h3><p class="cap">按用途分类，点标签可筛下方条目。</p>
+              <div class="chips">${catBtn}</div></div>
+          </div>
+          </section>
+          ${sec('代表条目', 'Entries')}
+          <div id="ddMoneyList">${moneyRows(catList[0][0])}</div>
+          </section>
+        </div>
+        <div data-p="rank" style="display:none">
+          ${sec('功名阶梯 · 谁在上面', 'Ranks')}
+          <p class="section-note">科举造出一级级台阶：童生、秀才、监生、贡生、举人、进士、翰林。全书对这些身份词的称引，本身就是一部“梯子志”。</p>
+          <div class="grid g2">${chartBox('ddStair', 340)}${chartBox('ddOff', 340)}</div>
+          <div class="grid g2">
+            <div class="card"><h3>科第身份词 · 频次明细</h3>${stairRows}</div>
+            <div class="card"><h3>官职名 · 频次明细</h3>${offRows}</div>
+          </div>
+          </section>
+          ${sec('人物 · 功名身位', 'Figures by Rank')}
+          <div class="grid g3">${stairCards}</div>
+          </section>
+          ${sec('逐回密度', 'Per Chapter')}
+          ${chartBox('ddRankCh', 320)}
+          </section>
+        </div>
+        <div data-p="names" style="display:none">
+          ${sec('字里玄机 · 象形谐音与隐语', 'Ciphers')}
+          <p class="section-note">${esc(nm.note)}</p>
+          <div class="grid g2">${nameCards}</div>
+          </section>
+          ${sec('幽榜 · 末回的反讽', 'The Ghost List')}
+          <div class="card"><p>${esc(nm.youbang.note)}</p>
+            <table><thead><tr><th>名次</th><th>姓名</th><th>籍贯</th></tr></thead><tbody>${ybRows}</tbody></table>
+            ${nm.youbang.evidence.map((e) => `<p class="quote">「${esc(e)}」</p>`).join('')}</div>
+          </section>
+        </div>
+        <div data-p="gather" style="display:none">
+          ${sec('雅集巡礼 · 四场大聚会', 'Assemblies')}
+          <p class="section-note">${esc(ga.note)}</p>
+          <div class="grid g2">${gaCards}</div>
+          </section>
+          ${sec('儒林舆图 · 地名分布', 'Places')}
+          ${chartBox('ddPlace', 380)}
+          </section>
+        </div>
+        <div data-p="decay" style="display:none">
+          ${sec('变质切片 · 堕落的弧线', 'Decay')}
+          <p class="section-note">${esc(dc.note)}</p>
+          <div class="grid g2">${dcCards}</div>
+          </section>
+        </div>
+        <div data-p="style" style="display:none">
+          ${sec('文脉指纹 · 版本文体计量', 'Stylometry')}
+          <p class="section-note">把五种版本压成可比的文体指标：平均句长、标点密度、虚词频率、字符二元组多样性，以及与维基文库底本的字符分布相似度（余弦）。</p>
+          <div class="grid g2">${chartBox('ddStyle', 380)}
+            <div class="card"><h3>指标对照</h3><table><thead><tr><th>版本</th><th>汉字数</th><th>平均句长</th><th>标点率</th><th>虚词率</th><th>二元TTR</th><th>相似度</th></tr></thead><tbody>${styleRows}</tbody></table>
+              <p class="cap">繁体本用字字形与简体底本不同，故字符分布相似度自然偏低；白话今译字数更多、句略长，而骨架仍近。</p></div>
+          </div>
+          </section>
+        </div>
+      </div>
+    `);
+
+    const CD = {
+      ddMoney: () => ({ tooltip: { trigger: 'axis' }, legend: { top: 0, data: ['银两支额', '笔数'] },
+        grid: { left: 56, right: 56, top: 34, bottom: 40 },
+        xAxis: { type: 'category', data: Object.keys(mo.by_chapter) },
+        yAxis: [{ type: 'log', name: '两' }, { type: 'value', name: '笔数', splitLine: { show: false } }],
+        series: [{ name: '银两支额', type: 'bar', data: Object.values(mo.by_chapter).map((x) => Math.max(1, x.sum)), itemStyle: { color: '#a8322d' }, barWidth: '58%' },
+          { name: '笔数', type: 'line', yAxisIndex: 1, data: Object.values(mo.by_chapter).map((x) => x.count), smooth: true, lineStyle: { color: '#2c4a6e' }, itemStyle: { color: '#2c4a6e' } }] }),
+      ddCat: () => ({ tooltip: { trigger: 'item', valueFormatter: (v) => v + ' 条' }, grid: { left: 82, right: 30, top: 16, bottom: 20 },
+        xAxis: { type: 'value' }, yAxis: { type: 'category', data: catList.map((c) => c[0]) },
+        series: [{ type: 'bar', barWidth: '56%', data: catList.map((c) => ({ value: c[1], itemStyle: { color: '#c1913c', borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right' } }] }),
+      ddStair: () => ({ tooltip: {}, grid: { left: 74, right: 30, top: 16, bottom: 20 }, xAxis: { type: 'value' },
+        yAxis: { type: 'category', data: rk.stair.map((s) => s.name) }, series: [{ type: 'bar', barWidth: '56%', data: rk.stair.map((s) => ({ value: s.n, itemStyle: { color: '#2c4a6e', borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right' } }] }),
+      ddOff: () => ({ tooltip: {}, grid: { left: 74, right: 30, top: 16, bottom: 20 }, xAxis: { type: 'value' },
+        yAxis: { type: 'category', data: rk.official.map((s) => s.name) }, series: [{ type: 'bar', barWidth: '56%', data: rk.official.map((s) => ({ value: s.n, itemStyle: { color: '#4a6741', borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right' } }] }),
+      ddRankCh: () => ({ tooltip: { trigger: 'axis' }, legend: { top: 0 }, grid: { left: 50, right: 30, top: 34, bottom: 40 },
+        xAxis: { type: 'category', data: Array.from({ length: 56 }, (_, i) => i + 1) }, yAxis: { type: 'value' },
+        series: ['秀才', '举人', '进士', '翰林'].map((w, i) => ({ name: w, type: 'line', smooth: true, data: rk.by_chapter[w].slice(1), lineStyle: { color: ['#2c4a6e', '#a8322d', '#c1913c', '#2e7d78'][i] }, itemStyle: { color: ['#2c4a6e', '#a8322d', '#c1913c', '#2e7d78'][i] } })) }),
+      ddPlace: () => ({ tooltip: { trigger: 'item', valueFormatter: (v) => v + ' 次' }, grid: { left: 70, right: 60, top: 16, bottom: 20 },
+        xAxis: { type: 'value' }, yAxis: { type: 'category', data: pl.slice(0, 16).map((p) => p.name).reverse() },
+        series: [{ type: 'bar', barWidth: '56%', data: pl.slice(0, 16).map((p) => ({ value: p.n, itemStyle: { color: '#7c5a8c', borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right' } }] }),
+      ddStyle: () => ({ tooltip: {}, legend: { top: 0, data: profs.map((p) => p[0]) }, radar: { radius: '64%',
+        indicator: [{ name: '平均句长', max: 30 }, { name: '标点率%', max: 25 }, { name: '虚词率%', max: 20 }, { name: '二元TTR%', max: 40 }, { name: '与底本相似%', max: 110 }], axisName: { fontSize: 11, color: '#5b5348' } },
+        series: [{ type: 'radar', areaStyle: { opacity: 0.08 }, symbolSize: 4,
+          data: profs.map(([k, v], i) => ({ value: [v.avg_sent, v.punct_rate, v.func_rate, v.bigram_ttr, v.sim_to_base], name: k, lineStyle: { color: ['#a8322d', '#2c4a6e', '#4a6741', '#c1913c', '#2e7d78'][i] }, itemStyle: { color: ['#a8322d', '#2c4a6e', '#4a6741', '#c1913c', '#2e7d78'][i] } })) }] }),
+    };
+
+    const inited = {};
+    const panels = $$('#ddPanels [data-p]');
+    function ensure(t) {
+      $$(`#ddPanels [data-p="${t}"] .chart`).forEach((box) => {
+        const node = box.firstElementChild;
+        const id = node && node.id;
+        if (id && !inited[id] && CD[id]) inited[id] = mkChart(id, CD[id]());
+      });
+      Object.keys(inited).forEach((k) => inited[k] && inited[k].resize && inited[k].resize());
+    }
+    function show(t) {
+      $$('#ddTabs .tab').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+      panels.forEach((p) => { p.style.display = p.dataset.p === t ? '' : 'none'; });
+      setTimeout(() => ensure(t), 0);
+    }
+    $('#ddTabs').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b) show(b.dataset.t); });
+    show('money');
+
+    const ml = $('#ddMoneyList');
+    $$('#ddPanels [data-cat]').forEach((b) => b.addEventListener('click', () => {
+      $$('#ddPanels [data-cat]').forEach((x) => x.classList.toggle('on', x === b));
+      ml.innerHTML = moneyRows(b.dataset.cat);
+    }));
+  }
+
+  const PAGES = { home, ontology, graph, people, chapters, editions, vontology, facsimile, commentary, topics, read, deepdive };
 
   async function boot() {
     try { await buildNav(); } catch (e) { /* 导航失败不阻断正文 */ }

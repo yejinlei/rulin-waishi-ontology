@@ -193,6 +193,11 @@
    "href": "read.html",
    "key": "read",
    "label": "全文阅读"
+  },
+  {
+   "href": "deepdive.html",
+   "key": "deepdive",
+   "label": "专题深研"
   }
  ]
 }
