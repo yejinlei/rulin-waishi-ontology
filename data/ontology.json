@@ -5,163 +5,850 @@
   "subtitle": "Rulin Waishi Deep Ontology",
   "iri": "https://yejinlei.github.io/rulin-waishi-ontology/rlws#",
   "prefix": "rlws:",
-  "version": "2.0",
+  "version": "3.0",
   "updated": "2026-12-08",
   "author": "吴敬梓",
   "formalism": "OWL 2 DL 兼容；data/ontology.json 为可执行规范，类与属性可直接映射为 Turtle 序列化产物",
   "architecture": "6 轴 × 7 层 × N 实例（正交本体）",
   "storySpan": "故事托始于元末明初，收束于明万历，历时约二百四十八年",
-  "scope": "以五十六回白文约 32.7 万字为文献基础，覆盖 58 位人物、51 条关系边、12 个叙事单元、13 个版本节点、6 类地理与 6 组制度、8 大主题轴。"
+  "scope": "以五十六回白文约 32.7 万字为文献基础，覆盖 58 位人物、51 条关系边、12 个叙事单元、13 个版本节点、6 类地理与 6 组制度、8 大主题轴。",
+  "note": "v3 在六轴之上增列“评点轴”，纳入卧评、黄评、齐评、天目山樵评等九家共 3821 条评语（data/commentary.json）；同时新增“会校会评本白文”“汉典古籍繁体本”两份数字文本。"
  },
-
  "axes": [
-  {"id":"narrative","no":"一","name":"回目叙事轴","en":"Narrative Axis","color":"#2c4a6e",
-   "desc":"五十六回、十二个叙事单元。以\"递入\"衔接、以\"互见\"补足，鲁迅谓\"虽云长篇，颇同短制\"。",
-   "keyClasses":["Chapter","Unit","Excerpt"],"layerSpan":["L4","L5"]},
-  {"id":"figure","no":"二","name":"人物谱系轴","en":"Figure Axis","color":"#a8322d",
-   "desc":"按对待功名富贵的态度与人格走向，分作八类儒林群像，真伪、贤愚、贵贱一线排开。",
-   "keyClasses":["Person","FigureType"],"layerSpan":["L3"]},
-  {"id":"relation","no":"三","name":"社会关系轴","en":"Relation Axis","color":"#4a6741",
-   "desc":"师承、昆仲、姻亲、结拜、举荐、恩义……关系边把一群群\"同来同去\"的人串成血脉贯通的整体。",
-   "keyClasses":["Relation"],"layerSpan":["L3"]},
-  {"id":"space","no":"四","name":"地理空间轴","en":"Space Axis","color":"#c1913c",
-   "desc":"儒士随科举与谋生而游走：起于山东，盛于浙江，归宿于南京旧都，再散向扬州、徽州、五河。",
-   "keyClasses":["Place"],"layerSpan":["L3","L6"]},
-  {"id":"institution","no":"五","name":"功名制度轴","en":"Institution Axis","color":"#7c5a8c",
-   "desc":"童生—秀才—举人—进士—翰林的阶梯，以及捐监、选书、作幕、打秋风等儒林的生计。",
-   "keyClasses":["Institution"],"layerSpan":["L2","L4"]},
-  {"id":"theme","no":"六","name":"主题义理轴","en":"Theme Axis","color":"#2e7d78",
-   "desc":"一切的骨，是功名富贵四字。由此生发科举批判、礼教之伪、文行出处与真儒理想。",
-   "keyClasses":["Theme"],"layerSpan":["L1"]}
+  {
+   "id": "narrative",
+   "no": "一",
+   "name": "回目叙事轴",
+   "en": "Narrative Axis",
+   "color": "#2c4a6e",
+   "desc": "五十六回、十二个叙事单元。以\"递入\"衔接、以\"互见\"补足，鲁迅谓\"虽云长篇，颇同短制\"。",
+   "keyClasses": [
+    "Chapter",
+    "Unit",
+    "Excerpt"
+   ],
+   "layerSpan": [
+    "L4",
+    "L5"
+   ]
+  },
+  {
+   "id": "figure",
+   "no": "二",
+   "name": "人物谱系轴",
+   "en": "Figure Axis",
+   "color": "#a8322d",
+   "desc": "按对待功名富贵的态度与人格走向，分作八类儒林群像，真伪、贤愚、贵贱一线排开。",
+   "keyClasses": [
+    "Person",
+    "FigureType"
+   ],
+   "layerSpan": [
+    "L3"
+   ]
+  },
+  {
+   "id": "relation",
+   "no": "三",
+   "name": "社会关系轴",
+   "en": "Relation Axis",
+   "color": "#4a6741",
+   "desc": "师承、昆仲、姻亲、结拜、举荐、恩义……关系边把一群群\"同来同去\"的人串成血脉贯通的整体。",
+   "keyClasses": [
+    "Relation"
+   ],
+   "layerSpan": [
+    "L3"
+   ]
+  },
+  {
+   "id": "space",
+   "no": "四",
+   "name": "地理空间轴",
+   "en": "Space Axis",
+   "color": "#c1913c",
+   "desc": "儒士随科举与谋生而游走：起于山东，盛于浙江，归宿于南京旧都，再散向扬州、徽州、五河。",
+   "keyClasses": [
+    "Place"
+   ],
+   "layerSpan": [
+    "L3",
+    "L6"
+   ]
+  },
+  {
+   "id": "institution",
+   "no": "五",
+   "name": "功名制度轴",
+   "en": "Institution Axis",
+   "color": "#7c5a8c",
+   "desc": "童生—秀才—举人—进士—翰林的阶梯，以及捐监、选书、作幕、打秋风等儒林的生计。",
+   "keyClasses": [
+    "Institution"
+   ],
+   "layerSpan": [
+    "L2",
+    "L4"
+   ]
+  },
+  {
+   "id": "theme",
+   "no": "六",
+   "name": "主题义理轴",
+   "en": "Theme Axis",
+   "color": "#2e7d78",
+   "desc": "一切的骨，是功名富贵四字。由此生发科举批判、礼教之伪、文行出处与真儒理想。",
+   "keyClasses": [
+    "Theme"
+   ],
+   "layerSpan": [
+    "L1"
+   ]
+  },
+  {
+   "id": "commentary",
+   "no": "七",
+   "name": "评点轴",
+   "en": "Commentary Axis",
+   "color": "#8a5a44",
+   "desc": "卧评、黄评、齐评、天目山樵（天一/天二）评等九家评点，逐回与正文对齐；评家为一类，评语为实例，是《儒林外史》专有的“副文本”轴。",
+   "keyClasses": [
+    "Commentator",
+    "Commentary"
+   ],
+   "layerSpan": [
+    "L2",
+    "L3"
+   ]
+  }
  ],
-
  "layers": [
-  {"id":"L0","name":"元模型层","en":"Metamodel","desc":"轴、层、类、属性与受控词表自身的定义，本体在本层描述自己。","covers":["axes","layers","classes","objectProperties","vocabularies"]},
-  {"id":"L1","name":"义理层","en":"Doctrine","desc":"全书主旨：\"功名富贵\"为一篇之骨，士林众生由此分出种种姿态。","covers":["Theme"]},
-  {"id":"L2","name":"论断层","en":"Assertion","desc":"结论三级——公版结论、名家结论、评注，逐条注明出处与可信度。","covers":["Institution"]},
-  {"id":"L3","name":"谱系层","en":"Lineage","desc":"人物谱系与关系网络：师承、昆仲、姻亲、结拜、举荐、恩义。","covers":["Person","Relation","Place","FigureType"]},
-  {"id":"L4","name":"文献层","en":"Document","desc":"版本源流、回目、评点与语料文本，本体所依据的原始文献。","covers":["Edition","Chapter","Text","Annotation"]},
-  {"id":"L5","name":"叙事层","en":"Narrative","desc":"情节、事件与场合——科举悲喜、礼乐大祭、宴集讼案、婚丧离别。","covers":["Event","Unit","Excerpt"]},
-  {"id":"L6","name":"外延层","en":"Extension","desc":"文本之外的影响与流布：译介、改编、评点史与海外传播。","covers":["Place"]}
+  {
+   "id": "L0",
+   "name": "元模型层",
+   "en": "Metamodel",
+   "desc": "轴、层、类、属性与受控词表自身的定义，本体在本层描述自己。",
+   "covers": [
+    "axes",
+    "layers",
+    "classes",
+    "objectProperties",
+    "vocabularies"
+   ]
+  },
+  {
+   "id": "L1",
+   "name": "义理层",
+   "en": "Doctrine",
+   "desc": "全书主旨：\"功名富贵\"为一篇之骨，士林众生由此分出种种姿态。",
+   "covers": [
+    "Theme"
+   ]
+  },
+  {
+   "id": "L2",
+   "name": "论断层",
+   "en": "Assertion",
+   "desc": "结论三级——公版结论、名家结论、评注，逐条注明出处与可信度。",
+   "covers": [
+    "Institution"
+   ]
+  },
+  {
+   "id": "L3",
+   "name": "谱系层",
+   "en": "Lineage",
+   "desc": "人物谱系与关系网络：师承、昆仲、姻亲、结拜、举荐、恩义。",
+   "covers": [
+    "Person",
+    "Relation",
+    "Place",
+    "FigureType"
+   ]
+  },
+  {
+   "id": "L4",
+   "name": "文献层",
+   "en": "Document",
+   "desc": "版本源流、回目、评点与语料文本，本体所依据的原始文献。",
+   "covers": [
+    "Edition",
+    "Chapter",
+    "Text",
+    "Annotation"
+   ]
+  },
+  {
+   "id": "L5",
+   "name": "叙事层",
+   "en": "Narrative",
+   "desc": "情节、事件与场合——科举悲喜、礼乐大祭、宴集讼案、婚丧离别。",
+   "covers": [
+    "Event",
+    "Unit",
+    "Excerpt"
+   ]
+  },
+  {
+   "id": "L6",
+   "name": "外延层",
+   "en": "Extension",
+   "desc": "文本之外的影响与流布：译介、改编、评点史与海外传播。",
+   "covers": [
+    "Place"
+   ]
+  }
  ],
-
  "classes": [
-  {"id":"Person","name":"人物","en":"Person","axis":"figure","layer":"L3","sup":null,
-   "count":58,
-   "desc":"全书登场之儒林众生。以功名富贵为镜，分为八类形象。",
-   "sub":["儒士（迂儒 / 真儒）","官绅（贪官 / 良吏）","名士（真名士 / 假名士）","市井（商人 / 戏行 / 工匠）","女性","方外（术士 / 僧道）"],
-   "dataProps":["name 姓名","alias 字号","native 籍贯","role 身份","ch 出场回次","size 出场权重","bio 小传"]},
-  {"id":"FigureType","name":"形象类型","en":"Figure Type","axis":"figure","layer":"L3","sup":null,
-   "count":8,"desc":"受控词表：真儒贤人、迂儒腐儒、假名士、劣绅贪官、变质堕落、市井奇人、巾帼侠客、底层良善。","dataProps":["id","name","color","note"]},
-  {"id":"Relation","name":"关系","en":"Relation","axis":"relation","layer":"L3","sup":null,
-   "count":51,"desc":"人物之间的有向联系，构成儒林谱系的骨架。","dataProps":["source 起点","target 终点","kind 关系类型"]},
-  {"id":"Event","name":"事件","en":"Event","axis":"narrative","layer":"L5","sup":null,
-   "sub":["科举类（应试 / 中举 / 选书）","礼乐类（泰伯祠大祭）","宴集类（莺脰湖 / 西湖 / 莫愁湖）","讼案类","婚丧类"],
-   "desc":"推动情节的场合与动作，多以\"同来同去\"的方式串联人物。"},
-  {"id":"Place","name":"地点","en":"Place","axis":"space","layer":"L3","sup":null,
-   "count":6,"desc":"地理空间单元：山东、浙江、南京、安徽、扬州、四川。","dataProps":["name","sub 子地","n 出现次数","note"]},
-  {"id":"Institution","name":"制度","en":"Institution","axis":"institution","layer":"L2","sup":null,
-   "count":6,"sub":["科举（童生→秀才→举人→进士）","捐纳（捐监生）","选家 / 幕客 / 打秋风","礼乐祭仪"],
-   "desc":"儒林赖以升降的功令与生计：科举阶梯、功名名目、捐纳生业、官职、祭仪、评点系统。"},
-  {"id":"Theme","name":"主题","en":"Theme","axis":"theme","layer":"L1","sup":null,
-   "count":8,"sub":["功名富贵","科举批判","礼教虚伪","文行出处","真儒理想","市井自得"],
-   "desc":"由\"功名富贵\"一骨生发的八大主题轴。"},
-  {"id":"Text","name":"文本","en":"Text","axis":"narrative","layer":"L4","sup":null,
-   "sub":["回目（56 回）","评点（卧评 / 齐评 / 天目山樵评）","版本（卧闲草堂本等）"],
-   "desc":"本体所依据的文献总类。"},
-  {"id":"Edition","name":"版本","en":"Edition","axis":"narrative","layer":"L4","sup":"Text",
-   "count":13,"desc":"自抄本至现代校注本的版本节点。","dataProps":["no","era 年代","name","reform 形制","hui 回数","note"]},
-  {"id":"Chapter","name":"回目","en":"Chapter","axis":"narrative","layer":"L4","sup":"Text",
-   "count":56,"desc":"五十六回的单回文本单元。","dataProps":["no 序号","titleA 上句","titleB 下句"]},
-  {"id":"Unit","name":"叙事单元","en":"Unit","axis":"narrative","layer":"L5","sup":"Chapter",
-   "count":12,"desc":"由若干回构成的叙事段落，体现\"连环短篇\"的结构。","dataProps":["name","from 起回","to 止回","color","desc"]},
-  {"id":"Annotation","name":"评点","en":"Annotation","axis":"narrative","layer":"L4","sup":"Text",
-   "count":3,"desc":"卧评、齐评、天目山樵评三套主要评点系统。"}
+  {
+   "id": "Person",
+   "name": "人物",
+   "en": "Person",
+   "axis": "figure",
+   "layer": "L3",
+   "sup": null,
+   "count": 58,
+   "desc": "全书登场之儒林众生。以功名富贵为镜，分为八类形象。",
+   "sub": [
+    "儒士（迂儒 / 真儒）",
+    "官绅（贪官 / 良吏）",
+    "名士（真名士 / 假名士）",
+    "市井（商人 / 戏行 / 工匠）",
+    "女性",
+    "方外（术士 / 僧道）"
+   ],
+   "dataProps": [
+    "name 姓名",
+    "alias 字号",
+    "native 籍贯",
+    "role 身份",
+    "ch 出场回次",
+    "size 出场权重",
+    "bio 小传"
+   ]
+  },
+  {
+   "id": "FigureType",
+   "name": "形象类型",
+   "en": "Figure Type",
+   "axis": "figure",
+   "layer": "L3",
+   "sup": null,
+   "count": 8,
+   "desc": "受控词表：真儒贤人、迂儒腐儒、假名士、劣绅贪官、变质堕落、市井奇人、巾帼侠客、底层良善。",
+   "dataProps": [
+    "id",
+    "name",
+    "color",
+    "note"
+   ]
+  },
+  {
+   "id": "Relation",
+   "name": "关系",
+   "en": "Relation",
+   "axis": "relation",
+   "layer": "L3",
+   "sup": null,
+   "count": 51,
+   "desc": "人物之间的有向联系，构成儒林谱系的骨架。",
+   "dataProps": [
+    "source 起点",
+    "target 终点",
+    "kind 关系类型"
+   ]
+  },
+  {
+   "id": "Event",
+   "name": "事件",
+   "en": "Event",
+   "axis": "narrative",
+   "layer": "L5",
+   "sup": null,
+   "sub": [
+    "科举类（应试 / 中举 / 选书）",
+    "礼乐类（泰伯祠大祭）",
+    "宴集类（莺脰湖 / 西湖 / 莫愁湖）",
+    "讼案类",
+    "婚丧类"
+   ],
+   "desc": "推动情节的场合与动作，多以\"同来同去\"的方式串联人物。"
+  },
+  {
+   "id": "Place",
+   "name": "地点",
+   "en": "Place",
+   "axis": "space",
+   "layer": "L3",
+   "sup": null,
+   "count": 6,
+   "desc": "地理空间单元：山东、浙江、南京、安徽、扬州、四川。",
+   "dataProps": [
+    "name",
+    "sub 子地",
+    "n 出现次数",
+    "note"
+   ]
+  },
+  {
+   "id": "Institution",
+   "name": "制度",
+   "en": "Institution",
+   "axis": "institution",
+   "layer": "L2",
+   "sup": null,
+   "count": 6,
+   "sub": [
+    "科举（童生→秀才→举人→进士）",
+    "捐纳（捐监生）",
+    "选家 / 幕客 / 打秋风",
+    "礼乐祭仪"
+   ],
+   "desc": "儒林赖以升降的功令与生计：科举阶梯、功名名目、捐纳生业、官职、祭仪、评点系统。"
+  },
+  {
+   "id": "Theme",
+   "name": "主题",
+   "en": "Theme",
+   "axis": "theme",
+   "layer": "L1",
+   "sup": null,
+   "count": 8,
+   "sub": [
+    "功名富贵",
+    "科举批判",
+    "礼教虚伪",
+    "文行出处",
+    "真儒理想",
+    "市井自得"
+   ],
+   "desc": "由\"功名富贵\"一骨生发的八大主题轴。"
+  },
+  {
+   "id": "Text",
+   "name": "文本",
+   "en": "Text",
+   "axis": "narrative",
+   "layer": "L4",
+   "sup": null,
+   "sub": [
+    "回目（56 回）",
+    "评点（卧评 / 齐评 / 天目山樵评）",
+    "版本（卧闲草堂本等）"
+   ],
+   "desc": "本体所依据的文献总类。"
+  },
+  {
+   "id": "Edition",
+   "name": "版本",
+   "en": "Edition",
+   "axis": "narrative",
+   "layer": "L4",
+   "sup": "Text",
+   "count": 13,
+   "desc": "自抄本至现代校注本的版本节点。",
+   "dataProps": [
+    "no",
+    "era 年代",
+    "name",
+    "reform 形制",
+    "hui 回数",
+    "note"
+   ]
+  },
+  {
+   "id": "Chapter",
+   "name": "回目",
+   "en": "Chapter",
+   "axis": "narrative",
+   "layer": "L4",
+   "sup": "Text",
+   "count": 56,
+   "desc": "五十六回的单回文本单元。",
+   "dataProps": [
+    "no 序号",
+    "titleA 上句",
+    "titleB 下句"
+   ]
+  },
+  {
+   "id": "Unit",
+   "name": "叙事单元",
+   "en": "Unit",
+   "axis": "narrative",
+   "layer": "L5",
+   "sup": "Chapter",
+   "count": 12,
+   "desc": "由若干回构成的叙事段落，体现\"连环短篇\"的结构。",
+   "dataProps": [
+    "name",
+    "from 起回",
+    "to 止回",
+    "color",
+    "desc"
+   ]
+  },
+  {
+   "id": "Annotation",
+   "name": "评点",
+   "en": "Annotation",
+   "axis": "narrative",
+   "layer": "L4",
+   "sup": "Text",
+   "count": 3,
+   "desc": "卧评、齐评、天目山樵评三套主要评点系统。"
+  },
+  {
+   "id": "Commentator",
+   "name": "评点家",
+   "en": "Commentator",
+   "axis": "commentary",
+   "layer": "L3",
+   "sup": null,
+   "count": 9,
+   "desc": "为《儒林外史》作评的九家：卧闲草堂评、黄小田评、齐省堂评、天目山樵评（天一/天二）、平步青评、石史评、萍叟评、约评。",
+   "dataProps": [
+    "name 评家",
+    "era 时代",
+    "edition 所附版本",
+    "count 评语数",
+    "note 说明"
+   ]
+  },
+  {
+   "id": "Commentary",
+   "name": "评语",
+   "en": "Commentary",
+   "axis": "commentary",
+   "layer": "L2",
+   "sup": null,
+   "count": 3821,
+   "desc": "一条评点文本，按其评家、回次与位置（夹批 / 回末总评）结构化，原文不改。",
+   "dataProps": [
+    "source 评家",
+    "hui 回次",
+    "where 位置",
+    "text 评语原文"
+   ]
+  }
  ],
-
  "objectProperties": [
-  {"id":"figureRelation","name":"人物—人物","en":"figureRelation","dom":"Person","range":"Person","layer":"L3",
-   "items":["师承","举荐","同年","结拜","昆仲","姻亲","主仆","交游","恩义","交恶"]},
-  {"id":"figureEvent","name":"人物—事件","en":"figureEvent","dom":"Person","range":"Event","layer":"L5",
-   "items":["参与","主祭","主持","受害","受助"]},
-  {"id":"figurePlace","name":"人物—地点","en":"figurePlace","dom":"Person","range":"Place","layer":"L3",
-   "items":["籍贯","寓居","游历","任职"]},
-  {"id":"textFigure","name":"文本—人物","en":"textFigure","dom":"Text","range":"Person","layer":"L4",
-   "items":["登场","退场","评点","原型对应"]}
+  {
+   "id": "figureRelation",
+   "name": "人物—人物",
+   "en": "figureRelation",
+   "dom": "Person",
+   "range": "Person",
+   "layer": "L3",
+   "items": [
+    "师承",
+    "举荐",
+    "同年",
+    "结拜",
+    "昆仲",
+    "姻亲",
+    "主仆",
+    "交游",
+    "恩义",
+    "交恶"
+   ]
+  },
+  {
+   "id": "figureEvent",
+   "name": "人物—事件",
+   "en": "figureEvent",
+   "dom": "Person",
+   "range": "Event",
+   "layer": "L5",
+   "items": [
+    "参与",
+    "主祭",
+    "主持",
+    "受害",
+    "受助"
+   ]
+  },
+  {
+   "id": "figurePlace",
+   "name": "人物—地点",
+   "en": "figurePlace",
+   "dom": "Person",
+   "range": "Place",
+   "layer": "L3",
+   "items": [
+    "籍贯",
+    "寓居",
+    "游历",
+    "任职"
+   ]
+  },
+  {
+   "id": "textFigure",
+   "name": "文本—人物",
+   "en": "textFigure",
+   "dom": "Text",
+   "range": "Person",
+   "layer": "L4",
+   "items": [
+    "登场",
+    "退场",
+    "评点",
+    "原型对应"
+   ]
+  },
+  {
+   "id": "commentaryTarget",
+   "name": "评语—回目 / 评家",
+   "en": "commentaryTarget",
+   "dom": "Commentary",
+   "range": "Chapter / Commentator",
+   "layer": "L2",
+   "items": [
+    "评于（某回）",
+    "出自（某评家）",
+    "夹批",
+    "回末总评"
+   ]
+  }
  ],
-
  "datatypeProperties": [
-  {"id":"name","name":"姓名","en":"name","dom":"Person","range":"string"},
-  {"id":"native","name":"籍贯","en":"native","dom":"Person","range":"string"},
-  {"id":"size","name":"出场权重","en":"size","dom":"Person","range":"integer"},
-  {"id":"hui","name":"回数","en":"hui","dom":"Text","range":"integer"},
-  {"id":"chars","name":"字数","en":"chars","dom":"Text","range":"integer"},
-  {"id":"n","name":"出现次数","en":"n","dom":"Place","range":"integer"}
+  {
+   "id": "name",
+   "name": "姓名",
+   "en": "name",
+   "dom": "Person",
+   "range": "string"
+  },
+  {
+   "id": "native",
+   "name": "籍贯",
+   "en": "native",
+   "dom": "Person",
+   "range": "string"
+  },
+  {
+   "id": "size",
+   "name": "出场权重",
+   "en": "size",
+   "dom": "Person",
+   "range": "integer"
+  },
+  {
+   "id": "hui",
+   "name": "回数",
+   "en": "hui",
+   "dom": "Text",
+   "range": "integer"
+  },
+  {
+   "id": "chars",
+   "name": "字数",
+   "en": "chars",
+   "dom": "Text",
+   "range": "integer"
+  },
+  {
+   "id": "n",
+   "name": "出现次数",
+   "en": "n",
+   "dom": "Place",
+   "range": "integer"
+  },
+  {
+   "id": "where",
+   "name": "评语位置",
+   "en": "where",
+   "dom": "Commentary",
+   "range": "string"
+  }
  ],
-
  "vocabularies": {
   "figureType": {
    "label": "形象类型（八类儒林群像）",
    "desc": "以对待功名富贵的态度与人格走向为准，真伪、贤愚、贵贱一线排开。",
    "terms": [
-    {"id":"zhenru","label":"真儒贤人","color":"#a8322d"},
-    {"id":"furu","label":"迂儒腐儒","color":"#2c4a6e"},
-    {"id":"ming","label":"假名士","color":"#c1913c"},
-    {"id":"shen","label":"劣绅贪官","color":"#4a6741"},
-    {"id":"duo","label":"变质堕落","color":"#7c5a8c"},
-    {"id":"qi","label":"市井奇人","color":"#2e7d78"},
-    {"id":"xia","label":"巾帼侠客","color":"#d0703a"},
-    {"id":"liang","label":"底层良善","color":"#5c6b7a"}
+    {
+     "id": "zhenru",
+     "label": "真儒贤人",
+     "color": "#a8322d"
+    },
+    {
+     "id": "furu",
+     "label": "迂儒腐儒",
+     "color": "#2c4a6e"
+    },
+    {
+     "id": "ming",
+     "label": "假名士",
+     "color": "#c1913c"
+    },
+    {
+     "id": "shen",
+     "label": "劣绅贪官",
+     "color": "#4a6741"
+    },
+    {
+     "id": "duo",
+     "label": "变质堕落",
+     "color": "#7c5a8c"
+    },
+    {
+     "id": "qi",
+     "label": "市井奇人",
+     "color": "#2e7d78"
+    },
+    {
+     "id": "xia",
+     "label": "巾帼侠客",
+     "color": "#d0703a"
+    },
+    {
+     "id": "liang",
+     "label": "底层良善",
+     "color": "#5c6b7a"
+    }
    ]
   },
   "theme": {
    "label": "主题轴（八大主题）",
    "desc": "\"功名富贵\"为一篇之骨，由此生发八大主题，贯穿五十六回。",
    "terms": [
-    {"id":"gongming","label":"功名富贵","color":"#a8322d"},
-    {"id":"keju","label":"科举功名","color":"#2c4a6e"},
-    {"id":"wenxing","label":"文行出处","color":"#4a6741"},
-    {"id":"lijiao","label":"礼教孝节","color":"#7c5a8c"},
-    {"id":"shijiu","label":"诗酒风流","color":"#c1913c"},
-    {"id":"shiqing","label":"世情势利","color":"#b03a2e"},
-    {"id":"mingshi","label":"名士虚实","color":"#6d5b8c"},
-    {"id":"fengshi","label":"讽世批判","color":"#2e7d78"}
+    {
+     "id": "gongming",
+     "label": "功名富贵",
+     "color": "#a8322d"
+    },
+    {
+     "id": "keju",
+     "label": "科举功名",
+     "color": "#2c4a6e"
+    },
+    {
+     "id": "wenxing",
+     "label": "文行出处",
+     "color": "#4a6741"
+    },
+    {
+     "id": "lijiao",
+     "label": "礼教孝节",
+     "color": "#7c5a8c"
+    },
+    {
+     "id": "shijiu",
+     "label": "诗酒风流",
+     "color": "#c1913c"
+    },
+    {
+     "id": "shiqing",
+     "label": "世情势利",
+     "color": "#b03a2e"
+    },
+    {
+     "id": "mingshi",
+     "label": "名士虚实",
+     "color": "#6d5b8c"
+    },
+    {
+     "id": "fengshi",
+     "label": "讽世批判",
+     "color": "#2e7d78"
+    }
    ]
   },
   "claimLevel": {
    "label": "结论三级",
    "desc": "本体中的论断按可信度分为三级，逐条注明出处。",
    "terms": [
-    {"id":"common","label":"公版结论","desc":"学界公论，出自公版文献，如鲁迅《中国小说史略》、程晋芳《文木先生传》。"},
-    {"id":"expert","label":"名家结论","desc":"具名学者的具体论断，如吴组缃\"连环短篇\"之说。"},
-    {"id":"annot","label":"评注","desc":"逐回批点，如卧闲草堂本评语。"}
+    {
+     "id": "common",
+     "label": "公版结论",
+     "desc": "学界公论，出自公版文献，如鲁迅《中国小说史略》、程晋芳《文木先生传》。"
+    },
+    {
+     "id": "expert",
+     "label": "名家结论",
+     "desc": "具名学者的具体论断，如吴组缃\"连环短篇\"之说。"
+    },
+    {
+     "id": "annot",
+     "label": "评注",
+     "desc": "逐回批点，如卧闲草堂本评语。"
+    }
    ]
   },
   "relationKind": {
    "label": "关系类型（人物—人物）",
    "desc": "人物之间关系边的受控取值，共十类；实例中的具体边再细分为昆仲、主客、知交、同乡、姻亲等。",
    "terms": [
-    {"id":"shicheng","label":"师承"},
-    {"id":"jujian","label":"举荐"},
-    {"id":"tongnian","label":"同年"},
-    {"id":"jiebaix","label":"结拜"},
-    {"id":"kunzhong","label":"昆仲"},
-    {"id":"yinqin","label":"姻亲"},
-    {"id":"zhupu","label":"主仆"},
-    {"id":"jiaoyou","label":"交游"},
-    {"id":"enyi","label":"恩义"},
-    {"id":"jiaowu","label":"交恶"}
+    {
+     "id": "shicheng",
+     "label": "师承"
+    },
+    {
+     "id": "jujian",
+     "label": "举荐"
+    },
+    {
+     "id": "tongnian",
+     "label": "同年"
+    },
+    {
+     "id": "jiebaix",
+     "label": "结拜"
+    },
+    {
+     "id": "kunzhong",
+     "label": "昆仲"
+    },
+    {
+     "id": "yinqin",
+     "label": "姻亲"
+    },
+    {
+     "id": "zhupu",
+     "label": "主仆"
+    },
+    {
+     "id": "jiaoyou",
+     "label": "交游"
+    },
+    {
+     "id": "enyi",
+     "label": "恩义"
+    },
+    {
+     "id": "jiaowu",
+     "label": "交恶"
+    }
+   ]
+  },
+  "commentator": {
+   "label": "评点家（九家）",
+   "desc": "《儒林外史》评点系统，卧评为最早、影响最大，齐评、天二评广为流传。",
+   "terms": [
+    {
+     "id": "wo",
+     "label": "卧闲草堂评",
+     "era": "1803",
+     "color": "#a8322d",
+     "count": 51
+    },
+    {
+     "id": "huang",
+     "label": "黄小田评",
+     "era": "咸丰—同治间",
+     "color": "#2c4a6e",
+     "count": 1539
+    },
+    {
+     "id": "qi",
+     "label": "齐省堂评",
+     "era": "1874",
+     "color": "#4a6741",
+     "count": 787
+    },
+    {
+     "id": "tm2",
+     "label": "天目山樵评（天二评）",
+     "era": "1874/1881",
+     "color": "#c1913c",
+     "count": 1377
+    },
+    {
+     "id": "tm1",
+     "label": "天目山樵评（天一评）",
+     "era": "1873",
+     "color": "#b06a2c",
+     "count": 9
+    },
+    {
+     "id": "pbq",
+     "label": "平步青评",
+     "era": "清",
+     "color": "#2e7d78",
+     "count": 11
+    },
+    {
+     "id": "ss",
+     "label": "石史评",
+     "era": "—",
+     "color": "#6b6f2f",
+     "count": 12
+    },
+    {
+     "id": "ps",
+     "label": "萍叟评",
+     "era": "—",
+     "color": "#8a5a44",
+     "count": 2
+    }
    ]
   }
  },
-
  "triples": [
-  {"s":"王冕","p":"属于形象类型","o":"真儒贤人","axis":"figure","note":"楔子人物，全书第一人"},
-  {"s":"范进","p":"属于形象类型","o":"迂儒腐儒","axis":"figure"},
-  {"s":"周进","p":"录取·师承","o":"范进","axis":"relation"},
-  {"s":"杜少卿","p":"寓居","o":"南京","axis":"space"},
-  {"s":"虞育德","p":"主祭","o":"泰伯祠大祭","axis":"narrative"},
-  {"s":"《儒林外史》","p":"以…为骨","o":"功名富贵","axis":"theme"},
-  {"s":"卧闲草堂本","p":"评点系统","o":"卧评","axis":"narrative"}
+  {
+   "s": "王冕",
+   "p": "属于形象类型",
+   "o": "真儒贤人",
+   "axis": "figure",
+   "note": "楔子人物，全书第一人"
+  },
+  {
+   "s": "范进",
+   "p": "属于形象类型",
+   "o": "迂儒腐儒",
+   "axis": "figure"
+  },
+  {
+   "s": "周进",
+   "p": "录取·师承",
+   "o": "范进",
+   "axis": "relation"
+  },
+  {
+   "s": "杜少卿",
+   "p": "寓居",
+   "o": "南京",
+   "axis": "space"
+  },
+  {
+   "s": "虞育德",
+   "p": "主祭",
+   "o": "泰伯祠大祭",
+   "axis": "narrative"
+  },
+  {
+   "s": "《儒林外史》",
+   "p": "以…为骨",
+   "o": "功名富贵",
+   "axis": "theme"
+  },
+  {
+   "s": "卧闲草堂本",
+   "p": "评点系统",
+   "o": "卧评",
+   "axis": "narrative"
+  },
+  {
+   "s": "卧闲草堂评",
+   "p": "评点家·附于",
+   "o": "卧闲草堂本",
+   "axis": "commentary",
+   "note": "1803 年刊本回末总评"
+  },
+  {
+   "s": "天目山樵评",
+   "p": "评点家·署名",
+   "o": "张文虎",
+   "axis": "commentary",
+   "note": "号天目山樵，经申报馆排印"
+  },
+  {
+   "s": "卧评",
+   "p": "评语—回目",
+   "o": "第一回",
+   "axis": "commentary",
+   "note": "“功名富贵四字是全书第一着眼处”"
+  }
  ]
 }

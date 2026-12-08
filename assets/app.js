@@ -273,7 +273,7 @@
         <tbody>${matrix}</tbody></table>
       </section>
 
-      ${sec('六轴释义', 'Axis Definitions')}
+      ${sec('七轴释义', 'Axis Definitions')}
         <div class="grid g3 reveal">${axisCards}</div>
       </section>
 
@@ -296,6 +296,8 @@
         <div class="chips" style="margin-bottom:18px">${thChips}</div>
         <p class="section-note">关系类型（人物—人物）</p>
         <div class="chips" style="margin-bottom:18px">${relChips}</div>
+        <p class="section-note">评点家（九家）</p>
+        <div class="chips" style="margin-bottom:18px">${cmtChips}</div>
         <p class="section-note">结论三级</p>
         <div class="grid g3 reveal">${claimCards}</div>
       </section>
@@ -832,8 +834,113 @@
     load();
   }
 
+  /* ---------------- 评点研究 ---------------- */
+  async function commentary() {
+    const cm = await J('commentary.json');
+    const m = cm.meta, st = cm.stats, cmt = cm.commentators;
+    const per = cm.per_chapter_counts;
+    const cmap = {}; cmt.forEach((c) => { cmap[c.name] = c; });
+
+    const kpis = [
+      [st.commentators, '家', '评点评家'], [st.entries, '条', '评语条目'],
+      [st.chapters, '回', '覆盖回目'], [(st.chars / 10000).toFixed(1) + '万', '字', '评语总字数']
+    ].map(([v, u, k]) => `<div class="kpi"><div class="v">${v}<small>${u}</small></div><div class="k">${k}</div></div>`).join('');
+
+    const cards = cmt.map((c) => `
+      <div class="card" style="border-top:4px solid ${c.color}">
+        <h3>${esc(c.full)}<span class="tag">${esc(c.name)}</span></h3>
+        <p style="color:var(--ink-3);font-size:13px">${esc(c.era)}　·　${c.count} 条</p>
+        <p>${esc(c.note)}</p>
+      </div>`).join('');
+
+    const chapOpts = Object.keys(per).map((n) => {
+      const t = cm.by_chapter[n].title.replace(/^第[一二三四五六七八九十]+回/, '').trim();
+      return `<option value="${n}">第${n}回　${esc(t)}</option>`;
+    }).join('');
+
+    const sampleCards = cmt.slice(0, 6).map((c) => `
+      <div class="card" style="border-left:4px solid ${c.color}">
+        <h3>${esc(c.full)}</h3>
+        <p style="font-size:13.5px;color:var(--ink-3)">例：</p>
+        <p>${esc((cm.samples[c.name] || [])[0] || '')}</p>
+      </div>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">评点轴</span>
+        <h1>评点研究<span class="seal">评</span></h1>
+        <p class="sub">COMMENTARY &amp; EVALUATION</p>
+        <p class="intro">${esc(m.abstract)}</p>
+      </header>
+
+      ${sec('评点系统数据', 'At a Glance')}
+        <div class="kpis" style="grid-template-columns:repeat(4,1fr)">${kpis}</div>
+        <p class="section-note" style="margin-top:12px">评语数据取自公开数字文本《${esc(m.source)}》，按“评家＋回次＋位置”结构化，原文未改。</p>
+      </section>
+
+      ${sec('评语家分布', 'Distribution')}
+        ${chartBox('cDist', 380)}
+      </section>
+
+      ${sec('九家评点', 'Nine Commentators')}
+        <p class="section-note">卧评为现存最早、影响最大者；齐评与天目山樵评流传最广；黄评至 20 世纪后期方被发现整理。</p>
+        <div class="grid g3 reveal">${cards}</div>
+      </section>
+
+      ${sec('逐回评语密度', 'Per Chapter')}
+        <p class="section-note">横轴为回次，纵轴为该回评语条数；夹批与回末总评一并计入。</p>
+        ${chartBox('cPer', 300)}
+      </section>
+
+      ${sec('逐回评语检阅', 'Browse by Chapter')}
+        <p class="section-note">选择回次，查看该回夹批（含眉批）与回末总评的原始评语。</p>
+        <div class="filters"><select id="csel" class="vsel">${chapOpts}</select></div>
+        <div id="cpanel"></div>
+      </section>
+
+      ${sec('评语样例', 'Samples')}
+        <div class="grid g3 reveal">${sampleCards}</div>
+      </section>
+    `);
+
+    mkChart('cDist', {
+      tooltip: { trigger: 'item', formatter: '{b}：{c} 条（{d}%）' },
+      legend: { bottom: 0, type: 'scroll', textStyle: { fontSize: 12 } },
+      series: [{
+        type: 'pie', radius: ['34%', '64%'], center: ['50%', '44%'],
+        label: { formatter: '{b} {d}%', fontSize: 11 },
+        data: cmt.map((c) => ({ name: c.full, value: c.count, itemStyle: { color: c.color } }))
+      }]
+    });
+    mkChart('cPer', {
+      tooltip: { trigger: 'axis' },
+      grid: { left: 48, right: 20, top: 24, bottom: 44 },
+      xAxis: { type: 'category', data: Object.keys(per), axisLabel: { fontSize: 10, interval: 4 }, name: '回', nameLocation: 'end' },
+      yAxis: { type: 'value', name: '条' },
+      series: [{ type: 'bar', data: Object.values(per), itemStyle: { color: '#8a5a44', borderRadius: [3, 3, 0, 0] } }]
+    });
+
+    const panel = $('#cpanel');
+    function showChap(n) {
+      const d = cm.by_chapter[n];
+      const chip = (s) => `<span class="chip" style="border-color:${(cmap[s] || {}).color || '#999'};color:${(cmap[s] || {}).color || '#999'}">${esc(s)}</span>`;
+      const inline = d.inline.length ? d.inline.map((c) =>
+        `<div style="padding:7px 0;border-bottom:1px dashed var(--line)"><b>夹批</b> ${chip(c.s)}　${esc(c.t)}</div>`).join('')
+        : '<p style="color:var(--ink-3)">本回无夹批。</p>';
+      const blocks = d.blocks.length ? d.blocks.map((b) =>
+        `<details style="margin-top:10px"><summary>${chip(b.name)} 回末总评</summary><div class="dbody">${esc(b.text)}</div></details>`).join('')
+        : '';
+      panel.innerHTML = `<div class="card" style="margin-top:6px">
+        <h3 style="margin-bottom:10px">第${n}回　${esc(d.title.replace(/^第[一二三四五六七八九十]+回/, '').trim())}</h3>
+        <p style="font-size:13.5px;color:var(--ink-3)">夹批 ${d.inline.length} 条　·　回末总评 ${d.blocks.length} 段</p>
+        <div style="margin-top:10px">${inline}</div>${blocks}</div>`;
+    }
+    $('#csel').addEventListener('change', (e) => showChap(+e.target.value));
+    showChap(1);
+  }
+
   /* ---------------- 路由 ---------------- */
-  const PAGES = { home, ontology, graph, people, chapters, editions, topics, read };
+  const PAGES = { home, ontology, graph, people, chapters, editions, commentary, topics, read };
 
   async function boot() {
     try { await buildNav(); } catch (e) { /* 导航失败不阻断正文 */ }

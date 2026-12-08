@@ -13,11 +13,13 @@
   "relations": 51,
   "units": 12,
   "editions": 13,
-  "texts": 3,
+  "texts": 5,
   "themes": 8,
   "places": 6,
   "institutions": 6,
-  "chars": 327406
+  "chars": 327406,
+  "commentators": 9,
+  "commentary_entries": 3821
  },
  "axes": [
   {
@@ -110,6 +112,20 @@
     "真儒理想",
     "市井自得"
    ]
+  },
+  {
+   "n": "七",
+   "name": "评点轴",
+   "tag": "Commentary",
+   "color": "#8a5a44",
+   "desc": "卧评、黄评、齐评、天目山樵评等九家评点，逐回与正文对齐，构成本书的“副文本”系统。",
+   "chips": [
+    "九家评点",
+    "3821 条评语",
+    "卧评为最早",
+    "齐评·天二评",
+    "夹批·回末总评"
+   ]
   }
  ],
  "nav": [
@@ -141,7 +157,12 @@
   {
    "href": "editions.html",
    "key": "editions",
-   "label": "版本研究"
+   "label": "版本谱系"
+  },
+  {
+   "href": "commentary.html",
+   "key": "commentary",
+   "label": "评点研究"
   },
   {
    "href": "topics.html",
