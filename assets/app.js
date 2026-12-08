@@ -66,7 +66,7 @@
 
     const kpis = [
       ['56', '回', '全书回目'], ['58', '位', '登场人物'], ['51', '条', '关系边'],
-      ['13', '个', '版本节点'], ['8', '轴', '主题维度'], ['6', '类', '顶层实体']
+      ['15', '个', '版本节点'], ['2', '册', '公版影印'], ['8', '轴', '主题维度'], ['6', '类', '顶层实体']
     ].map(([v, u, k]) => `<div class="kpi"><div class="v">${v}<small>${u}</small></div><div class="k">${k}</div></div>`).join('');
 
     const axisCards = site.axes.map((a) => `
@@ -187,7 +187,7 @@
 
   /* ---------------- 本体架构 ---------------- */
   async function ontology() {
-    const [on, ent, rel, tp] = await Promise.all([J('ontology.json'), J('entities.json'), J('relations.json'), J('topics.json')]);
+    const [on, ent, rel, tp, cm] = await Promise.all([J('ontology.json'), J('entities.json'), J('relations.json'), J('topics.json'), J('commentary.json')]);
     const om = on.meta;
 
     const layers = on.layers.map((l) => `
@@ -237,6 +237,7 @@
       <tr><td><b>${esc(p.name)}</b></td><td>${esc(p.id)}</td><td>${esc(p.dom)}</td><td>${esc(p.range)}</td></tr>`).join('');
 
     const figChips = ent.types.map((t) => `<span class="chip" style="border-color:${t.color};color:${t.color}">${esc(t.name)} · ${t.n}</span>`).join('');
+    const cmtChips = cm.commentators.map((c) => `<span class="chip">${esc(c.full)}</span>`).join('');
     const thChips = tp.theme_total ? Object.keys(tp.theme_total).map((k) => `<span class="chip">${esc(k)}</span>`).join('') : '';
     const claimCards = on.vocabularies.claimLevel.terms.map((t) => `
       <div class="card"><h3>${esc(t.label)}</h3><p>${esc(t.desc)}</p></div>`).join('');
@@ -939,8 +940,130 @@
     showChap(1);
   }
 
+  /* ---------------- 影印区 ---------------- */
+  async function facsimile() {
+    const fd = await J('facsimile.json');
+    const m = fd.meta, st = fd.stats, items = fd.items;
+    const pdfMb = items.reduce((s2, i) => s2 + (i.pdf_mb || 0), 0).toFixed(1);
+
+    const kpis = [
+      [st.volumes, '册', '公版影印本'],
+      [st.pages, '页', '影印总页数'],
+      [pdfMb, 'MB', '阅览版 PDF'],
+      [st.transcripts, '份', 'VLM 转录稿']
+    ].map(([v, u, k]) => `<div class="kpi"><div class="v">${v}<small>${u}</small></div><div class="k">${k}</div></div>`).join('');
+
+    const cards = items.map((it) => `
+      <div class="card">
+        <h3>${esc(it.name)}<span class="tag">${esc(it.era)}</span></h3>
+        <p style="color:var(--ink-3);font-size:13px">${esc(it.holding)}　·　${esc(it.license)}</p>
+        <div style="display:flex;gap:14px;margin:10px 0;align-items:flex-start">
+          <img src="${esc(it.dir)}/page_001.jpg" alt="${esc(it.short)} 书影" loading="lazy"
+               style="width:132px;border:1px solid var(--line);border-radius:3px">
+          <div>
+            <div class="chips">
+              <span class="chip">${it.pages} 页</span>
+              <span class="chip">${esc(it.scope)}</span>
+              <span class="chip">${esc(it.carrier)}</span>
+              ${it.system ? `<span class="chip">${esc(it.system)}</span>` : ''}
+            </div>
+            <p style="margin-top:8px;font-size:14px">${esc(it.note)}</p>
+          </div>
+        </div>
+        <p style="margin-top:10px">
+          <a class="btn" href="${esc(it.pdf)}" download>影印 PDF（${it.pdf_mb} MB）</a>
+          <a class="btn" href="${esc(it.transcript)}" download>VLM 转录稿</a>
+          <a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">馆藏原址</a>
+        </p>
+        <details style="margin-top:8px"><summary>版本要点</summary><div class="dbody">
+          ${it.highlights.map((h) => `<div style="padding:3px 0">· ${esc(h)}</div>`).join('')}
+          <p style="margin-top:6px;color:var(--ink-3);font-size:13px">来源：${esc(it.source)}　${esc(it.license)}</p>
+        </div></details>
+      </div>`).join('');
+
+    const thCards = items.map((it) => `
+      <div class="card"><h3>${esc(it.short)} 转录稿</h3>
+        <p style="color:var(--ink-3);font-size:13px">约 ${(it.transcript_chars / 10000).toFixed(1)} 万字（含标点与异体）</p>
+        <p>${esc(it.transcript)}</p>
+        <p style="margin-top:8px"><a class="btn" href="${esc(it.transcript)}" download>下载转录稿</a></p>
+      </div>`).join('');
+
+    mount(`
+      <header class="hero">
+        <span class="badge">文献版本轴 · 影印</span>
+        <h1>影印区<span class="seal">影</span></h1>
+        <p class="sub">PUBLIC DOMAIN FACSIMILES</p>
+        <p class="intro">${esc(m.abstract)}</p>
+      </header>
+
+      ${sec('影印数据', 'At a Glance')}
+        <div class="kpis" style="grid-template-columns:repeat(4,1fr)">${kpis}</div>
+        <p class="section-note" style="margin-top:12px">${esc(m.scope)}</p>
+      </section>
+
+      ${sec('所收影印本', 'Volumes')}
+        <div class="grid g2 reveal">${cards}</div>
+      </section>
+
+      ${sec('逐页阅览', 'Page by Page')}
+        <p class="section-note">切换影印本逐页翻阅，页面图像按需加载、不写入网页。${esc(m.reader_note)}</p>
+        <div class="filters"><select id="fvSel" class="vsel">${items.map((it, i) => `<option value="${i}">${esc(it.short)}（${it.pages} 页）</option>`).join('')}</select></div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="text-align:center">
+            <img id="fvImg" alt="影印页" style="max-width:100%;max-height:70vh;border:1px solid var(--line);border-radius:3px">
+            <div style="display:flex;gap:10px;justify-content:center;align-items:center;margin-top:10px;flex-wrap:wrap">
+              <button class="ftag" id="fvPrev">← 上一页</button>
+              <span id="fvInfo" style="font-size:13px;color:var(--ink-3)"></span>
+              <button class="ftag" id="fvNext">下一页 →</button>
+              <input type="number" id="fvJump" min="1" placeholder="页码" style="width:78px;padding:4px 6px">
+            </div>
+          </div>
+          <div id="fvThumbs" style="display:flex;flex-wrap:wrap;gap:4px;max-height:200px;overflow:auto;border-top:1px solid var(--line);padding-top:10px"></div>
+        </div>
+      </section>
+
+      ${sec('文字转录', 'Transcription')}
+        <p class="section-note">${esc(m.vlm_note)}</p>
+        <div class="grid g2 reveal">${thCards}</div>
+      </section>
+
+      ${sec('来源与馆藏', 'Sources')}
+        <table><thead><tr><th>册</th><th>来源</th><th>许可</th><th>馆藏</th></tr></thead><tbody>
+        ${items.map((it) => `<tr><td><b>${esc(it.short)}</b></td><td>${esc(it.source)}</td><td>${esc(it.license)}</td><td>${esc(it.holding)}</td></tr>`).join('')}
+        </tbody></table>
+        <div class="grid g2 reveal" style="margin-top:14px">
+          ${fd.collections.map((c) => `<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.note)}</p>
+            <p style="margin-top:8px"><a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">访问馆藏</a></p></div>`).join('')}
+        </div>
+      </section>
+    `);
+
+    let vi = 0, pn = 1;
+    const pageName = (it, n) => it.dir + '/page_' + String(n).padStart(3, '0') + '.jpg';
+    function show() {
+      const it = items[vi];
+      $('#fvImg').src = pageName(it, pn);
+      $('#fvInfo').textContent = `${it.short}　第 ${pn} / ${it.pages} 页`;
+      $$('#fvThumbs img').forEach((im) => { im.style.outline = (+im.dataset.p === pn) ? '2px solid var(--dian)' : 'none'; });
+    }
+    function renderVol() {
+      const it = items[vi];
+      pn = 1;
+      $('#fvThumbs').innerHTML = Array.from({ length: it.pages }, (_, i) =>
+        `<img src="${pageName(it, i + 1)}" data-p="${i + 1}" loading="lazy" alt="第${i + 1}页"
+             style="width:58px;height:auto;border:1px solid var(--line);border-radius:2px;cursor:pointer">`).join('');
+      show();
+    }
+    $('#fvSel').addEventListener('change', (e) => { vi = +e.target.value; renderVol(); });
+    $('#fvPrev').addEventListener('click', () => { pn = Math.max(1, pn - 1); show(); });
+    $('#fvNext').addEventListener('click', () => { pn = Math.min(items[vi].pages, pn + 1); show(); });
+    $('#fvJump').addEventListener('change', (e) => { const v = +e.target.value; if (v >= 1 && v <= items[vi].pages) { pn = v; show(); } });
+    $('#fvThumbs').addEventListener('click', (e) => { const im = e.target.closest('img'); if (im) { pn = +im.dataset.p; show(); } });
+    renderVol();
+  }
+
   /* ---------------- 路由 ---------------- */
-  const PAGES = { home, ontology, graph, people, chapters, editions, commentary, topics, read };
+  const PAGES = { home, ontology, graph, people, chapters, editions, facsimile, commentary, topics, read };
 
   async function boot() {
     try { await buildNav(); } catch (e) { /* 导航失败不阻断正文 */ }

@@ -59,5 +59,19 @@
   "chars": 327406,
   "cjk": 274435
  },
- "variants_note": "多份全文的逐回实测异文见 variants.json；评点（卧评 / 黄评 / 齐评 / 天目山樵评等九家）见 commentary.json；版本谱系与派生关系见 editions.json。"
+ "variants_note": "多份全文的逐回实测异文见 variants.json；评点（卧评 / 黄评 / 齐评 / 天目山樵评等九家）见 commentary.json；版本谱系与派生关系见 editions.json；公版影印本与 VLM 转录见 facsimile.json。",
+ "fragments": [
+  {
+   "name": "明治十三年九皐義塾本 首卷 VLM 转录",
+   "file": "儒林外史_明治十三年九皐義塾本_第1_2回_VLM转录.txt",
+   "range": "第一回—第二回（含序、跋、目录、正误表）",
+   "src": "国立国会图书馆影印"
+  },
+  {
+   "name": "大一统书局增补齐省堂全图本 卷三 VLM 转录",
+   "file": "儒林外史_民国十七年大一统书局增补齐省堂全图本_卷3_VLM转录.txt",
+   "range": "第二十一回—第二十四回",
+   "src": "关西大学影印"
+  }
+ ]
 }

@@ -12,14 +12,16 @@
   "people": 58,
   "relations": 51,
   "units": 12,
-  "editions": 13,
-  "texts": 5,
+  "editions": 15,
+  "texts": 11,
   "themes": 8,
   "places": 6,
   "institutions": 6,
   "chars": 327406,
   "commentators": 9,
-  "commentary_entries": 3821
+  "commentary_entries": 3821,
+  "facsimiles": 2,
+  "facsimile_pages": 86
  },
  "axes": [
   {
@@ -158,6 +160,11 @@
    "href": "editions.html",
    "key": "editions",
    "label": "版本谱系"
+  },
+  {
+   "href": "facsimile.html",
+   "key": "facsimile",
+   "label": "影印区"
   },
   {
    "href": "commentary.html",
