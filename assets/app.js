@@ -134,7 +134,7 @@
         <div class="grid g2 reveal">${exCards}</div>
       </section>
 
-      ${sec('版本谱系', 'Editions')}
+      ${sec('版本研究', 'Editions')}
         <div class="timeline" id="tlMini"></div>
       </section>
     `);
@@ -489,9 +489,10 @@
     `);
   }
 
-  /* ---------------- 版本谱系 ---------------- */
+  /* ---------------- 版本研究 ---------------- */
   async function editions() {
-    const [ed, co] = await Promise.all([J('editions.json'), J('corpus.json')]);
+    const [ed, va] = await Promise.all([J('editions.json'), J('variants.json')]);
+    const em = ed.meta;
 
     const tl = ed.editions.map((e) => `
       <div class="tl-item">
@@ -500,64 +501,127 @@
         <div class="nt">${esc(e.note)}</div>
       </div>`).join('');
 
-    const dl = co.files.concat([co.full]).map((t) => `
+    const featRows = ed.editions.map((e) => `
+      <tr><td style="text-align:center">${esc(e.no)}</td><td>${esc(e.era)}</td><td><b>${esc(e.name)}</b></td>
+      <td>${esc(e.carrier)}</td><td style="text-align:center">${esc(e.hui)}</td><td>${esc(e.status)}</td>
+      <td>${esc(e.commentary)}</td><td>${esc(e.series)}</td></tr>`).join('');
+
+    const relRows = ed.relations.map((r) => `
+      <tr><td>${esc(r.from)}</td><td><span class="chip">${esc(r.type)}</span></td><td>${esc(r.to)}</td>
+      <td style="color:var(--ink-3)">${esc(r.note)}</td></tr>`).join('');
+
+    const debateCards = ed.debates.map((d) => `
+      <div class="card">
+        <h3>${esc(d.q)}</h3>
+        <p>${esc(d.intro)}</p>
+        <table style="margin-top:8px"><thead><tr><th>主张</th><th>出处</th><th>实况</th></tr></thead><tbody>
+        ${d.points.map((p) => `<tr><td><b>${esc(p.claim)}</b></td><td>${esc(p.src)}</td><td>${esc(p.state)}</td></tr>`).join('')}
+        </tbody></table>
+        <p style="margin-top:8px;color:var(--dian);font-size:14px">${esc(d.conclusion)}</p>
+      </div>`).join('');
+
+    const cmCards = ed.commentary.map((c) => `
+      <div class="card"><h3>${esc(c.name)}<span class="tag">${esc(c.era)}</span></h3><p>${esc(c.note)}</p></div>`).join('');
+
+    const dl = ed.texts.map((t) => `
       <div class="card">
         <h3>${esc(t.name)}</h3>
         <p>${esc(t.note || '')}</p>
         <div class="chips">
           <span class="chip">${esc(t.hui)} 回</span>
-          ${t.chars ? `<span class="chip">${(t.chars / 10000).toFixed(1)} 万字</span>` : ''}
+          <span class="chip">${(t.cjk / 10000).toFixed(1)} 万汉字</span>
+          <span class="chip">${esc(t.script)}</span>
           ${t.src ? `<span class="chip">${esc(t.src)}</span>` : ''}
         </div>
         <p style="margin-top:12px"><a class="btn" href="data/text/${encodeURIComponent(t.file)}" download>下载全文</a></p>
       </div>`).join('');
 
-    // 异文举例
-    const samples = [];
-    Object.keys(ed.compare).forEach((k) => {
-      const c = ed.compare[k];
-      (c.sample || []).forEach((s) => samples.push({ ch: k, a: s.a, b: s.b }));
-    });
-    const sampleRows = samples.slice(0, 24).map((s) => `<tr><td>第 ${s.ch} 回</td><td>${esc(s.a)}</td><td>${esc(s.b)}</td></tr>`).join('');
+    const avRows = ed.availability.map((a) => `
+      <tr><td><b>${esc(a.name)}</b></td><td>${esc(a.fulltext)}</td><td>${esc(a.facsimile)}</td><td>${esc(a.holding)}</td></tr>`).join('');
+
+    const yx = va.variant_summary.yixing_top.slice(0, 26).map((it) => `
+      <tr><td style="font-size:16px">${esc(it[0][0])}</td><td style="font-size:16px">${esc(it[0][1])}</td>
+      <td style="text-align:right">${it[1]}</td></tr>`).join('');
+
+    const segCards = va.variant_summary.chapters_with_segdiff.map((h) => {
+      const c = va.by_chapter[String(h)];
+      const seg = c.segdiff.map((s) => `<p style="margin-top:8px"><span class="chip">${s[0] === 'insert' ? '见古今本多出' : '5000言本多出'}</span><br>${esc(s[1].slice(0, 150))}</p>`).join('');
+      return `<div class="card"><h3>第 ${h} 回</h3><p style="color:var(--ink-3);font-size:13px">两本于此回有整段性差异</p>${seg}</div>`;
+    }).join('');
 
     mount(`
       <header class="hero">
         <span class="badge">文献版本轴</span>
-        <h1>版本谱系<span class="seal">版</span></h1>
+        <h1>版本研究<span class="seal">版</span></h1>
         <p class="sub">EDITIONS · TEXTUAL CRITICISM</p>
-        <p class="intro">自乾隆抄本至现代校注本，13 个版本节点。多属影印与馆藏，可获得完整数字全文者为 56 回本系统的三种。</p>
+        <p class="intro">${esc(em.abstract)}</p>
       </header>
+
+      ${sec('版本研究概览', 'At a Glance')}
+        <div class="kpis">
+          <div class="kpi"><div class="v">${ed.editions.length}<small>个</small></div><div class="k">版本节点</div></div>
+          <div class="kpi"><div class="v">4<small>说</small></div><div class="k">回数之争</div></div>
+          <div class="kpi"><div class="v">${ed.commentary.length}<small>家</small></div><div class="k">评点系统</div></div>
+          <div class="kpi"><div class="v">${va.texts.length}<small>种</small></div><div class="k">数字全文</div></div>
+        </div>
+        <p class="section-note" style="margin-top:14px">${esc(em.method)}</p>
+      </section>
 
       ${sec('版本源流时间轴', 'Timeline')}
         <div class="timeline">${tl}</div>
       </section>
 
-      ${sec('可获得全文的数字版本', 'Downloadable Texts')}
+      ${sec('版本特征矩阵', 'Attributes')}
+        <p class="section-note">每个版本节点登记载体、回数、存佚、藏地、评点与所属系统，构成版本本体的属性层。</p>
+        <table><thead><tr><th>序</th><th>年代</th><th>版本</th><th>载体</th><th>回数</th><th>存佚</th><th>评点</th><th>系统</th></tr></thead><tbody>${featRows}</tbody></table>
+      </section>
+
+      ${sec('谱系派生关系', 'Lineage')}
+        <p class="section-note">版本之间的覆刻、增订、增补、会校关系，是版本本体里的对象属性实例。</p>
+        <table><thead><tr><th>源头</th><th>关系</th><th>对象</th><th>说明</th></tr></thead><tbody>${relRows}</tbody></table>
+      </section>
+
+      ${sec('版本研究专题', 'Debates')}
+        <div class="grid g2 reveal">${debateCards}</div>
+      </section>
+
+      ${sec('评点系统', 'Commentary')}
+        <div class="grid g2 reveal">${cmCards}</div>
+      </section>
+
+      ${sec('数字全文实测对照', 'Compared Texts')}
+        <p class="section-note">三份可获取的全文：两份简体五十六回全，一份繁体且残缺。逐回汉字数对照，可见规模相埒而文字各有所本。</p>
+        ${chartBox('cCmp', 440)}
+      </section>
+
+      ${sec('异文类型学', 'Variant Readings')}
+        <p class="section-note">两简体本逐回比对，替换块共 ${va.variant_summary.rep_total} 处，其中异形字对 ${va.variant_summary.yixing_total} 处；下表列出高频异形字。</p>
+        <div class="split">
+          <table><thead><tr><th>5000言本</th><th>见古今本</th><th style="text-align:right">次数</th></tr></thead><tbody>${yx}</tbody></table>
+          <div>${segCards}</div>
+        </div>
+      </section>
+
+      ${sec('可获得全文的数字版本', 'Downloadable')}
         <div class="grid g3 reveal">${dl}</div>
       </section>
 
-      ${sec('逐回篇幅对照', 'Chapter Lengths')}
-        <p class="section-note">以 5000言本与维基文库底本逐回字数对照，可见两本规模相埒。</p>
-        ${chartBox('cCmp', 420)}
-      </section>
-
-      ${sec('异文举例', 'Variant Readings')}
-        <p class="section-note">两本对同一回的文字差异抽样（左为 5000言本，右为维基文库底本）。</p>
-        <table><thead><tr><th style="width:90px">回次</th><th>5000言本</th><th>维基文库底本</th></tr></thead><tbody>${sampleRows}</tbody></table>
+      ${sec('版本可得性矩阵', 'Availability')}
+        <table><thead><tr><th>版本</th><th>数字全文</th><th>影印 / 馆藏</th><th>收藏</th></tr></thead><tbody>${avRows}</tbody></table>
       </section>
     `);
 
-    const chs = Object.keys(ed.compare).sort((a, b) => +a - +b);
+    const chs = Object.keys(va.by_chapter);
     mkChart('cCmp', {
       tooltip: { trigger: 'axis' },
-      legend: { data: ['5000言本', '维基文库底本'], top: 0 },
+      legend: { data: ['5000言本', '见古今本'], top: 0 },
       grid: { left: 60, right: 24, top: 40, bottom: 60 },
-      xAxis: { type: 'category', data: chs.map((c) => c), axisLabel: { fontSize: 11 } },
-      yAxis: { type: 'value', name: '字数', nameTextStyle: { fontSize: 11 } },
+      xAxis: { type: 'category', data: chs, axisLabel: { fontSize: 11 } },
+      yAxis: { type: 'value', name: '汉字数', nameTextStyle: { fontSize: 11 } },
       dataZoom: [{ type: 'inside' }, { type: 'slider', height: 16, bottom: 8 }],
       series: [
-        { name: '5000言本', type: 'bar', data: chs.map((c) => ed.compare[c].len5000), itemStyle: { color: '#2c4a6e' } },
-        { name: '维基文库底本', type: 'bar', data: chs.map((c) => ed.compare[c].lenjg), itemStyle: { color: '#c1913c' } }
+        { name: '5000言本', type: 'bar', data: chs.map((c) => va.by_chapter[c].cjk5000), itemStyle: { color: '#2c4a6e' } },
+        { name: '见古今本', type: 'bar', data: chs.map((c) => va.by_chapter[c].cjkjg), itemStyle: { color: '#c1913c' } }
       ]
     });
   }
