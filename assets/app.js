@@ -1122,7 +1122,119 @@
   }
 
   /* ---------------- 路由 ---------------- */
-  const PAGES = { home, ontology, graph, people, chapters, editions, facsimile, commentary, topics, read };
+
+  /* ---------------- 版本本体 · 多版本实体抽取 ---------------- */
+  async function vontology() {
+    const v = await J('edition_ontology.json');
+    const m = v.meta, vs = v.versions, ev = v.entityViews;
+    const fams = m.families || [];
+
+    const famColor = (f) => f.indexOf('五十六') >= 0 ? '#2c4a6e'
+      : (f.indexOf('六十') >= 0 ? '#a8322d' : (f.indexOf('训点') >= 0 ? '#c1913c' : '#4a6741'));
+
+    const famCards = fams.map((f) => {
+      const list = vs.filter((x) => x.family === f);
+      const ids = list.map((x) => x.id);
+      const cov = ev.filter((e) => ids.some((i) => e.byVersion[i])).length;
+      return `<div class="card" style="border-top:3px solid ${famColor(f)}">
+        <h3>${esc(f)}</h3>
+        <p>${list.length} 种文本 · 覆盖实体 ${cov} / ${m.entityTotal}</p>
+        <p style="font-size:13px;color:var(--ink-3)">${list.map((x) => esc(x.name)).join('、')}</p>
+      </div>`;
+    }).join('');
+
+    const covRows = vs.map((x) => `
+      <tr><td><b>${esc(x.name)}</b></td><td>${esc(x.family)}</td><td>${esc(x.script)}</td>
+      <td style="text-align:center">${esc(x.declaredHui == null ? '—' : x.declaredHui)}</td>
+      <td style="text-align:center">${esc(x.chaptersFound == null ? 'OCR' : x.chaptersFound)}</td>
+      <td style="text-align:right">${x.cjk.toLocaleString()}</td>
+      <td style="text-align:center"><b>${x.entitiesFound}</b> / ${x.entitiesTotal}</td>
+      <td style="color:var(--ink-3)">${esc(x.note || x.role)}</td></tr>`).join('');
+
+    const head = vs.map((x) => `<th title="${esc(x.name)}">${esc(x.id)}</th>`).join('');
+    const matRows = ev.map((e) => {
+      const tds = vs.map((x) => {
+        const r = e.byVersion[x.id];
+        return `<td style="text-align:center;${r ? '' : 'color:#ccc'}">${r ? r.count : '·'}</td>`;
+      }).join('');
+      return `<tr><td><b>${esc(e.name)}</b></td><td style="color:var(--ink-3)">${esc(e.type)}</td>${tds}</tr>`;
+    }).join('');
+
+    const varRows = v.variantForms.map((w) => `
+      <tr><td><b>${esc(w.simpForm)}</b></td><td>${esc(w.tradForm)}</td>
+      <td style="color:var(--ink-3)">${w.simpIn.length} 本（简）</td>
+      <td style="color:var(--ink-3)">${w.tradIn.length} 本（繁）</td></tr>`).join('');
+
+    const d = v.diff;
+    const shared = d.sharedByAllFull56.map((n) => `<span class="chip">${esc(n)}</span>`).join(' ');
+    const absent = d.absentInGutenberg.map((n) => `<span class="chip" style="color:#a8322d">${esc(n)}</span>`).join(' ');
+    const oa = v.ontologyAdditions;
+
+    mount(`
+    ${sec('版本本体', 'Version Ontology')}
+      <p>${esc(m.abstract)}</p>
+      <div class="grid" style="margin:14px 0">
+        <div class="card"><div class="big">${m.versionTotal}</div><div class="cap">版本文本</div></div>
+        <div class="card"><div class="big">${m.entityTotal}</div><div class="cap">本体实体</div></div>
+        <div class="card"><div class="big">${v.variantForms.length}</div><div class="cap">繁简异体</div></div>
+        <div class="card"><div class="big">${d.sharedByAllFull56.length}</div><div class="cap">五十六回全本共见</div></div>
+      </div>
+      <div class="grid">${famCards}</div>
+    </section>
+
+    ${sec('各版本实体覆盖', 'Coverage')}
+      ${chartBox('voCov', 340)}
+      <table><thead><tr><th>版本</th><th>系统</th><th>字体</th><th>声明回数</th><th>实测回数</th>
+        <th style="text-align:right">汉字数</th><th style="text-align:center">实体命中</th><th>说明</th></tr></thead>
+        <tbody>${covRows}</tbody></table>
+    </section>
+
+    ${sec('实体 · 版本矩阵', 'Entity × Edition')}
+      <p class="cap">行＝实体（本名｜类型），列＝版本 id；数值为该实体在该版本原文中的出现次数，“·”表示未见。繁体与影印转录本以繁体用字计数。</p>
+      <div style="overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px">
+        <table style="min-width:900px"><thead><tr><th>实体</th><th>类</th>${head}</tr></thead>
+        <tbody>${matRows}</tbody></table>
+      </div>
+    </section>
+
+    ${sec('繁简异体', 'Variant Forms')}
+      <p class="cap">同一实体在简体本与繁体（含影印转录）本中的用字对照，共 ${v.variantForms.length} 条。</p>
+      <table><thead><tr><th>简体用字</th><th>繁体用字</th><th>简体本</th><th>繁体本</th></tr></thead>
+      <tbody>${varRows}</tbody></table>
+    </section>
+
+    ${sec('版本差分', 'Diff')}
+      <h3>五十六回本系统五份完整文本共有实体（${d.sharedByAllFull56.length}）</h3>
+      <p>${shared}</p>
+      <h3 style="margin-top:14px">古登堡本缺席实体（${d.absentInGutenberg.length}）</h3>
+      <p>${absent}</p>
+      <p class="cap">${esc(d.note)}</p>
+    </section>
+
+    ${sec('本体扩充', 'Ontology Additions')}
+      <div class="grid">
+        <div class="card"><h3>新增类</h3>${oa.classes.map((c) => `<p><b>${esc(c.label)}</b>（${esc(c.id)}）：${esc(c.note)}</p>`).join('')}</div>
+        <div class="card"><h3>对象属性</h3>${oa.objectProperties.map((c) => `<p><b>${esc(c.id)}</b>　${esc(c.domain)} → ${esc(c.range)}</p>`).join('')}</div>
+      </div>
+      <table><thead><tr><th>主语</th><th>属性</th><th>宾语</th><th>备注</th></tr></thead><tbody>
+        ${oa.triplesSample.map((t) => `<tr><td>${esc(t.s)}</td><td>${esc(t.p)}</td><td>${esc(t.o)}</td><td>${esc(t.n == null ? '' : t.n)}</td></tr>`).join('')}
+      </tbody></table>
+      <p class="cap">完整数据见 <code>data/edition_ontology.json</code>；方法：${esc(m.method)}</p>
+    </section>`);
+
+    mkChart('voCov', {
+      tooltip: { trigger: 'axis' },
+      grid: { left: 150, right: 30, top: 30, bottom: 40 },
+      xAxis: { type: 'value', max: m.entityTotal, name: '实体命中数' },
+      yAxis: { type: 'category', data: vs.map((x) => x.id), axisLabel: { fontSize: 11 } },
+      series: [{
+        type: 'bar', data: vs.map((x) => ({ value: x.entitiesFound, itemStyle: { color: famColor(x.family) } })),
+        label: { show: true, position: 'right', fontSize: 11 }
+      }]
+    });
+  }
+
+  const PAGES = { home, ontology, graph, people, chapters, editions, vontology, facsimile, commentary, topics, read };
 
   async function boot() {
     try { await buildNav(); } catch (e) { /* 导航失败不阻断正文 */ }

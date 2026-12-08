@@ -22,7 +22,10 @@
   "commentary_entries": 3821,
   "facsimiles": 7,
   "facsimile_pages": 341,
-  "vernacular": 56
+  "vernacular": 56,
+  "version_ontology_entities": 63,
+  "version_ontology_versions": 15,
+  "variant_forms": 36
  },
  "axes": [
   {
@@ -161,6 +164,11 @@
    "href": "editions.html",
    "key": "editions",
    "label": "版本谱系"
+  },
+  {
+   "href": "version-ontology.html",
+   "key": "vontology",
+   "label": "版本本体"
   },
   {
    "href": "facsimile.html",

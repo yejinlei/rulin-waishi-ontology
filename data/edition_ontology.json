@@ -1,0 +1,9019 @@
+{
+ "meta": {
+  "title": "《儒林外史》多版本本体",
+  "abstract": "以本体已有实体的本名与异名（含繁体对应式）为检索键，对 16 份版本文本逐回匹配，得出各实体在每一版本中的出现次数、回次分布与用字形态；由此区分“同名同实”“同实异名”“繁简异体”“版本缺位”四种情形。",
+  "generated": "2026-12-08",
+  "method": "繁简归一转写（OpenCC 规则集）→ 按“第X回”切回 → 实体名与异名在原文上逐回计数 → 汇总版本覆盖、繁简形态与缺位。VLM 影印转录含版面噪声，仅作整册匹配、不计回次。",
+  "entityTotal": 64,
+  "versionTotal": 15,
+  "families": [
+   "五十六回本系统",
+   "五十六回本系统（残）",
+   "六十回增补本系统",
+   "早期训点本"
+  ],
+  "institutionsNotMatched": [
+   "科举阶梯",
+   "功名名目",
+   "捐纳与生业",
+   "官职称呼",
+   "礼乐祭仪",
+   "评点系统"
+  ],
+  "note": "“安徽”一名未在诸本中以字面出现（书中多用徽州、安庆等地名），故地点类实得 5 项。"
+ },
+ "versions": [
+  {
+   "id": "wikisource",
+   "name": "见古今·维基文库底本",
+   "family": "五十六回本系统",
+   "script": "简体",
+   "role": "阅读底本",
+   "file": "data/text/儒林外史_维基文库底本_56回.txt",
+   "declaredHui": 56,
+   "chaptersFound": 56,
+   "chapterRange": [
+    1,
+    56
+   ],
+   "cjk": 275600,
+   "entitiesFound": 63,
+   "entitiesTotal": 64,
+   "ocr": false,
+   "note": ""
+  },
+  {
+   "id": "fy5000",
+   "name": "5000言本",
+   "family": "五十六回本系统",
+   "script": "简体",
+   "role": "参校本",
+   "file": "data/text/儒林外史_5000言本_56回.txt",
+   "declaredHui": 56,
+   "chaptersFound": 56,
+   "chapterRange": [
+    1,
+    56
+   ],
+   "cjk": 275502,
+   "entitiesFound": 63,
+   "entitiesTotal": 64,
+   "ocr": false,
+   "note": ""
+  },
+  {
+   "id": "huijiao",
+   "name": "会校会评本（白文）",
+   "family": "五十六回本系统",
+   "script": "简体",
+   "role": "参校本",
+   "file": "data/text/儒林外史_会校会评本_56回.txt",
+   "declaredHui": 56,
+   "chaptersFound": 56,
+   "chapterRange": [
+    1,
+    56
+   ],
+   "cjk": 275440,
+   "entitiesFound": 63,
+   "entitiesTotal": 64,
+   "ocr": false,
+   "note": ""
+  },
+  {
+   "id": "merged",
+   "name": "清洁合并本",
+   "family": "五十六回本系统",
+   "script": "简体",
+   "role": "合并本",
+   "file": "data/text/儒林外史_全文.txt",
+   "declaredHui": 56,
+   "chaptersFound": 56,
+   "chapterRange": [
+    1,
+    56
+   ],
+   "cjk": 275720,
+   "entitiesFound": 63,
+   "entitiesTotal": 64,
+   "ocr": false,
+   "note": ""
+  },
+  {
+   "id": "zdic",
+   "name": "汉典古籍繁体本",
+   "family": "五十六回本系统",
+   "script": "繁体",
+   "role": "简繁对照",
+   "file": "data/text/儒林外史_汉典繁体本_56回.txt",
+   "declaredHui": 56,
+   "chaptersFound": 56,
+   "chapterRange": [
+    1,
+    56
+   ],
+   "cjk": 275614,
+   "entitiesFound": 63,
+   "entitiesTotal": 64,
+   "ocr": false,
+   "note": ""
+  },
+  {
+   "id": "baihua",
+   "name": "白话今译本（本站生成）",
+   "family": "五十六回本系统",
+   "script": "简体·白话",
+   "role": "今译",
+   "file": "data/text/儒林外史_白话今译_56回.txt",
+   "declaredHui": 56,
+   "chaptersFound": 56,
+   "chapterRange": [
+    1,
+    56
+   ],
+   "cjk": 294680,
+   "entitiesFound": 63,
+   "entitiesTotal": 64,
+   "ocr": false,
+   "note": ""
+  },
+  {
+   "id": "gutenberg",
+   "name": "Project Gutenberg #24032",
+   "family": "五十六回本系统（残）",
+   "script": "繁体",
+   "role": "残本对照",
+   "file": "data/text/儒林外史_古登堡本_存46回.txt",
+   "declaredHui": 46,
+   "chaptersFound": 46,
+   "chapterRange": [
+    1,
+    56
+   ],
+   "cjk": 231940,
+   "entitiesFound": 57,
+   "entitiesTotal": 64,
+   "ocr": false,
+   "note": "缺第2—11回"
+  },
+  {
+   "id": "zengbu4",
+   "name": "增补齐省堂本·增补四回",
+   "family": "六十回增补本系统",
+   "script": "简体",
+   "role": "辨伪参照",
+   "file": "data/text/儒林外史_增补四回_六十回本.txt",
+   "declaredHui": 4,
+   "chaptersFound": 5,
+   "chapterRange": [
+    43,
+    47
+   ],
+   "cjk": 15101,
+   "entitiesFound": 3,
+   "entitiesTotal": 64,
+   "ocr": false,
+   "note": ""
+  },
+  {
+   "id": "kansai1",
+   "name": "大一统书局《增補齊省堂全圖》卷一",
+   "family": "六十回增补本系统",
+   "script": "繁体·VLM转录",
+   "role": "影印转录",
+   "file": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷1_VLM转录.txt",
+   "declaredHui": null,
+   "chaptersFound": null,
+   "chapterRange": null,
+   "cjk": 63244,
+   "entitiesFound": 43,
+   "entitiesTotal": 64,
+   "ocr": true,
+   "note": ""
+  },
+  {
+   "id": "kansai2",
+   "name": "大一统书局《增補齊省堂全圖》卷二",
+   "family": "六十回增补本系统",
+   "script": "繁体·VLM转录",
+   "role": "影印转录",
+   "file": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷2_VLM转录.txt",
+   "declaredHui": null,
+   "chaptersFound": null,
+   "chapterRange": null,
+   "cjk": 63086,
+   "entitiesFound": 25,
+   "entitiesTotal": 64,
+   "ocr": true,
+   "note": ""
+  },
+  {
+   "id": "kansai3",
+   "name": "大一统书局《增補齊省堂全圖》卷三",
+   "family": "六十回增补本系统",
+   "script": "繁体·VLM转录",
+   "role": "影印转录",
+   "file": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷3_VLM转录.txt",
+   "declaredHui": null,
+   "chaptersFound": null,
+   "chapterRange": null,
+   "cjk": 60394,
+   "entitiesFound": 17,
+   "entitiesTotal": 64,
+   "ocr": true,
+   "note": ""
+  },
+  {
+   "id": "kansai4",
+   "name": "大一统书局《增補齊省堂全圖》卷四",
+   "family": "六十回增补本系统",
+   "script": "繁体·VLM转录",
+   "role": "影印转录",
+   "file": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷4_VLM转录.txt",
+   "declaredHui": null,
+   "chaptersFound": null,
+   "chapterRange": null,
+   "cjk": 51849,
+   "entitiesFound": 21,
+   "entitiesTotal": 64,
+   "ocr": true,
+   "note": ""
+  },
+  {
+   "id": "kansai5",
+   "name": "大一统书局《增補齊省堂全圖》卷五",
+   "family": "六十回增补本系统",
+   "script": "繁体·VLM转录",
+   "role": "影印转录",
+   "file": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷5_VLM转录.txt",
+   "declaredHui": null,
+   "chaptersFound": null,
+   "chapterRange": null,
+   "cjk": 42774,
+   "entitiesFound": 18,
+   "entitiesTotal": 64,
+   "ocr": true,
+   "note": ""
+  },
+  {
+   "id": "kansai6",
+   "name": "大一统书局《增補齊省堂全圖》卷六",
+   "family": "六十回增补本系统",
+   "script": "繁体·VLM转录",
+   "role": "影印转录",
+   "file": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷6_VLM转录.txt",
+   "declaredHui": null,
+   "chaptersFound": null,
+   "chapterRange": null,
+   "cjk": 48049,
+   "entitiesFound": 51,
+   "entitiesTotal": 64,
+   "ocr": true,
+   "note": ""
+  },
+  {
+   "id": "ndl1880",
+   "name": "明治十三年九皐義塾训点本（首卷）",
+   "family": "早期训点本",
+   "script": "繁体·VLM转录",
+   "role": "影印转录",
+   "file": "data/text/儒林外史_明治十三年九皐義塾本_第1_2回_VLM转录.txt",
+   "declaredHui": 2,
+   "chaptersFound": null,
+   "chapterRange": null,
+   "cjk": 15117,
+   "entitiesFound": 32,
+   "entitiesTotal": 64,
+   "ocr": true,
+   "note": ""
+  }
+ ],
+ "entityViews": [
+  {
+   "id": "jiweixiao",
+   "name": "季苇萧",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "季苇萧",
+    "季萑"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 126,
+     "nchap": 13,
+     "chapters": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      36,
+      37,
+      46,
+      47,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 126,
+     "nchap": 13,
+     "chapters": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      36,
+      37,
+      46,
+      47,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 126,
+     "nchap": 13,
+     "chapters": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      36,
+      37,
+      46,
+      47,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 126,
+     "nchap": 13,
+     "chapters": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      36,
+      37,
+      46,
+      47,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 126,
+     "nchap": 13,
+     "chapters": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      36,
+      37,
+      46,
+      47,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 127,
+     "nchap": 13,
+     "chapters": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      36,
+      37,
+      46,
+      47,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 123,
+     "nchap": 12,
+     "chapters": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      37,
+      46,
+      47,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai3": {
+     "count": 53,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai4": {
+     "count": 25,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai5": {
+     "count": 8,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "kuangchaoren",
+   "name": "匡超人",
+   "type": "人物",
+   "sub": "duo",
+   "simpForms": [
+    "匡超人",
+    "匡迥",
+    "超人"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 440,
+     "nchap": 10,
+     "chapters": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      28,
+      42,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 440,
+     "nchap": 10,
+     "chapters": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      28,
+      42,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 438,
+     "nchap": 10,
+     "chapters": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      28,
+      42,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 438,
+     "nchap": 10,
+     "chapters": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      28,
+      42,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 440,
+     "nchap": 10,
+     "chapters": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      28,
+      42,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 443,
+     "nchap": 10,
+     "chapters": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      28,
+      42,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 432,
+     "nchap": 10,
+     "chapters": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      28,
+      42,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai2": {
+     "count": 411,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai3": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai5": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 6,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 4,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "maerxiansheng",
+   "name": "马纯上",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "马二先生",
+    "马纯上",
+    "马静"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 206,
+     "nchap": 17,
+     "chapters": [
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      28,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      49,
+      52,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 206,
+     "nchap": 17,
+     "chapters": [
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      28,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      49,
+      52,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 206,
+     "nchap": 17,
+     "chapters": [
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      28,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      49,
+      52,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 206,
+     "nchap": 17,
+     "chapters": [
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      28,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      49,
+      52,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 206,
+     "nchap": 17,
+     "chapters": [
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      28,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      49,
+      52,
+      54,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 206,
+     "nchap": 17,
+     "chapters": [
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      28,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      49,
+      52,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 198,
+     "nchap": 17,
+     "chapters": [
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      28,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      49,
+      52,
+      54,
+      56
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 134,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 28,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 11,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "shenqiongzhi",
+   "name": "沈琼枝",
+   "type": "人物",
+   "sub": "xia",
+   "simpForms": [
+    "沈琼枝"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 44,
+     "nchap": 3,
+     "chapters": [
+      40,
+      41,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 44,
+     "nchap": 3,
+     "chapters": [
+      40,
+      41,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 44,
+     "nchap": 3,
+     "chapters": [
+      40,
+      41,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 44,
+     "nchap": 3,
+     "chapters": [
+      40,
+      41,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 44,
+     "nchap": 3,
+     "chapters": [
+      40,
+      41,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 44,
+     "nchap": 3,
+     "chapters": [
+      40,
+      41,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 44,
+     "nchap": 3,
+     "chapters": [
+      40,
+      41,
+      56
+     ],
+     "surface": "繁"
+    },
+    "zengbu4": {
+     "count": 8,
+     "nchap": 3,
+     "chapters": [
+      43,
+      44,
+      45
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 5,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 34,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "wangtai",
+   "name": "王太",
+   "type": "人物",
+   "sub": "qi",
+   "simpForms": [
+    "王太"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 69,
+     "nchap": 9,
+     "chapters": [
+      8,
+      13,
+      19,
+      26,
+      27,
+      30,
+      33,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 69,
+     "nchap": 9,
+     "chapters": [
+      8,
+      13,
+      19,
+      26,
+      27,
+      30,
+      33,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 69,
+     "nchap": 9,
+     "chapters": [
+      8,
+      13,
+      19,
+      26,
+      27,
+      30,
+      33,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 69,
+     "nchap": 9,
+     "chapters": [
+      8,
+      13,
+      19,
+      26,
+      27,
+      30,
+      33,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 69,
+     "nchap": 9,
+     "chapters": [
+      8,
+      13,
+      19,
+      26,
+      27,
+      30,
+      33,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 69,
+     "nchap": 9,
+     "chapters": [
+      8,
+      13,
+      19,
+      26,
+      27,
+      30,
+      33,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 37,
+     "nchap": 8,
+     "chapters": [
+      13,
+      19,
+      26,
+      27,
+      30,
+      33,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 23,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai2": {
+     "count": 8,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai3": {
+     "count": 16,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai4": {
+     "count": 5,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 9,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "chihengshan",
+   "name": "迟衡山",
+   "type": "人物",
+   "sub": "zhenru",
+   "simpForms": [
+    "迟均",
+    "迟衡山"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 150,
+     "nchap": 13,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      53,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 150,
+     "nchap": 13,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      53,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 150,
+     "nchap": 13,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      53,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 150,
+     "nchap": 13,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      53,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 150,
+     "nchap": 13,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      53,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 150,
+     "nchap": 13,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      53,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 146,
+     "nchap": 13,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      53,
+      56
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 108,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 7,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 15,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "dushaoqing",
+   "name": "杜少卿",
+   "type": "人物",
+   "sub": "zhenru",
+   "simpForms": [
+    "杜仪",
+    "杜少卿"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 362,
+     "nchap": 17,
+     "chapters": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 362,
+     "nchap": 17,
+     "chapters": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 363,
+     "nchap": 17,
+     "chapters": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 361,
+     "nchap": 16,
+     "chapters": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      44,
+      45,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 362,
+     "nchap": 17,
+     "chapters": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 363,
+     "nchap": 17,
+     "chapters": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 360,
+     "nchap": 16,
+     "chapters": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      44,
+      45,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai4": {
+     "count": 248,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai5": {
+     "count": 53,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 7,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "ndl1880": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "niubuyi",
+   "name": "牛布衣",
+   "type": "人物",
+   "sub": "liang",
+   "simpForms": [
+    "牛布衣"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 50,
+     "nchap": 12,
+     "chapters": [
+      7,
+      10,
+      12,
+      13,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 51,
+     "nchap": 12,
+     "chapters": [
+      7,
+      10,
+      12,
+      13,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 51,
+     "nchap": 12,
+     "chapters": [
+      7,
+      10,
+      12,
+      13,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 50,
+     "nchap": 12,
+     "chapters": [
+      7,
+      10,
+      12,
+      13,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 50,
+     "nchap": 12,
+     "chapters": [
+      7,
+      10,
+      12,
+      13,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 52,
+     "nchap": 12,
+     "chapters": [
+      7,
+      10,
+      12,
+      13,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 43,
+     "nchap": 10,
+     "chapters": [
+      12,
+      13,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai2": {
+     "count": 23,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai3": {
+     "count": 21,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "wushu",
+   "name": "武书",
+   "type": "人物",
+   "sub": "zhenru",
+   "simpForms": [
+    "正字",
+    "武书"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 128,
+     "nchap": 10,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 128,
+     "nchap": 10,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 128,
+     "nchap": 10,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 128,
+     "nchap": 10,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 128,
+     "nchap": 10,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 128,
+     "nchap": 10,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 128,
+     "nchap": 10,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      41,
+      44,
+      46,
+      48,
+      49,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 64,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai5": {
+     "count": 29,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai6": {
+     "count": 23,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "zhuang",
+   "name": "庄绍光",
+   "type": "人物",
+   "sub": "zhenru",
+   "simpForms": [
+    "庄尚志",
+    "庄征君",
+    "庄绍光"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 165,
+     "nchap": 12,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      46,
+      48,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 165,
+     "nchap": 12,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      46,
+      48,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 164,
+     "nchap": 12,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      46,
+      48,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 164,
+     "nchap": 12,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      46,
+      48,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 164,
+     "nchap": 11,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      46,
+      48,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 165,
+     "nchap": 12,
+     "chapters": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      46,
+      48,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 121,
+     "nchap": 11,
+     "chapters": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      46,
+      48,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 119,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 16,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 7,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "baotingxi",
+   "name": "鲍廷玺",
+   "type": "人物",
+   "sub": "liang",
+   "simpForms": [
+    "倪廷玺",
+    "鲍廷玺"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 188,
+     "nchap": 11,
+     "chapters": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      37,
+      42
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 188,
+     "nchap": 11,
+     "chapters": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      37,
+      42
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 183,
+     "nchap": 11,
+     "chapters": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      37,
+      42
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 188,
+     "nchap": 11,
+     "chapters": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      37,
+      42
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 188,
+     "nchap": 11,
+     "chapters": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      37,
+      42
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 188,
+     "nchap": 11,
+     "chapters": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      37,
+      42
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 149,
+     "nchap": 11,
+     "chapters": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      37,
+      42
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai3": {
+     "count": 87,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 49,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 7,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "baowenqing",
+   "name": "鲍文卿",
+   "type": "人物",
+   "sub": "liang",
+   "simpForms": [
+    "鲍文卿"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 121,
+     "nchap": 5,
+     "chapters": [
+      24,
+      25,
+      26,
+      27,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 121,
+     "nchap": 5,
+     "chapters": [
+      24,
+      25,
+      26,
+      27,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 121,
+     "nchap": 5,
+     "chapters": [
+      24,
+      25,
+      26,
+      27,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 121,
+     "nchap": 5,
+     "chapters": [
+      24,
+      25,
+      26,
+      27,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 121,
+     "nchap": 5,
+     "chapters": [
+      24,
+      25,
+      26,
+      27,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 121,
+     "nchap": 5,
+     "chapters": [
+      24,
+      25,
+      26,
+      27,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 197,
+     "nchap": 5,
+     "chapters": [
+      24,
+      25,
+      26,
+      27,
+      56
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai3": {
+     "count": 84,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "dushenqing",
+   "name": "杜慎卿",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "杜倩",
+    "杜十七爷",
+    "杜慎卿"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 114,
+     "nchap": 5,
+     "chapters": [
+      29,
+      30,
+      31,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 114,
+     "nchap": 5,
+     "chapters": [
+      29,
+      30,
+      31,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 115,
+     "nchap": 5,
+     "chapters": [
+      29,
+      30,
+      31,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 114,
+     "nchap": 5,
+     "chapters": [
+      29,
+      30,
+      31,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 114,
+     "nchap": 5,
+     "chapters": [
+      29,
+      30,
+      31,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 114,
+     "nchap": 5,
+     "chapters": [
+      29,
+      30,
+      31,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 115,
+     "nchap": 5,
+     "chapters": [
+      29,
+      30,
+      31,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai3": {
+     "count": 88,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai4": {
+     "count": 8,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai5": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "niuyupu",
+   "name": "牛玉圃",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "牛玉圃",
+    "牛瑶",
+    "玉圃"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 122,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 122,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 122,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 122,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 122,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 122,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 106,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai3": {
+     "count": 89,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "qugongsun",
+   "name": "蘧公孙",
+   "type": "人物",
+   "sub": "duo",
+   "simpForms": [
+    "蘧公孙",
+    "蘧来旬",
+    "蘧駪夫"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 107,
+     "nchap": 13,
+     "chapters": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "fy5000": {
+     "count": 87,
+     "nchap": 9,
+     "chapters": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      36,
+      37,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 111,
+     "nchap": 15,
+     "chapters": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      28,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 109,
+     "nchap": 14,
+     "chapters": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 106,
+     "nchap": 13,
+     "chapters": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 111,
+     "nchap": 13,
+     "chapters": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "gutenberg": {
+     "count": 33,
+     "nchap": 6,
+     "chapters": [
+      12,
+      13,
+      14,
+      36,
+      37,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 34,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "wanghui",
+   "name": "王惠",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "王惠",
+    "王观察"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 31,
+     "nchap": 5,
+     "chapters": [
+      7,
+      8,
+      13,
+      18,
+      21
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 31,
+     "nchap": 5,
+     "chapters": [
+      7,
+      8,
+      13,
+      18,
+      21
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 31,
+     "nchap": 5,
+     "chapters": [
+      7,
+      8,
+      13,
+      18,
+      21
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 31,
+     "nchap": 5,
+     "chapters": [
+      7,
+      8,
+      13,
+      18,
+      21
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 31,
+     "nchap": 5,
+     "chapters": [
+      7,
+      8,
+      13,
+      18,
+      21
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 32,
+     "nchap": 6,
+     "chapters": [
+      7,
+      8,
+      10,
+      13,
+      18,
+      21
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      13,
+      18,
+      21
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 29,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai2": {
+     "count": 4,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai3": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "xiangding",
+   "name": "向鼎",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "向知县",
+    "向观察",
+    "向鼎"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      4,
+      23,
+      24,
+      26,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      4,
+      23,
+      24,
+      26,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      4,
+      23,
+      24,
+      26,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      4,
+      23,
+      24,
+      26,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      4,
+      23,
+      24,
+      26,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      4,
+      23,
+      24,
+      26,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 34,
+     "nchap": 4,
+     "chapters": [
+      23,
+      24,
+      26,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai3": {
+     "count": 27,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "yanguosheng",
+   "name": "严贡生",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "严大位",
+    "严贡生",
+    "致中"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 73,
+     "nchap": 6,
+     "chapters": [
+      4,
+      5,
+      6,
+      7,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 73,
+     "nchap": 6,
+     "chapters": [
+      4,
+      5,
+      6,
+      7,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 73,
+     "nchap": 6,
+     "chapters": [
+      4,
+      5,
+      6,
+      7,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 72,
+     "nchap": 6,
+     "chapters": [
+      4,
+      5,
+      6,
+      7,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 73,
+     "nchap": 6,
+     "chapters": [
+      4,
+      5,
+      6,
+      7,
+      18,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 74,
+     "nchap": 6,
+     "chapters": [
+      4,
+      5,
+      6,
+      7,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 9,
+     "nchap": 2,
+     "chapters": [
+      18,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 55,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai2": {
+     "count": 10,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "yuyude",
+   "name": "虞育德",
+   "type": "人物",
+   "sub": "zhenru",
+   "simpForms": [
+    "果行",
+    "虞博士",
+    "虞育德"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 142,
+     "nchap": 13,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      44,
+      46,
+      47,
+      48,
+      49,
+      53,
+      54,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 142,
+     "nchap": 13,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      44,
+      46,
+      47,
+      48,
+      49,
+      53,
+      54,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 141,
+     "nchap": 13,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      44,
+      46,
+      47,
+      48,
+      49,
+      53,
+      54,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 142,
+     "nchap": 13,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      44,
+      46,
+      47,
+      48,
+      49,
+      53,
+      54,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 142,
+     "nchap": 13,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      44,
+      46,
+      47,
+      48,
+      49,
+      53,
+      54,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 143,
+     "nchap": 13,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      44,
+      46,
+      47,
+      48,
+      49,
+      53,
+      54,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 142,
+     "nchap": 13,
+     "chapters": [
+      36,
+      37,
+      38,
+      40,
+      44,
+      46,
+      47,
+      48,
+      49,
+      53,
+      54,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai4": {
+     "count": 97,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai5": {
+     "count": 10,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 18,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "chenhefu",
+   "name": "陈和甫",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "和甫",
+    "陈和甫",
+    "陈礼"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 85,
+     "nchap": 7,
+     "chapters": [
+      7,
+      10,
+      11,
+      12,
+      13,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 85,
+     "nchap": 7,
+     "chapters": [
+      7,
+      10,
+      11,
+      12,
+      13,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 85,
+     "nchap": 7,
+     "chapters": [
+      7,
+      10,
+      11,
+      12,
+      13,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 85,
+     "nchap": 7,
+     "chapters": [
+      7,
+      10,
+      11,
+      12,
+      13,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 85,
+     "nchap": 7,
+     "chapters": [
+      7,
+      10,
+      11,
+      12,
+      13,
+      54,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 87,
+     "nchap": 7,
+     "chapters": [
+      7,
+      10,
+      11,
+      12,
+      13,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 31,
+     "nchap": 4,
+     "chapters": [
+      12,
+      13,
+      54,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 19,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai2": {
+     "count": 34,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai6": {
+     "count": 11,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    }
+   }
+  },
+  {
+   "id": "fengsilaodie",
+   "name": "凤鸣岐",
+   "type": "人物",
+   "sub": "xia",
+   "simpForms": [
+    "凤四老爹",
+    "凤鸣岐"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 173,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 175,
+     "nchap": 5,
+     "chapters": [
+      49,
+      50,
+      51,
+      52,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 175,
+     "nchap": 5,
+     "chapters": [
+      49,
+      50,
+      51,
+      52,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 171,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 173,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 173,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 163,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 148,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "gaohanlin",
+   "name": "高翰林",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "高翰林"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 34,
+     "nchap": 3,
+     "chapters": [
+      48,
+      49,
+      50
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 34,
+     "nchap": 3,
+     "chapters": [
+      48,
+      49,
+      50
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 34,
+     "nchap": 3,
+     "chapters": [
+      48,
+      49,
+      50
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 34,
+     "nchap": 3,
+     "chapters": [
+      48,
+      49,
+      50
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 34,
+     "nchap": 3,
+     "chapters": [
+      48,
+      49,
+      50
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 34,
+     "nchap": 3,
+     "chapters": [
+      48,
+      49,
+      50
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 34,
+     "nchap": 3,
+     "chapters": [
+      48,
+      49,
+      50
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 24,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "guoxiaozi",
+   "name": "郭孝子",
+   "type": "人物",
+   "sub": "xia",
+   "simpForms": [
+    "郭力",
+    "郭孝子",
+    "郭铁山"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 97,
+     "nchap": 4,
+     "chapters": [
+      37,
+      38,
+      39,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 97,
+     "nchap": 4,
+     "chapters": [
+      37,
+      38,
+      39,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 97,
+     "nchap": 4,
+     "chapters": [
+      37,
+      38,
+      39,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 97,
+     "nchap": 4,
+     "chapters": [
+      37,
+      38,
+      39,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 97,
+     "nchap": 4,
+     "chapters": [
+      37,
+      38,
+      39,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 101,
+     "nchap": 4,
+     "chapters": [
+      37,
+      38,
+      39,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 96,
+     "nchap": 4,
+     "chapters": [
+      37,
+      38,
+      39,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai4": {
+     "count": 72,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "jinglanjiang",
+   "name": "景兰江",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "景兰江",
+    "景本蕙"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 77,
+     "nchap": 8,
+     "chapters": [
+      17,
+      18,
+      19,
+      20,
+      33,
+      37,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 78,
+     "nchap": 8,
+     "chapters": [
+      17,
+      18,
+      19,
+      20,
+      33,
+      37,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 77,
+     "nchap": 8,
+     "chapters": [
+      17,
+      18,
+      19,
+      20,
+      33,
+      37,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 77,
+     "nchap": 8,
+     "chapters": [
+      17,
+      18,
+      19,
+      20,
+      33,
+      37,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 77,
+     "nchap": 8,
+     "chapters": [
+      17,
+      18,
+      19,
+      20,
+      33,
+      37,
+      54,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 77,
+     "nchap": 8,
+     "chapters": [
+      17,
+      18,
+      19,
+      20,
+      33,
+      37,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 73,
+     "nchap": 8,
+     "chapters": [
+      17,
+      18,
+      19,
+      20,
+      33,
+      37,
+      54,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai2": {
+     "count": 57,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai4": {
+     "count": 12,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai6": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    }
+   }
+  },
+  {
+   "id": "lousan",
+   "name": "娄三公子",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "娄三公子",
+    "娄琫",
+    "玉亭"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      54
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 7,
+     "nchap": 4,
+     "chapters": [
+      8,
+      12,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 7,
+     "nchap": 4,
+     "chapters": [
+      8,
+      12,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      54
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      54
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      54
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 2,
+     "nchap": 2,
+     "chapters": [
+      12,
+      54
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai2": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    }
+   }
+  },
+  {
+   "id": "lousi",
+   "name": "娄四公子",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "娄四公子",
+    "娄瓒",
+    "瑟亭"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 5,
+     "nchap": 3,
+     "chapters": [
+      8,
+      12,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 3,
+     "nchap": 2,
+     "chapters": [
+      12,
+      56
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai2": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "luxiaojie",
+   "name": "鲁小姐",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "鲁小姐"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 9,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      13,
+      14
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 9,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      13,
+      14
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 9,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      13,
+      14
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 9,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      13,
+      14
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 9,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      13,
+      14
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 9,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      13,
+      14
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 7,
+     "nchap": 2,
+     "chapters": [
+      13,
+      14
+     ],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 8,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "meijiu",
+   "name": "梅玖",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "梅玖"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 1,
+     "nchap": 1,
+     "chapters": [
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 17,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 8,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "niupulang",
+   "name": "牛浦郎",
+   "type": "人物",
+   "sub": "duo",
+   "simpForms": [
+    "牛浦郎"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 3,
+     "nchap": 2,
+     "chapters": [
+      21,
+      24
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 3,
+     "nchap": 2,
+     "chapters": [
+      21,
+      24
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 3,
+     "nchap": 2,
+     "chapters": [
+      21,
+      24
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 3,
+     "nchap": 2,
+     "chapters": [
+      21,
+      24
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 3,
+     "nchap": 2,
+     "chapters": [
+      21,
+      24
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 3,
+     "nchap": 2,
+     "chapters": [
+      21,
+      24
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 4,
+     "nchap": 2,
+     "chapters": [
+      21,
+      24
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai3": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "quanwuyong",
+   "name": "权勿用",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "权勿用",
+    "潜斋"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      12,
+      13,
+      17,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      12,
+      13,
+      17,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      12,
+      13,
+      17,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      12,
+      13,
+      17,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      12,
+      13,
+      17,
+      54,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      12,
+      13,
+      17,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 35,
+     "nchap": 5,
+     "chapters": [
+      12,
+      13,
+      17,
+      54,
+      56
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 29,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 5,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "tangzhentai",
+   "name": "汤奏",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "汤奏",
+    "汤镇台"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 53,
+     "nchap": 5,
+     "chapters": [
+      43,
+      44,
+      45,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 53,
+     "nchap": 5,
+     "chapters": [
+      43,
+      44,
+      45,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 53,
+     "nchap": 5,
+     "chapters": [
+      43,
+      44,
+      45,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 53,
+     "nchap": 5,
+     "chapters": [
+      43,
+      44,
+      45,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 53,
+     "nchap": 5,
+     "chapters": [
+      43,
+      44,
+      45,
+      46,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 55,
+     "nchap": 5,
+     "chapters": [
+      43,
+      44,
+      45,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 4,
+     "nchap": 3,
+     "chapters": [
+      43,
+      45,
+      56
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 43,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "xiaoyunxian",
+   "name": "萧云仙",
+   "type": "人物",
+   "sub": "xia",
+   "simpForms": [
+    "萧云仙",
+    "萧采"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 119,
+     "nchap": 5,
+     "chapters": [
+      39,
+      40,
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 120,
+     "nchap": 5,
+     "chapters": [
+      39,
+      40,
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 120,
+     "nchap": 5,
+     "chapters": [
+      39,
+      40,
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 119,
+     "nchap": 5,
+     "chapters": [
+      39,
+      40,
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 113,
+     "nchap": 4,
+     "chapters": [
+      39,
+      40,
+      44,
+      46
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 121,
+     "nchap": 5,
+     "chapters": [
+      39,
+      40,
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 94,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "yangzhizhong",
+   "name": "杨执中",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "杨执中"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 76,
+     "nchap": 7,
+     "chapters": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      17,
+      54
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 76,
+     "nchap": 7,
+     "chapters": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      17,
+      54
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 76,
+     "nchap": 7,
+     "chapters": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      17,
+      54
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 76,
+     "nchap": 7,
+     "chapters": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      17,
+      54
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 76,
+     "nchap": 7,
+     "chapters": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      17,
+      54
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 76,
+     "nchap": 7,
+     "chapters": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      17,
+      54
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 25,
+     "nchap": 4,
+     "chapters": [
+      12,
+      13,
+      17,
+      54
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 66,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "zhangtiebi",
+   "name": "张铁臂",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "张铁臂"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 23,
+     "nchap": 4,
+     "chapters": [
+      12,
+      13,
+      37,
+      54
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 23,
+     "nchap": 4,
+     "chapters": [
+      12,
+      13,
+      37,
+      54
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 23,
+     "nchap": 4,
+     "chapters": [
+      12,
+      13,
+      37,
+      54
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 23,
+     "nchap": 4,
+     "chapters": [
+      12,
+      13,
+      37,
+      54
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 23,
+     "nchap": 4,
+     "chapters": [
+      12,
+      13,
+      37,
+      54
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 23,
+     "nchap": 4,
+     "chapters": [
+      12,
+      13,
+      37,
+      54
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 23,
+     "nchap": 4,
+     "chapters": [
+      12,
+      13,
+      37,
+      54
+     ],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 4,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "zhaoxuezhai",
+   "name": "赵雪斋",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "赵洁",
+    "赵雪斋"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 15,
+     "nchap": 4,
+     "chapters": [
+      17,
+      18,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 15,
+     "nchap": 4,
+     "chapters": [
+      17,
+      18,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 15,
+     "nchap": 4,
+     "chapters": [
+      17,
+      18,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 15,
+     "nchap": 4,
+     "chapters": [
+      17,
+      18,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 13,
+     "nchap": 3,
+     "chapters": [
+      17,
+      18,
+      54
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 15,
+     "nchap": 4,
+     "chapters": [
+      17,
+      18,
+      54,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 12,
+     "nchap": 3,
+     "chapters": [
+      17,
+      18,
+      54
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 8,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 7,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "zhoujin",
+   "name": "周进",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "周司业",
+    "周学道",
+    "周进"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 82,
+     "nchap": 5,
+     "chapters": [
+      2,
+      3,
+      6,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 82,
+     "nchap": 5,
+     "chapters": [
+      2,
+      3,
+      6,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 82,
+     "nchap": 5,
+     "chapters": [
+      2,
+      3,
+      6,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 82,
+     "nchap": 5,
+     "chapters": [
+      2,
+      3,
+      6,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 82,
+     "nchap": 5,
+     "chapters": [
+      2,
+      3,
+      6,
+      7,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 86,
+     "nchap": 5,
+     "chapters": [
+      2,
+      3,
+      6,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 2,
+     "nchap": 1,
+     "chapters": [
+      56
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 78,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 30,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "honghanxian",
+   "name": "洪憨仙",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "洪憨仙"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 7,
+     "nchap": 3,
+     "chapters": [
+      15,
+      52,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 7,
+     "nchap": 3,
+     "chapters": [
+      15,
+      52,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 7,
+     "nchap": 3,
+     "chapters": [
+      15,
+      52,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 7,
+     "nchap": 3,
+     "chapters": [
+      15,
+      52,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 7,
+     "nchap": 3,
+     "chapters": [
+      15,
+      52,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 7,
+     "nchap": 3,
+     "chapters": [
+      15,
+      52,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 6,
+     "nchap": 3,
+     "chapters": [
+      15,
+      52,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai2": {
+     "count": 4,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "pusumo",
+   "name": "浦墨卿",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "浦墨卿",
+    "浦玉方"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      17,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      17,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      17,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      17,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      17,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 18,
+     "nchap": 3,
+     "chapters": [
+      17,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 17,
+     "nchap": 3,
+     "chapters": [
+      17,
+      18,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai2": {
+     "count": 17,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "qutaiShou",
+   "name": "蘧太守",
+   "type": "人物",
+   "sub": "zhenru",
+   "simpForms": [
+    "蘧太守",
+    "蘧祐"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 34,
+     "nchap": 6,
+     "chapters": [
+      8,
+      10,
+      11,
+      13,
+      17,
+      33
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 36,
+     "nchap": 7,
+     "chapters": [
+      8,
+      10,
+      11,
+      13,
+      17,
+      33,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 36,
+     "nchap": 7,
+     "chapters": [
+      8,
+      10,
+      11,
+      13,
+      17,
+      33,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 33,
+     "nchap": 6,
+     "chapters": [
+      8,
+      10,
+      11,
+      13,
+      17,
+      33
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 34,
+     "nchap": 6,
+     "chapters": [
+      8,
+      10,
+      11,
+      13,
+      17,
+      33
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 34,
+     "nchap": 6,
+     "chapters": [
+      8,
+      10,
+      11,
+      13,
+      17,
+      33
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 3,
+     "nchap": 3,
+     "chapters": [
+      13,
+      17,
+      33
+     ],
+     "surface": "简"
+    },
+    "kansai2": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "tangfeng",
+   "name": "汤奉",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "汤奉",
+    "汤知县"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 11,
+     "nchap": 4,
+     "chapters": [
+      4,
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 11,
+     "nchap": 4,
+     "chapters": [
+      4,
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 11,
+     "nchap": 4,
+     "chapters": [
+      4,
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 11,
+     "nchap": 4,
+     "chapters": [
+      4,
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 11,
+     "nchap": 4,
+     "chapters": [
+      4,
+      5,
+      6,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 11,
+     "nchap": 4,
+     "chapters": [
+      4,
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 1,
+     "nchap": 1,
+     "chapters": [
+      56
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 10,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "wangde",
+   "name": "王德",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "王德"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 1,
+     "nchap": 1,
+     "chapters": [
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 17,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "wangmian",
+   "name": "王冕",
+   "type": "人物",
+   "sub": "zhenru",
+   "simpForms": [
+    "王冕"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 70,
+     "nchap": 1,
+     "chapters": [
+      1
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 70,
+     "nchap": 1,
+     "chapters": [
+      1
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 70,
+     "nchap": 1,
+     "chapters": [
+      1
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 69,
+     "nchap": 1,
+     "chapters": [
+      1
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 70,
+     "nchap": 1,
+     "chapters": [
+      1
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 72,
+     "nchap": 1,
+     "chapters": [
+      1
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 69,
+     "nchap": 1,
+     "chapters": [
+      1
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 60,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 29,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "wangren",
+   "name": "王仁",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "王仁"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 23,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 23,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 23,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 23,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 23,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 23,
+     "nchap": 3,
+     "chapters": [
+      5,
+      6,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 1,
+     "nchap": 1,
+     "chapters": [
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 21,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "wanxuezhai",
+   "name": "万雪斋",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "万雪斋"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      43
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      43
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      43
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      43
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      43
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 20,
+     "nchap": 3,
+     "chapters": [
+      22,
+      23,
+      43
+     ],
+     "surface": "简"
+    },
+    "zengbu4": {
+     "count": 13,
+     "nchap": 5,
+     "chapters": [
+      43,
+      44,
+      45,
+      46,
+      47
+     ],
+     "surface": "繁"
+    },
+    "kansai3": {
+     "count": 11,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 11,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "xunmei",
+   "name": "荀玫",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "荀玫",
+    "荀进士"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 25,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      22
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 26,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      22
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 26,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      22
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 24,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      22
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 25,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      22
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 27,
+     "nchap": 3,
+     "chapters": [
+      2,
+      7,
+      22
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 1,
+     "nchap": 1,
+     "chapters": [
+      22
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 22,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "ndl1880": {
+     "count": 4,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "yanjiansheng",
+   "name": "严监生",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "严大育",
+    "严监生",
+    "致和"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 37,
+     "nchap": 2,
+     "chapters": [
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 37,
+     "nchap": 2,
+     "chapters": [
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 37,
+     "nchap": 2,
+     "chapters": [
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 37,
+     "nchap": 2,
+     "chapters": [
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 37,
+     "nchap": 2,
+     "chapters": [
+      5,
+      6
+     ],
+     "surface": "简繁"
+    },
+    "baihua": {
+     "count": 37,
+     "nchap": 2,
+     "chapters": [
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 25,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "youshi",
+   "name": "余有重",
+   "type": "人物",
+   "sub": "liang",
+   "simpForms": [
+    "余持",
+    "余有重"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 19,
+     "nchap": 3,
+     "chapters": [
+      44,
+      45,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 19,
+     "nchap": 3,
+     "chapters": [
+      44,
+      45,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 19,
+     "nchap": 3,
+     "chapters": [
+      44,
+      45,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 19,
+     "nchap": 3,
+     "chapters": [
+      44,
+      45,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 19,
+     "nchap": 3,
+     "chapters": [
+      44,
+      45,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 19,
+     "nchap": 3,
+     "chapters": [
+      44,
+      45,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 19,
+     "nchap": 3,
+     "chapters": [
+      44,
+      45,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai5": {
+     "count": 17,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "yuhuaxuan",
+   "name": "虞华轩",
+   "type": "人物",
+   "sub": "zhenru",
+   "simpForms": [
+    "虞华轩"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 77,
+     "nchap": 3,
+     "chapters": [
+      46,
+      47,
+      48
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 76,
+     "nchap": 3,
+     "chapters": [
+      46,
+      47,
+      48
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 76,
+     "nchap": 3,
+     "chapters": [
+      46,
+      47,
+      48
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 76,
+     "nchap": 3,
+     "chapters": [
+      46,
+      47,
+      48
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 77,
+     "nchap": 3,
+     "chapters": [
+      46,
+      47,
+      48
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 78,
+     "nchap": 3,
+     "chapters": [
+      46,
+      47,
+      48
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 76,
+     "nchap": 3,
+     "chapters": [
+      46,
+      47,
+      48
+     ],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 29,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 44,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "gaikuan",
+   "name": "盖宽",
+   "type": "人物",
+   "sub": "qi",
+   "simpForms": [
+    "盖宽"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 10,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 10,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 10,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 10,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 10,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 10,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 10,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 8,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "jingyuan",
+   "name": "荆元",
+   "type": "人物",
+   "sub": "qi",
+   "simpForms": [
+    "荆元"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 12,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 12,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 12,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 12,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 12,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 12,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 12,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 11,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简繁"
+    }
+   }
+  },
+  {
+   "id": "jixiannian",
+   "name": "季遐年",
+   "type": "人物",
+   "sub": "qi",
+   "simpForms": [
+    "季遐年"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 15,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 15,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 15,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 15,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 15,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 15,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 15,
+     "nchap": 2,
+     "chapters": [
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 12,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "lubianxiu",
+   "name": "鲁编修",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "鲁编修"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 39,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      12,
+      34
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 39,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      12,
+      34
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 39,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      12,
+      34
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 39,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      12,
+      34
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 39,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      12,
+      34
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 47,
+     "nchap": 4,
+     "chapters": [
+      10,
+      11,
+      12,
+      34
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 3,
+     "nchap": 2,
+     "chapters": [
+      12,
+      34
+     ],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 33,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "wangyuhui",
+   "name": "王玉辉",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "王玉辉"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 59,
+     "nchap": 1,
+     "chapters": [
+      48
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 61,
+     "nchap": 1,
+     "chapters": [
+      48
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 61,
+     "nchap": 1,
+     "chapters": [
+      48
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 58,
+     "nchap": 1,
+     "chapters": [
+      48
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 59,
+     "nchap": 1,
+     "chapters": [
+      48
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 61,
+     "nchap": 1,
+     "chapters": [
+      48
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 56,
+     "nchap": 1,
+     "chapters": [
+      48
+     ],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 50,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "wanzhongshu",
+   "name": "万中书",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "万中书"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 80,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 80,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 80,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 80,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 80,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 80,
+     "nchap": 4,
+     "chapters": [
+      49,
+      50,
+      51,
+      52
+     ],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 77,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "youte",
+   "name": "余有达",
+   "type": "人物",
+   "sub": "zhenru",
+   "simpForms": [
+    "余有达",
+    "余特"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 10,
+     "nchap": 3,
+     "chapters": [
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 10,
+     "nchap": 3,
+     "chapters": [
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 10,
+     "nchap": 3,
+     "chapters": [
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 10,
+     "nchap": 3,
+     "chapters": [
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 2,
+     "nchap": 1,
+     "chapters": [
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 10,
+     "nchap": 3,
+     "chapters": [
+      44,
+      46,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 2,
+     "nchap": 1,
+     "chapters": [
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "zhijianfeng",
+   "name": "支剑锋",
+   "type": "人物",
+   "sub": "ming",
+   "simpForms": [
+    "支剑峰",
+    "支剑锋",
+    "支麻子"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 14,
+     "nchap": 2,
+     "chapters": [
+      17,
+      18
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 14,
+     "nchap": 2,
+     "chapters": [
+      17,
+      18
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 14,
+     "nchap": 2,
+     "chapters": [
+      17,
+      18
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 14,
+     "nchap": 2,
+     "chapters": [
+      17,
+      18
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 14,
+     "nchap": 2,
+     "chapters": [
+      17,
+      18
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 14,
+     "nchap": 2,
+     "chapters": [
+      17,
+      18
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 14,
+     "nchap": 2,
+     "chapters": [
+      17,
+      18
+     ],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 13,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "zhangjingzhai",
+   "name": "张静斋",
+   "type": "人物",
+   "sub": "shen",
+   "simpForms": [
+    "张乡绅",
+    "张静斋"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 20,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 20,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 20,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 20,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 20,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 20,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 20,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "fanjin",
+   "name": "范进",
+   "type": "人物",
+   "sub": "furu",
+   "simpForms": [
+    "范学道",
+    "范进"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 66,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 66,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 66,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 66,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      7,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 1,
+     "nchap": 1,
+     "chapters": [
+      7
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 66,
+     "nchap": 4,
+     "chapters": [
+      3,
+      4,
+      7,
+      56
+     ],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "place_扬州",
+   "name": "扬州",
+   "type": "地点",
+   "sub": "",
+   "simpForms": [
+    "扬州"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 48,
+     "nchap": 19,
+     "chapters": [
+      20,
+      22,
+      23,
+      27,
+      28,
+      29,
+      30,
+      34,
+      35,
+      37,
+      40,
+      41,
+      42,
+      44,
+      47,
+      48,
+      49,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 49,
+     "nchap": 19,
+     "chapters": [
+      20,
+      22,
+      23,
+      27,
+      28,
+      29,
+      30,
+      34,
+      35,
+      37,
+      40,
+      41,
+      42,
+      44,
+      47,
+      48,
+      49,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 48,
+     "nchap": 19,
+     "chapters": [
+      20,
+      22,
+      23,
+      27,
+      28,
+      29,
+      30,
+      34,
+      35,
+      37,
+      40,
+      41,
+      42,
+      44,
+      47,
+      48,
+      49,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 48,
+     "nchap": 19,
+     "chapters": [
+      20,
+      22,
+      23,
+      27,
+      28,
+      29,
+      30,
+      34,
+      35,
+      37,
+      40,
+      41,
+      42,
+      44,
+      47,
+      48,
+      49,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 48,
+     "nchap": 19,
+     "chapters": [
+      20,
+      22,
+      23,
+      27,
+      28,
+      29,
+      30,
+      34,
+      35,
+      37,
+      40,
+      41,
+      42,
+      44,
+      47,
+      48,
+      49,
+      55,
+      56
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 50,
+     "nchap": 19,
+     "chapters": [
+      20,
+      22,
+      23,
+      27,
+      28,
+      29,
+      30,
+      34,
+      35,
+      37,
+      40,
+      41,
+      42,
+      44,
+      47,
+      48,
+      49,
+      55,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 46,
+     "nchap": 19,
+     "chapters": [
+      20,
+      22,
+      23,
+      27,
+      28,
+      29,
+      30,
+      34,
+      35,
+      37,
+      40,
+      41,
+      42,
+      44,
+      47,
+      48,
+      49,
+      55,
+      56
+     ],
+     "surface": "繁"
+    },
+    "zengbu4": {
+     "count": 2,
+     "nchap": 2,
+     "chapters": [
+      44,
+      46
+     ],
+     "surface": "简繁"
+    },
+    "kansai1": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai3": {
+     "count": 19,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 5,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai5": {
+     "count": 11,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 8,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "place_南京",
+   "name": "南京",
+   "type": "地点",
+   "sub": "",
+   "simpForms": [
+    "南京"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 140,
+     "nchap": 30,
+     "chapters": [
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 140,
+     "nchap": 30,
+     "chapters": [
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 140,
+     "nchap": 30,
+     "chapters": [
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 140,
+     "nchap": 30,
+     "chapters": [
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 140,
+     "nchap": 30,
+     "chapters": [
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 142,
+     "nchap": 30,
+     "chapters": [
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 142,
+     "nchap": 30,
+     "chapters": [
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai2": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai3": {
+     "count": 25,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai4": {
+     "count": 38,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai5": {
+     "count": 25,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 31,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "place_山东",
+   "name": "山东",
+   "type": "地点",
+   "sub": "",
+   "simpForms": [
+    "山东"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 17,
+     "nchap": 11,
+     "chapters": [
+      1,
+      2,
+      7,
+      8,
+      10,
+      18,
+      20,
+      24,
+      27,
+      34,
+      36
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 17,
+     "nchap": 11,
+     "chapters": [
+      1,
+      2,
+      7,
+      8,
+      10,
+      18,
+      20,
+      24,
+      27,
+      34,
+      36
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 17,
+     "nchap": 11,
+     "chapters": [
+      1,
+      2,
+      7,
+      8,
+      10,
+      18,
+      20,
+      24,
+      27,
+      34,
+      36
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 17,
+     "nchap": 11,
+     "chapters": [
+      1,
+      2,
+      7,
+      8,
+      10,
+      18,
+      20,
+      24,
+      27,
+      34,
+      36
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 17,
+     "nchap": 11,
+     "chapters": [
+      1,
+      2,
+      7,
+      8,
+      10,
+      18,
+      20,
+      24,
+      27,
+      34,
+      36
+     ],
+     "surface": "繁"
+    },
+    "baihua": {
+     "count": 17,
+     "nchap": 11,
+     "chapters": [
+      1,
+      2,
+      7,
+      8,
+      10,
+      18,
+      20,
+      24,
+      27,
+      34,
+      36
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 11,
+     "nchap": 7,
+     "chapters": [
+      1,
+      18,
+      20,
+      24,
+      27,
+      34,
+      36
+     ],
+     "surface": "繁"
+    },
+    "kansai1": {
+     "count": 9,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai2": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai3": {
+     "count": 2,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai4": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    },
+    "ndl1880": {
+     "count": 4,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "繁"
+    }
+   }
+  },
+  {
+   "id": "place_浙江",
+   "name": "浙江",
+   "type": "地点",
+   "sub": "",
+   "simpForms": [
+    "浙江"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 50,
+     "nchap": 17,
+     "chapters": [
+      1,
+      8,
+      13,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      33,
+      34,
+      37,
+      48,
+      49,
+      50,
+      51,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 50,
+     "nchap": 17,
+     "chapters": [
+      1,
+      8,
+      13,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      33,
+      34,
+      37,
+      48,
+      49,
+      50,
+      51,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 50,
+     "nchap": 17,
+     "chapters": [
+      1,
+      8,
+      13,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      33,
+      34,
+      37,
+      48,
+      49,
+      50,
+      51,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 50,
+     "nchap": 17,
+     "chapters": [
+      1,
+      8,
+      13,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      33,
+      34,
+      37,
+      48,
+      49,
+      50,
+      51,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 50,
+     "nchap": 17,
+     "chapters": [
+      1,
+      8,
+      13,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      33,
+      34,
+      37,
+      48,
+      49,
+      50,
+      51,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 54,
+     "nchap": 18,
+     "chapters": [
+      1,
+      8,
+      13,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      33,
+      34,
+      37,
+      48,
+      49,
+      50,
+      51,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 47,
+     "nchap": 16,
+     "chapters": [
+      1,
+      13,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      33,
+      34,
+      37,
+      48,
+      49,
+      50,
+      51,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 8,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai2": {
+     "count": 5,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai3": {
+     "count": 3,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai4": {
+     "count": 7,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 29,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "ndl1880": {
+     "count": 5,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  },
+  {
+   "id": "place_四川",
+   "name": "四川",
+   "type": "地点",
+   "sub": "",
+   "simpForms": [
+    "四川"
+   ],
+   "byVersion": {
+    "wikisource": {
+     "count": 15,
+     "nchap": 9,
+     "chapters": [
+      6,
+      7,
+      25,
+      34,
+      37,
+      38,
+      39,
+      40,
+      56
+     ],
+     "surface": "简"
+    },
+    "fy5000": {
+     "count": 15,
+     "nchap": 9,
+     "chapters": [
+      6,
+      7,
+      25,
+      34,
+      37,
+      38,
+      39,
+      40,
+      56
+     ],
+     "surface": "简"
+    },
+    "huijiao": {
+     "count": 15,
+     "nchap": 9,
+     "chapters": [
+      6,
+      7,
+      25,
+      34,
+      37,
+      38,
+      39,
+      40,
+      56
+     ],
+     "surface": "简"
+    },
+    "merged": {
+     "count": 15,
+     "nchap": 9,
+     "chapters": [
+      6,
+      7,
+      25,
+      34,
+      37,
+      38,
+      39,
+      40,
+      56
+     ],
+     "surface": "简"
+    },
+    "zdic": {
+     "count": 15,
+     "nchap": 9,
+     "chapters": [
+      6,
+      7,
+      25,
+      34,
+      37,
+      38,
+      39,
+      40,
+      56
+     ],
+     "surface": "简"
+    },
+    "baihua": {
+     "count": 15,
+     "nchap": 9,
+     "chapters": [
+      6,
+      7,
+      25,
+      34,
+      37,
+      38,
+      39,
+      40,
+      56
+     ],
+     "surface": "简"
+    },
+    "gutenberg": {
+     "count": 12,
+     "nchap": 7,
+     "chapters": [
+      25,
+      34,
+      37,
+      38,
+      39,
+      40,
+      56
+     ],
+     "surface": "简"
+    },
+    "kansai1": {
+     "count": 5,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai3": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai4": {
+     "count": 6,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    },
+    "kansai6": {
+     "count": 1,
+     "nchap": 0,
+     "chapters": [],
+     "surface": "简"
+    }
+   }
+  }
+ ],
+ "diff": {
+  "full56Editions": [
+   "wikisource",
+   "fy5000",
+   "huijiao",
+   "merged",
+   "zdic",
+   "baihua"
+  ],
+  "sharedByAllFull56": [
+   "王冕",
+   "虞育德",
+   "庄绍光",
+   "杜少卿",
+   "迟衡山",
+   "周进",
+   "范进",
+   "马纯上",
+   "鲁小姐",
+   "娄三公子",
+   "娄四公子",
+   "杨执中",
+   "权勿用",
+   "张铁臂",
+   "季苇萧",
+   "杜慎卿",
+   "景兰江",
+   "赵雪斋",
+   "支剑锋",
+   "浦墨卿",
+   "严贡生",
+   "严监生",
+   "汤奉",
+   "王惠",
+   "张静斋",
+   "高翰林",
+   "匡超人",
+   "牛浦郎",
+   "蘧公孙",
+   "季遐年",
+   "王太",
+   "盖宽",
+   "荆元",
+   "沈琼枝",
+   "萧云仙",
+   "凤鸣岐",
+   "郭孝子",
+   "鲍文卿",
+   "鲍廷玺",
+   "牛布衣",
+   "牛玉圃",
+   "万雪斋",
+   "万中书",
+   "余有达",
+   "余有重",
+   "王玉辉",
+   "虞华轩",
+   "武书",
+   "向鼎",
+   "荀玫",
+   "梅玖",
+   "陈和甫",
+   "洪憨仙",
+   "鲁编修",
+   "蘧太守",
+   "汤奏",
+   "王德",
+   "王仁",
+   "山东",
+   "浙江",
+   "南京",
+   "扬州",
+   "四川"
+  ],
+  "absentInGutenberg": [
+   "范进",
+   "严监生",
+   "张静斋",
+   "萧云仙",
+   "万雪斋",
+   "万中书"
+  ],
+  "note": "五十六回本系统五份完整文本（维基文库底本 / 5000言本 / 会校会评本 / 合并本 / 汉典繁体本）实体名册完全一致；古登堡本缺第2—11回，相应人物整批缺席。"
+ },
+ "variantForms": [
+  {
+   "entity": "庄绍光",
+   "simpForm": "庄绍光",
+   "tradForm": "莊紹光",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "gutenberg"
+   ],
+   "tradIn": [
+    "zdic",
+    "kansai1",
+    "kansai4",
+    "kansai5",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "迟衡山",
+   "simpForm": "迟衡山",
+   "tradForm": "遲衡山",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai4",
+    "kansai5",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "周进",
+   "simpForm": "周进",
+   "tradForm": "周進",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "马纯上",
+   "simpForm": "马纯上",
+   "tradForm": "馬純上",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai4",
+    "kansai5",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "鲁小姐",
+   "simpForm": "鲁小姐",
+   "tradForm": "魯小姐",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai2",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "娄三公子",
+   "simpForm": "娄三公子",
+   "tradForm": "婁三公子",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai6"
+   ],
+   "tradIn": [
+    "zdic",
+    "kansai1",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "娄四公子",
+   "simpForm": "娄四公子",
+   "tradForm": "婁四公子",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "gutenberg",
+    "kansai1",
+    "kansai2"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "杨执中",
+   "simpForm": "杨执中",
+   "tradForm": "楊執中",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "权勿用",
+   "simpForm": "权勿用",
+   "tradForm": "權勿用",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "张铁臂",
+   "simpForm": "张铁臂",
+   "tradForm": "張鐵臂",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai2",
+    "kansai4",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "季苇萧",
+   "simpForm": "季苇萧",
+   "tradForm": "季葦蕭",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "gutenberg",
+    "kansai3",
+    "kansai4",
+    "kansai5",
+    "kansai6"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai3",
+    "kansai4",
+    "kansai5",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "景兰江",
+   "simpForm": "景兰江",
+   "tradForm": "景蘭江",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "gutenberg",
+    "kansai2",
+    "kansai4",
+    "kansai6"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai2",
+    "kansai4",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "赵雪斋",
+   "simpForm": "赵雪斋",
+   "tradForm": "趙雪齋",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "支剑锋",
+   "simpForm": "支剑锋",
+   "tradForm": "支劍鋒",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai2"
+   ]
+  },
+  {
+   "entity": "严贡生",
+   "simpForm": "严贡生",
+   "tradForm": "嚴貢生",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "gutenberg",
+    "kansai1",
+    "kansai2"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "严监生",
+   "simpForm": "严监生",
+   "tradForm": "嚴監生",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "kansai1"
+   ],
+   "tradIn": [
+    "zdic",
+    "kansai1",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "汤奉",
+   "simpForm": "汤奉",
+   "tradForm": "湯奉",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "张静斋",
+   "simpForm": "张静斋",
+   "tradForm": "張靜齋",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "kansai1"
+   ]
+  },
+  {
+   "entity": "蘧公孙",
+   "simpForm": "蘧公孙",
+   "tradForm": "蘧公孫",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "gutenberg"
+   ],
+   "tradIn": [
+    "wikisource",
+    "zdic",
+    "baihua",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai4",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "盖宽",
+   "simpForm": "盖宽",
+   "tradForm": "蓋寬",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "荆元",
+   "simpForm": "荆元",
+   "tradForm": "荊元",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua",
+    "kansai6"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "沈琼枝",
+   "simpForm": "沈琼枝",
+   "tradForm": "沈瓊枝",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "zengbu4",
+    "kansai1",
+    "kansai4",
+    "kansai5",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "萧云仙",
+   "simpForm": "萧云仙",
+   "tradForm": "蕭雲仙",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "kansai1",
+    "kansai4",
+    "kansai5",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "凤鸣岐",
+   "simpForm": "凤鸣岐",
+   "tradForm": "鳳鳴岐",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "鲍文卿",
+   "simpForm": "鲍文卿",
+   "tradForm": "鮑文卿",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai3",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "鲍廷玺",
+   "simpForm": "鲍廷玺",
+   "tradForm": "鮑廷璽",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai3",
+    "kansai4",
+    "kansai5"
+   ]
+  },
+  {
+   "entity": "万雪斋",
+   "simpForm": "万雪斋",
+   "tradForm": "萬雪齋",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "zengbu4",
+    "kansai3",
+    "kansai5"
+   ]
+  },
+  {
+   "entity": "万中书",
+   "simpForm": "万中书",
+   "tradForm": "萬中書",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "王玉辉",
+   "simpForm": "王玉辉",
+   "tradForm": "王玉輝",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "虞华轩",
+   "simpForm": "虞华轩",
+   "tradForm": "虞華軒",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai5",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "武书",
+   "simpForm": "武书",
+   "tradForm": "武書",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "gutenberg",
+    "kansai4",
+    "kansai5",
+    "kansai6"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai4",
+    "kansai5",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "陈和甫",
+   "simpForm": "陈和甫",
+   "tradForm": "陳和甫",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "zdic",
+    "baihua",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai6"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "鲁编修",
+   "simpForm": "鲁编修",
+   "tradForm": "魯編修",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai2"
+   ]
+  },
+  {
+   "entity": "汤奏",
+   "simpForm": "汤奏",
+   "tradForm": "湯奏",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai5",
+    "kansai6"
+   ]
+  },
+  {
+   "entity": "山东",
+   "simpForm": "山东",
+   "tradForm": "山東",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "kansai1",
+    "kansai2",
+    "kansai3",
+    "kansai4",
+    "kansai6",
+    "ndl1880"
+   ]
+  },
+  {
+   "entity": "扬州",
+   "simpForm": "扬州",
+   "tradForm": "揚州",
+   "simpIn": [
+    "wikisource",
+    "fy5000",
+    "huijiao",
+    "merged",
+    "baihua",
+    "zengbu4"
+   ],
+   "tradIn": [
+    "zdic",
+    "gutenberg",
+    "zengbu4",
+    "kansai1",
+    "kansai2",
+    "kansai3",
+    "kansai4",
+    "kansai5",
+    "kansai6",
+    "ndl1880"
+   ]
+  }
+ ],
+ "ontologyAdditions": {
+  "classes": [
+   {
+    "id": "EditionAttestation",
+    "label": "版本印证",
+    "note": "实体在某一版本中的出现记录"
+   },
+   {
+    "id": "VariantForm",
+    "label": "繁简异体",
+    "note": "同一实体在不同版本中的用字形态"
+   },
+   {
+    "id": "EditionFamily",
+    "label": "版本系统",
+    "note": "五十六回本系统 / 六十回增补本系统 / 早期训点本"
+   }
+  ],
+  "objectProperties": [
+   {
+    "id": "attestedIn",
+    "domain": "Person|Place",
+    "range": "Edition"
+   },
+   {
+    "id": "hasVariantForm",
+    "domain": "Person|Place",
+    "range": "VariantForm"
+   },
+   {
+    "id": "belongsToFamily",
+    "domain": "Edition",
+    "range": "EditionFamily"
+   }
+  ],
+  "dataProperties": [
+   {
+    "id": "attestCount",
+    "domain": "EditionAttestation",
+    "range": "xsd:integer"
+   },
+   {
+    "id": "attestChapters",
+    "domain": "EditionAttestation",
+    "range": "xsd:list"
+   }
+  ],
+  "triplesSample": [
+   {
+    "s": "Person:杜少卿",
+    "p": "attestedIn",
+    "o": "Edition:wikisource",
+    "n": 362
+   },
+   {
+    "s": "Person:庄绍光",
+    "p": "hasVariantForm",
+    "o": "VariantForm:莊紹光"
+   },
+   {
+    "s": "Edition:kansai1",
+    "p": "belongsToFamily",
+    "o": "EditionFamily:六十回增补本系统"
+   }
+  ]
+ }
+}
