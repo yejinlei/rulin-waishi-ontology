@@ -1,19 +1,19 @@
 {
  "meta": {
   "title": "影印区",
-  "abstract": "《儒林外史》的早期刊本多已进入公共领域，海内外多家馆藏机构开放了高清影印件。本站择其可自由取用者两册逐页收录，并以视觉大模型逐页提取版面文字，与白文本对照。",
+  "abstract": "《儒林外史》的早期刊本多已进入公共领域，海内外多家馆藏机构开放了高清影印件。本站择其可自由取用者七册逐页收录——关西大学藏《增補齊省堂全圖儒林外史》全六卷（CC0）与日本国立国会图书馆藏明治训点本首卷一册（PDM），并以视觉大模型逐页提取版面文字，与白文本对照。",
   "scope": "收录对象限于公共领域（PDM / CC0）的影印件；现代整理本的校勘与编排成果不入此区。",
   "vlm_note": "转录稿由视觉大模型逐页识别版面生成，保留原刻字形与异体（如“王兌/王冕”并存），未作校改；供检索与对照之用，引用请核对原图。",
   "reader_note": "逐页阅览依赖站点文件，需通过网址或本地服务器访问；直接双击 HTML 会被浏览器拦截。",
-  "pdf_note": "两册 PDF 原书可在页内直接阅览，翻页与跳转由浏览器内置 PDF 阅读器完成，无需下载；若页面空白，可点“新窗口打开”，或改用逐页图像。"
+  "pdf_note": "各册 PDF 原书可在页内直接阅览，翻页与跳转由浏览器内置 PDF 阅读器完成，无需下载；若页面空白，可点“新窗口打开”，或改用逐页图像。"
  },
  "stats": {
-  "volumes": 2,
-  "pages": 86,
-  "page_images_mb": 10.96,
-  "pdf_mb": 11.33,
-  "transcripts": 2,
-  "ported_scopes": "第 1—2 回（首卷）、卷三"
+  "volumes": 7,
+  "pages": 341,
+  "page_images_mb": 66.19,
+  "pdf_mb": 66.72,
+  "transcripts": 7,
+  "ported_scopes": "卷一—卷六（全六册）＋明治训点本首卷"
  },
  "items": [
   {
@@ -44,11 +44,65 @@
    ]
   },
   {
+   "id": "kansai-r17-v1",
+   "name": "民国十七年大一统书局《增補齊省堂全圖儒林外史》卷一",
+   "short": "增补齐省堂全图本（卷一）",
+   "era": "民国十七年（1928）",
+   "scope": "卷一 · 第一回—第八回",
+   "carrier": "石印本 · 附绣像插图",
+   "pages": 54,
+   "dir": "facsimile/kansai-r17-v1",
+   "pattern": "page_{:03d}.jpg",
+   "pdf": "facsimile/kansai-r17-v1/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷1.pdf",
+   "pdf_mb": 11.91,
+   "source": "関西大学アジア・オープン・リサーチセンター（KU-ORCAS）",
+   "source_url": "https://www.iiif.ku-orcas.kansai-u.ac.jp/iiif/books/1493/manifest.json",
+   "license": "公共领域标记（Public Domain Mark）",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "holding": "关西大学（請求記号 UC-200-085-1）",
+   "transcript": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷1_VLM转录.txt",
+   "transcript_chars": 66000,
+   "system": "增补齐省堂六十回本系统",
+   "note": "上海大一统书局刊，民国十七年（1928），全書六冊之首冊。内页题名作“增補齊省堂全圖儒林外史”，卷首为全书总目录，列六十回分六卷的回目，可据以考见增补本系统的分卷面貌；正文自第一回起。",
+   "highlights": [
+    "全書六冊之首冊，卷首总目录列六十回分六卷，可据以复原增补本的分卷",
+    "正文自第一回“說楔子敷陳大義 述高人櫽括全文”起",
+    "含绣像与石印小字，可见民国上海书坊的普及出版形态"
+   ]
+  },
+  {
+   "id": "kansai-r17-v2",
+   "name": "民国十七年大一统书局《增補齊省堂全圖儒林外史》卷二",
+   "short": "增补齐省堂全图本（卷二）",
+   "era": "民国十七年（1928）",
+   "scope": "卷二 · 第九回—第二十回",
+   "carrier": "石印本 · 附绣像插图",
+   "pages": 60,
+   "dir": "facsimile/kansai-r17-v2",
+   "pattern": "page_{:03d}.jpg",
+   "pdf": "facsimile/kansai-r17-v2/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷2.pdf",
+   "pdf_mb": 13.77,
+   "source": "関西大学アジア・オープン・リサーチセンター（KU-ORCAS）",
+   "source_url": "https://www.iiif.ku-orcas.kansai-u.ac.jp/iiif/books/1494/manifest.json",
+   "license": "公共领域标记（Public Domain Mark）",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "holding": "关西大学（請求記号 UC-200-085-2）",
+   "transcript": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷2_VLM转录.txt",
+   "transcript_chars": 66620,
+   "system": "增补齐省堂六十回本系统",
+   "note": "上海大一统书局刊，民国十七年（1928），卷二。收第九回至第二十回，即娄氏公子、蘧公孙、马纯上、匡超人等一大段名士与选家故事，回目文字与通行五十六回本多有出入。",
+   "highlights": [
+    "收第九回—第二十回，覆盖娄府、马二先生、匡超人群像诸回",
+    "回目文字与通行本互异，可供增补本异文比勘",
+    "石印本每页密排，单卷回数较通行本分卷为多"
+   ]
+  },
+  {
    "id": "kansai-1928",
    "name": "民国十七年大一统书局《增補齊省堂全圖儒林外史》卷三",
    "short": "增补齐省堂全图本（卷三）",
    "era": "民国十七年（1928）",
-   "scope": "卷三 · 第二十一回—第二十四回",
+   "scope": "卷三 · 第二十一回—第三十回",
    "carrier": "石印本 · 附绣像插图",
    "pages": 51,
    "dir": "facsimile/kansai-1928",
@@ -62,14 +116,95 @@
    "holding": "关西大学（請求記号 UC-200-085-3）",
    "transcript": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷3_VLM转录.txt",
    "transcript_chars": 186835,
-   "note": "上海大一统书局刊，民国十七年（1928），卷三，内页题名作“增補齊省堂全圖儒林外史”，属增补齐省堂六十回本系统，含绣像插图。本卷收第二十一至二十四回，回目与通行五十六回本有出入（如第二十一回作“冒姓氏小子求名 結親家村翁念舊”），可据以考察增补本的回次拆分与文字面貌。",
+   "note": "上海大一统书局刊，民国十七年（1928），卷三。内页题名作“增補齊省堂全圖儒林外史”，属增补齐省堂六十回本系统，含绣像插图。本卷收第二十一回至第三十回，回目与通行五十六回本有出入（如第二十一回作“冒姓氏小子求名 結親家村翁念舊”），可据以考察增补本的回次拆分与文字面貌。",
    "highlights": [
     "本卷属增补齐省堂六十回本系统，为通行本之外另成一系的实物影印",
     "内页题名“增補齊省堂全圖儒林外史”，与库目著录“全圖儒林外史”互证",
     "含绣像插图，可见民国时期小说的图像化出版与廉价普及（定价一元八角）",
-    "关西大学以 CC0 开放全部影像，可自由取用"
+    "收第二十一回—第三十回；关西大学以 CC0 开放全部影像，可自由取用"
    ],
    "system": "增补齐省堂六十回本系统"
+  },
+  {
+   "id": "kansai-r17-v4",
+   "name": "民国十七年大一统书局《增補齊省堂全圖儒林外史》卷四",
+   "short": "增补齐省堂全图本（卷四）",
+   "era": "民国十七年（1928）",
+   "scope": "卷四 · 第三十一回—第四十回",
+   "carrier": "石印本 · 附绣像插图",
+   "pages": 49,
+   "dir": "facsimile/kansai-r17-v4",
+   "pattern": "page_{:03d}.jpg",
+   "pdf": "facsimile/kansai-r17-v4/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷4.pdf",
+   "pdf_mb": 11.33,
+   "source": "関西大学アジア・オープン・リサーチセンター（KU-ORCAS）",
+   "source_url": "https://www.iiif.ku-orcas.kansai-u.ac.jp/iiif/books/1496/manifest.json",
+   "license": "公共领域标记（Public Domain Mark）",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "holding": "关西大学（請求記号 UC-200-085-4）",
+   "transcript": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷4_VLM转录.txt",
+   "transcript_chars": 55876,
+   "system": "增补齐省堂六十回本系统",
+   "note": "上海大一统书局刊，民国十七年（1928），卷四。收第三十一回至第四十回，杜少卿、迟衡山、莊紹光等真儒名士与泰伯祠大祭一段皆在其中。",
+   "highlights": [
+    "收第三十一回—第四十回，杜少卿、泰伯祠大祭诸回集中于此",
+    "含“議禮樂名流訪友 備弓旌天子招賢”等名回",
+    "绣像插图可与正文对读，见民国翻刻的图像化处理"
+   ]
+  },
+  {
+   "id": "kansai-r17-v5",
+   "name": "民国十七年大一统书局《增補齊省堂全圖儒林外史》卷五",
+   "short": "增补齐省堂全图本（卷五）",
+   "era": "民国十七年（1928）",
+   "scope": "卷五 · 第四十一回—第五十回",
+   "carrier": "石印本 · 附绣像插图",
+   "pages": 45,
+   "dir": "facsimile/kansai-r17-v5",
+   "pattern": "page_{:03d}.jpg",
+   "pdf": "facsimile/kansai-r17-v5/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷5.pdf",
+   "pdf_mb": 8.54,
+   "source": "関西大学アジア・オープン・リサーチセンター（KU-ORCAS）",
+   "source_url": "https://www.iiif.ku-orcas.kansai-u.ac.jp/iiif/books/1497/manifest.json",
+   "license": "公共领域标记（Public Domain Mark）",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "holding": "关西大学（請求記号 UC-200-085-5）",
+   "transcript": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷5_VLM转录.txt",
+   "transcript_chars": 44380,
+   "system": "增补齐省堂六十回本系统",
+   "note": "上海大一统书局刊，民国十七年（1928），卷五。收第四十一回至第五十回，沈琼枝、汤家公子、余虞两家与五河县势利一段俱在。",
+   "highlights": [
+    "收第四十一回—第五十回，沈琼枝、五河县诸回为全书讽世重笔",
+    "回末附“總評”，可见增补本系统的评点编排",
+    "与通行本的分回、回目互有异同"
+   ]
+  },
+  {
+   "id": "kansai-r17-v6",
+   "name": "民国十七年大一统书局《增補齊省堂全圖儒林外史》卷六",
+   "short": "增补齐省堂全图本（卷六）",
+   "era": "民国十七年（1928）",
+   "scope": "卷六 · 第五十一回—第六十回",
+   "carrier": "石印本 · 附绣像插图",
+   "pages": 47,
+   "dir": "facsimile/kansai-r17-v6",
+   "pattern": "page_{:03d}.jpg",
+   "pdf": "facsimile/kansai-r17-v6/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷6.pdf",
+   "pdf_mb": 9.84,
+   "source": "関西大学アジア・オープン・リサーチセンター（KU-ORCAS）",
+   "source_url": "https://www.iiif.ku-orcas.kansai-u.ac.jp/iiif/books/1498/manifest.json",
+   "license": "公共领域标记（Public Domain Mark）",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "holding": "关西大学（請求記号 UC-200-085-6）",
+   "transcript": "data/text/儒林外史_民国十七年大一统书局增补齐省堂全图本_卷6_VLM转录.txt",
+   "transcript_chars": 50364,
+   "system": "增补齐省堂六十回本系统",
+   "note": "上海大一统书局刊，民国十七年（1928），卷六，全書之末。收第五十一回至第六十回，末回为“幽榜”一类收束之文，属增补本自第六十回收尾的体制。",
+   "highlights": [
+    "收第五十一回—第六十回，为全書末冊",
+    "以第六十回“神宗帝下詔旌賢 劉尚書奉旨承祭”收束，见增补本的回数体制",
+    "虞华轩、王玉辉、凤四老爹诸段俱全"
+   ]
   }
  ],
  "collections": [

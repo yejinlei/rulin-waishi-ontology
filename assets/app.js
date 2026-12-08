@@ -66,7 +66,7 @@
 
     const kpis = [
       ['56', '回', '全书回目'], ['58', '位', '登场人物'], ['51', '条', '关系边'],
-      ['15', '个', '版本节点'], ['2', '册', '公版影印'], ['8', '轴', '主题维度'], ['6', '类', '顶层实体']
+      ['15', '个', '版本节点'], [String(facs.stats.volumes), '册', '公版影印'], ['8', '轴', '主题维度'], ['6', '类', '顶层实体']
     ].map(([v, u, k]) => `<div class="kpi"><div class="v">${v}<small>${u}</small></div><div class="k">${k}</div></div>`).join('');
 
     const axisCards = site.axes.map((a) => `
@@ -155,7 +155,7 @@
       </section>
 
       ${sec('古本影印 · 在线阅览', 'Facsimile Reader')}
-        <p class="section-note">两册公版早期刊本的影印件已收入站内：既可按图像逐页翻阅，也可不下载、直接在线打开 PDF 原书。</p>
+        <p class="section-note">公版早期刊本的影印件已收入站内共 ${facs.stats.volumes} 册、${facs.stats.pages} 页：关西大学《增補齊省堂全圖儒林外史》全六卷（CC0）与日本国立国会图书馆藏明治训点本首卷（PDM），既可按图像逐页翻阅，也可不下载、直接在线打开 PDF 原书。</p>
         <div class="grid g2 reveal">${facCards}</div>
       </section>
     `);

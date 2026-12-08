@@ -13,15 +13,15 @@
   "relations": 51,
   "units": 12,
   "editions": 15,
-  "texts": 11,
+  "texts": 16,
   "themes": 8,
   "places": 6,
   "institutions": 6,
   "chars": 327406,
   "commentators": 9,
   "commentary_entries": 3821,
-  "facsimiles": 2,
-  "facsimile_pages": 86
+  "facsimiles": 7,
+  "facsimile_pages": 341
  },
  "axes": [
   {
