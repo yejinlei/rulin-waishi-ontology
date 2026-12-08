@@ -61,7 +61,7 @@
 
   /* ---------------- 首页 · 导论总览 ---------------- */
   async function home() {
-    const [site, ent, ch, ed] = await Promise.all([J('site.json'), J('entities.json'), J('chapters.json'), J('editions.json')]);
+    const [site, ent, ch, ed, facs] = await Promise.all([J('site.json'), J('entities.json'), J('chapters.json'), J('editions.json'), J('facsimile.json')]);
     const m = site.meta, st = site.stats;
 
     const kpis = [
@@ -96,6 +96,22 @@
         <p style="color:var(--ink-3);font-size:13px">${esc(e.src)}</p>
         <p style="margin-top:8px">${esc(e.text)}</p>
         <p style="margin-top:8px;color:var(--dian);font-size:14px">${esc(e.view)}</p>
+      </div>`).join('');
+
+    const facCards = facs.items.map((it) => `
+      <div class="card">
+        <h3>${esc(it.name)}<span class="tag">${esc(it.era)}</span></h3>
+        <p style="color:var(--ink-3);font-size:13px">${esc(it.scope)}　·　${esc(it.license)}</p>
+        <div style="display:flex;gap:12px;margin:10px 0;align-items:flex-start">
+          <img src="${esc(it.dir)}/page_001.jpg" alt="${esc(it.short)} 书影" loading="lazy"
+               style="width:108px;border:1px solid var(--line);border-radius:3px">
+          <p style="margin:0;font-size:14px">${esc(it.highlights[0])}</p>
+        </div>
+        <p style="margin-top:10px">
+          <a class="btn zhu" href="facsimile.html#pdf">在线阅览 PDF</a>
+          <a class="btn" href="${esc(it.pdf)}" target="_blank" rel="noopener">PDF 原书</a>
+          <a class="btn" href="facsimile.html">逐页图像</a>
+        </p>
       </div>`).join('');
 
     mount(`
@@ -136,6 +152,11 @@
 
       ${sec('版本研究', 'Editions')}
         <div class="timeline" id="tlMini"></div>
+      </section>
+
+      ${sec('古本影印 · 在线阅览', 'Facsimile Reader')}
+        <p class="section-note">两册公版早期刊本的影印件已收入站内：既可按图像逐页翻阅，也可不下载、直接在线打开 PDF 原书。</p>
+        <div class="grid g2 reveal">${facCards}</div>
       </section>
     `);
 
@@ -971,7 +992,8 @@
           </div>
         </div>
         <p style="margin-top:10px">
-          <a class="btn" href="${esc(it.pdf)}" download>影印 PDF（${it.pdf_mb} MB）</a>
+          <a class="btn zhu" href="${esc(it.pdf)}" target="_blank" rel="noopener">在线阅览 PDF</a>
+          <a class="btn" href="${esc(it.pdf)}" download>下载 PDF（${it.pdf_mb} MB）</a>
           <a class="btn" href="${esc(it.transcript)}" download>VLM 转录稿</a>
           <a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">馆藏原址</a>
         </p>
@@ -1022,6 +1044,24 @@
         </div>
       </section>
 
+      <section id="pdf">
+        <h2 class="section-title">PDF 原书 · 在线阅览<span class="en">Read the PDF Online</span></h2>
+        <p class="section-note">${esc(m.pdf_note || 'PDF 原书可在页内直接阅览，无需下载；翻页依赖浏览器内置 PDF 阅读器。')}</p>
+        <div class="filters">
+          <select id="pdfSel" class="vsel">${items.map((it, i) => `<option value="${i}">${esc(it.name)}（${it.pages} 页）</option>`).join('')}</select>
+          <a id="pdfOpen" class="btn zhu" href="${esc(items[0].pdf)}" target="_blank" rel="noopener">新窗口打开</a>
+          <a id="pdfDl" class="btn" href="${esc(items[0].pdf)}" download>下载 PDF</a>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+          <button class="ftag" id="pdfPrev">← 上一页</button>
+          <span id="pdfInfo" style="font-size:13px;color:var(--ink-3)"></span>
+          <button class="ftag" id="pdfNext">下一页 →</button>
+          <input type="number" id="pdfJump" min="1" placeholder="转到页码" style="width:104px;padding:4px 6px">
+        </div>
+        <iframe id="pdfFrame" title="影印 PDF 在线阅览"
+                style="width:100%;height:80vh;border:1px solid var(--line);border-radius:4px;background:#fff"></iframe>
+      </section>
+
       ${sec('文字转录', 'Transcription')}
         <p class="section-note">${esc(m.vlm_note)}</p>
         <div class="grid g2 reveal">${thCards}</div>
@@ -1060,6 +1100,25 @@
     $('#fvJump').addEventListener('change', (e) => { const v = +e.target.value; if (v >= 1 && v <= items[vi].pages) { pn = v; show(); } });
     $('#fvThumbs').addEventListener('click', (e) => { const im = e.target.closest('img'); if (im) { pn = +im.dataset.p; show(); } });
     renderVol();
+
+    /* PDF 原书在线阅览 */
+    let pi = 0, pp = 1;
+    function showPdf() {
+      const it = items[pi];
+      pp = Math.min(Math.max(1, pp), it.pages);
+      $('#pdfFrame').src = it.pdf + '#page=' + pp;
+      $('#pdfInfo').textContent = `${it.short}　第 ${pp} / ${it.pages} 页`;
+      $('#pdfOpen').href = it.pdf;
+      $('#pdfDl').href = it.pdf;
+      $('#pdfJump').value = '';
+    }
+    $('#pdfSel').addEventListener('change', (e) => { pi = +e.target.value; pp = 1; showPdf(); });
+    $('#pdfPrev').addEventListener('click', () => { pp -= 1; showPdf(); });
+    $('#pdfNext').addEventListener('click', () => { pp += 1; showPdf(); });
+    $('#pdfJump').addEventListener('change', (e) => { const v = +e.target.value; if (v >= 1) { pp = v; showPdf(); } });
+    showPdf();
+
+    if (location.hash === '#pdf') { const el = $('#pdf'); if (el) el.scrollIntoView(); }
   }
 
   /* ---------------- 路由 ---------------- */
